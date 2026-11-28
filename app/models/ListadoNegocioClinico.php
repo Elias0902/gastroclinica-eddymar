@@ -16,7 +16,7 @@ class ListadoNegocioClinico extends ListadoClinico
     {
         return [
             'pacientes' => [
-                'select' => "p.numero_historia, CONCAT(pe.nombres, ' ', pe.apellidos), CONCAT_WS('-', pe.tipo_documento, pe.numero_documento), pe.fecha_nacimiento, pe.telefono, (SELECT GROUP_CONCAT(CONCAT(r.nombres, ' ', r.apellidos) SEPARATOR ', ') FROM representantes_paciente rp JOIN personas r ON r.id_persona = rp.id_representante WHERE rp.id_paciente = p.id_persona AND (rp.fecha_fin IS NULL OR rp.fecha_fin >= CURDATE())), IF(pe.activo = 1, 'Activo', 'Inactivo'), p.id_persona",
+                'select' => "p.numero_historia, CONCAT(pe.nombres, ' ', pe.apellidos), CONCAT_WS('-', pe.tipo_documento, pe.numero_documento), CASE WHEN pe.fecha_nacimiento IS NULL THEN NULL WHEN TIMESTAMPDIFF(YEAR, pe.fecha_nacimiento, CURDATE()) = 1 THEN '1 año' ELSE CONCAT(TIMESTAMPDIFF(YEAR, pe.fecha_nacimiento, CURDATE()), ' años') END, pe.telefono, IF(pe.activo = 1, 'Activo', 'Inactivo'), p.id_persona",
                 'from' => 'FROM pacientes p JOIN personas pe ON pe.id_persona = p.id_persona',
                 'active' => 'pe.activo',
                 'order' => 'p.id_persona DESC',

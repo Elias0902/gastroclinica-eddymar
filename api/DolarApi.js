@@ -1,53 +1,48 @@
-// Binance P2P USDT/VES (CriptoYa) y BCV (DolarApi).
+// Tasa BCV compartida; Binance se presenta solo como referencia.
 (() => {
-    const series = [
-        { key: 'binance', id: 'binance_value', url: 'https://criptoya.com/api/binancep2p/usdt/ves/5', cacheMs: 5 * 60 * 1000, source: 'CriptoYa', unit: 'Bs/USDT' },
-        { key: 'oficial', id: 'dolar_value', url: 'https://ve.dolarapi.com/v1/dolares/oficial', cacheMs: 3 * 60 * 60 * 1000, source: 'DolarApi', unit: 'Bs/$' },
-    ];
+    const listeners = new Set();
+    const cacheKey = 'gastroclinica_bcv';
     const formatter = new Intl.NumberFormat('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
-    function readCache(seriesItem) {
-        try {
-            const saved = JSON.parse(localStorage.getItem('gastroclinica_tasa_' + seriesItem.key) || 'null');
-            if (saved && Number.isFinite(saved.price) && saved.price > 0 && Date.now() - saved.fetchedAt < seriesItem.cacheMs) return saved;
-        } catch {}
-        return null;
-    }
-
-    function display(seriesItem, price, updatedAt) {
-        const element = document.getElementById(seriesItem.id);
-        if (!element) return;
-        element.textContent = price === null ? 'N/D' : formatter.format(price) + ' ' + seriesItem.unit;
-        element.title = price === null ? 'No se pudo consultar ' + seriesItem.source : 'Fuente: ' + seriesItem.source + (updatedAt ? ' · Actualización: ' + updatedAt : '');
-    }
-
-    async function loadSeries(seriesItem) {
-        const cached = readCache(seriesItem);
-        if (cached) {
-            display(seriesItem, cached.price, cached.updatedAt);
-            return;
+    let state = { tasa_bcv: null, fecha_actualizacion: null, fuente: 'DolarApi / BCV', desactualizada: false };
+    function publish(next) {
+        state = { ...state, ...next };
+        listeners.forEach(listener => listener(state));
+        window.dispatchEvent(new CustomEvent('gastro:bcv', { detail: state }));
+        const element = document.getElementById('dolar_value');
+        if (element) {
+            element.textContent = state.tasa_bcv ? formatter.format(state.tasa_bcv) + ' Bs/$' : 'N/D';
+            element.title = state.desactualizada ? 'Última tasa conocida; la fuente no respondió' : 'Tasa BCV actualizada';
         }
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 7000);
+    }
+    try {
+        const saved = JSON.parse(localStorage.getItem(cacheKey) || 'null');
+        if (Number(saved?.tasa_bcv) > 0) publish({ ...saved, desactualizada: true });
+    } catch (_) {}
+    async function refresh() {
         try {
-            const response = await fetch(seriesItem.url, { signal: controller.signal });
-            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const response = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
+            if (!response.ok) throw new Error('BCV no disponible');
             const data = await response.json();
-            const price = Number(seriesItem.key === 'binance' ? data.ask : (data.promedio ?? data.precio));
-            if (!Number.isFinite(price) || price <= 0) throw new Error('Cotización no válida');
-            const updatedAt = seriesItem.key === 'binance' && Number(data.time) > 0
-                ? new Date(Number(data.time) * 1000).toLocaleString('es-VE', { timeZone: 'America/Caracas' })
-                : (typeof data.fechaActualizacion === 'string' ? data.fechaActualizacion : '');
-            display(seriesItem, price, updatedAt);
-            try { localStorage.setItem('gastroclinica_tasa_' + seriesItem.key, JSON.stringify({ price, updatedAt, fetchedAt: Date.now() })); } catch {}
-        } catch {
-            display(seriesItem, null, '');
-        } finally {
-            clearTimeout(timeout);
-        }
+            const tasa = Number(data.promedio ?? data.precio);
+            if (!Number.isFinite(tasa) || tasa <= 0) throw new Error('Tasa inválida');
+            const next = { tasa_bcv: tasa, fecha_actualizacion: data.fechaActualizacion ?? new Date().toISOString(), fuente: 'DolarApi / BCV', desactualizada: false };
+            try { localStorage.setItem(cacheKey, JSON.stringify(next)); } catch (_) {}
+            publish(next);
+        } catch (_) { publish({ desactualizada: true }); }
     }
-
-    document.addEventListener('DOMContentLoaded', () => {
-        series.forEach(loadSeries);
-    });
+    window.GastroTasaBCV = { getSnapshot: () => ({ ...state }), subscribe(listener) { listeners.add(listener); listener(state); return () => listeners.delete(listener); }, refresh };
+    async function loadBinance() {
+        const element = document.getElementById('binance_value');
+        if (!element) return;
+        try {
+            const response = await fetch('https://criptoya.com/api/binancep2p/usdt/ves/5');
+            if (!response.ok) throw new Error('Binance no disponible');
+            const data = await response.json();
+            const value = Number(data.ask);
+            if (!Number.isFinite(value) || value <= 0) throw new Error('Precio inválido');
+            element.textContent = formatter.format(value) + ' Bs/USDT';
+        } catch (_) { element.textContent = 'N/D'; }
+    }
+    function start() { publish({}); refresh(); loadBinance(); setInterval(refresh, 30 * 60 * 1000); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
 })();

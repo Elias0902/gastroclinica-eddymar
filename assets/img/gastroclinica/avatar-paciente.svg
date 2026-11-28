@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Avatar de paciente">
+  <defs><linearGradient id="f" x2="1" y2="1"><stop stop-color="#fbeaf2"/><stop offset="1" stop-color="#efd1de"/></linearGradient></defs>
+  <circle cx="80" cy="80" r="78" fill="url(#f)" stroke="#d34f86" stroke-width="2"/>
+  <path d="M40 135c4-27 20-39 40-39s36 12 40 39" fill="#a3185b"/>
+  <path d="M45 67c0-29 13-46 35-46s35 17 35 46v25H45Z" fill="#7e385b"/>
+  <ellipse cx="80" cy="72" rx="26" ry="32" fill="#f2bca9"/>
+  <path d="M54 66c2-29 17-39 33-39 20 0 31 14 28 41-7-5-12-13-15-22-8 11-23 16-46 20Z" fill="#7e385b"/>
+  <circle cx="71" cy="73" r="2" fill="#613b4b"/><circle cx="89" cy="73" r="2" fill="#613b4b"/>
+  <path d="M73 87q7 6 14 0" fill="none" stroke="#b35e69" stroke-width="2" stroke-linecap="round"/>
+</svg>

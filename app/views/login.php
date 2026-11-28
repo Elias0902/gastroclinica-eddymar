@@ -315,7 +315,7 @@
                 </div>
 
                 <!-- Captcha del inicio de sesión pausado durante la adaptación clínica. -->
-                <button type="button" onclick="enviarLogin()" class="btn-primary" style="width: 100%; padding: 10px; border: none; border-radius: 8px; color: white; font-size: 13px; font-weight: 600; cursor: pointer;">
+                <button type="button" onclick="enviarLogin()" id="login-submit" class="btn-primary" style="width: 100%; padding: 10px; border: none; border-radius: 8px; color: white; font-size: 13px; font-weight: 600; cursor: pointer;">
                     <i class="fa fa-sign-in-alt me-2"></i> Iniciar sesión
                 </button>
             </form>
@@ -334,8 +334,8 @@
             <!-- Indicador de pasos -->
             <div style="display:flex;align-items:center;gap:0;margin-bottom:20px;">
                 <div id="step-ind-1" style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;">
-                    <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#cc1d1d,#a81717);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:all .3s;">1</div>
-                    <span style="font-size:11px;font-weight:600;color:#cc1d1d;">Cuenta</span>
+                    <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#A3185B,#D34F86);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;transition:all .3s;">1</div>
+                    <span style="font-size:11px;font-weight:600;color:#A3185B;">Cuenta</span>
                 </div>
                 <div style="flex:2;height:2px;background:var(--border);margin-bottom:16px;transition:background .3s;" id="step-line"></div>
                 <div id="step-ind-2" style="display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;opacity:.45;transition:opacity .3s;">
@@ -397,8 +397,8 @@
                         <span id="errorPassword2Register" class="error-messege"></span>
                     </div>
 
-                    <button type="button" onclick="irPaso2()"
-                            style="width:100%;padding:10px;border:none;border-radius:8px;background:linear-gradient(135deg,#cc1d1d,#a81717);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;">
+                    <button type="button" id="register-next" onclick="irPaso2()"
+                            style="width:100%;padding:10px;border:none;border-radius:8px;background:linear-gradient(135deg,#A3185B,#D34F86);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;">
                         Siguiente <i class="fa fa-arrow-right ms-2"></i>
                     </button>
                 </div>
@@ -516,8 +516,8 @@
                         <span id="errorCaptchaReg" class="error-messege"></span>
                     </div>
 
-                    <button type="submit"
-                            style="width:100%;padding:10px;border:none;border-radius:8px;background:linear-gradient(135deg,#cc1d1d,#a81717);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:4px;">
+                    <button type="submit" id="register-submit"
+                            style="width:100%;padding:10px;border:none;border-radius:8px;background:linear-gradient(135deg,#A3185B,#D34F86);color:#fff;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;margin-top:4px;">
                         <i class="fa fa-user-plus me-2"></i> Crear cuenta
                     </button>
                 </div>
@@ -588,7 +588,7 @@ function irPaso2() {
     if (!username || username.length < 5) {
         Swal.fire({ icon: 'warning', title: 'Usuario inválido',
             text: 'El correo no genera un usuario válido. Verifica el correo.',
-            confirmButtonColor: '#cc1d1d' });
+            confirmButtonColor: '#A3185B' });
         return;
     }
 
@@ -599,10 +599,10 @@ function irPaso2() {
     // modificar indicador visual
     document.getElementById('step-ind-2').style.opacity = '1';
     document.getElementById('step2-num').style.background =
-        'linear-gradient(135deg,#cc1d1d,#a81717)';
+        'linear-gradient(135deg,#A3185B,#D34F86)';
     document.getElementById('step2-num').style.color = '#fff';
-    document.getElementById('step2-label').style.color = '#cc1d1d';
-    document.getElementById('step-line').style.background = '#cc1d1d';
+    document.getElementById('step2-label').style.color = '#A3185B';
+    document.getElementById('step-line').style.background = '#D34F86';
 }
 
 function volverPaso1() {
@@ -937,7 +937,8 @@ document.addEventListener('DOMContentLoaded', function () {
         title: '¡Bienvenido, <?= addslashes(htmlspecialchars($welcomeData['nombre'] ?? 'Usuario', ENT_QUOTES, 'UTF-8')) ?>!',
         text: 'Sesión iniciada correctamente.',
         confirmButtonText: 'Entrar',
-        confirmButtonColor: '#cc1d1d',
+        confirmButtonColor: '#A3185B',
+        customClass: { popup: 'login-welcome-alert' },
         background: isDark ? '#1a1f2e' : '#ffffff',
         color: isDark ? '#e7e9f0' : '#545454',
         allowOutsideClick: false,

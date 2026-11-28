@@ -22,9 +22,11 @@ final class FormulariosClinicos
             'correo' => self::f('Correo electrónico', 'email'),
             'direccion' => self::f('Dirección', 'textarea'),
         ];
+        $paciente = $persona;
+        $paciente['fecha_nacimiento'] = self::f('Fecha de nacimiento', 'date', true);
 
         return [
-            'pacientes' => ['db' => 'negocio', 'table' => 'pacientes', 'pk' => 'id_persona', 'active_table' => 'personas', 'active_pk' => 'id_persona', 'active' => 'activo', 'special' => 'paciente', 'fields' => $persona + [
+            'pacientes' => ['db' => 'negocio', 'table' => 'pacientes', 'pk' => 'id_persona', 'active_table' => 'personas', 'active_pk' => 'id_persona', 'active' => 'activo', 'special' => 'paciente', 'fields' => $paciente + [
                 'numero_historia' => self::f('Número de historia', section: 'Ficha clínica'),
                 'edad_menarquia' => self::f('Edad de menarquia', 'number'),
                 'edad_menopausia' => self::f('Edad de menopausia', 'number'),
@@ -123,11 +125,56 @@ final class FormulariosClinicos
                 'id_rol' => self::f('Rol', 'select', true, 'roles'), 'id_modulo' => self::f('Módulo', 'select', true, 'modulos'),
                 'id_permiso' => self::f('Permiso', 'select', true, 'permisos'),
             ]],
-            'notificaciones_clinica' => ['db' => 'seguridad', 'table' => 'notificaciones', 'pk' => 'id_notificaciones', 'active' => 'status', 'fields' => [
-                'id_usuario' => self::f('Destinatario', 'select', true, 'usuarios'),
-                'titulo' => self::f('Título', 'text', true), 'descripcion_notificacion' => self::f('Descripción', 'textarea'),
-                'enlace' => self::f('Enlace interno'), 'tipo' => self::f('Tipo'),
-                'leido' => self::f('Leído', 'select', true, options: ['0'=>'No','1'=>'Sí']),
+            'cargos_clinica' => ['db' => 'negocio', 'table' => 'cargos_paciente', 'pk' => 'id_cargo', 'special' => 'cargo_financiero', 'fields' => [
+                'id_paciente' => self::f('Paciente', 'select', true, 'pacientes'),
+                'id_consulta' => self::f('Consulta relacionada', 'select', false, 'consultas'),
+                'id_estudio' => self::f('Estudio relacionado', 'select', false, 'estudios'),
+                'id_servicio' => self::f('Servicio de referencia', 'select', false, 'servicios'),
+                'concepto' => self::f('Concepto', 'text', true, section: 'Cargo en USD'),
+                'cantidad' => self::f('Cantidad', 'number', true),
+                'precio_unitario_usd' => self::f('Precio unitario USD', 'number', true),
+                'fecha_cargo' => self::f('Fecha del cargo', 'datetime-local', true),
+                'observaciones' => self::f('Observaciones', 'textarea'),
+            ]],
+            'pagos_clinica' => ['db' => 'negocio', 'table' => 'pagos_paciente', 'pk' => 'id_pago', 'special' => 'pago_financiero', 'fields' => [
+                'id_paciente' => self::f('Paciente', 'select', true, 'pacientes'),
+                'id_metodo' => self::f('Método de pago', 'select', true, 'metodos_pago'),
+                'monto_usd' => self::f('Monto recibido USD', 'number', true),
+                'fecha_pago' => self::f('Fecha del pago', 'datetime-local', true),
+                'referencia' => self::f('Referencia'),
+                'observaciones' => self::f('Observaciones', 'textarea'),
+            ]],
+            'movimientos_insumo_clinica' => ['db' => 'negocio', 'table' => 'movimientos_insumo', 'pk' => 'id_movimiento', 'special' => 'movimiento_financiero', 'fields' => [
+                'id_insumo' => self::f('Insumo', 'select', true, 'insumos'),
+                'tipo' => self::f('Tipo de movimiento', 'select', true, options: ['consumo'=>'Consumo','devolucion'=>'Devolución','ajuste'=>'Ajuste']),
+                'direccion' => self::f('Sentido del ajuste', 'select', false, options: ['entrada'=>'Entrada','salida'=>'Salida']),
+                'cantidad' => self::f('Cantidad', 'number', true),
+                'fecha_movimiento' => self::f('Fecha', 'datetime-local', true),
+                'id_consulta' => self::f('Consulta relacionada', 'select', false, 'consultas'),
+                'id_estudio' => self::f('Estudio relacionado', 'select', false, 'estudios'),
+                'motivo' => self::f('Motivo', 'textarea'),
+            ]],
+            'compras_insumos_clinica' => ['db' => 'negocio', 'table' => 'compras_insumos', 'pk' => 'id_compra', 'special' => 'compra_financiera', 'fields' => [
+                'id_proveedor' => self::f('Proveedor', 'select', true, 'proveedores'),
+                'fecha_compra' => self::f('Fecha de compra', 'datetime-local', true),
+                'numero_factura' => self::f('Número de factura'),
+                'observaciones' => self::f('Observaciones', 'textarea'),
+            ]],
+            'servicios_clinica' => ['db' => 'negocio', 'table' => 'servicios_clinica', 'pk' => 'id_servicio', 'active' => 'activo', 'special' => 'servicio', 'fields' => [
+                'nombre' => self::f('Servicio', 'text', true), 'descripcion' => self::f('Descripción', 'textarea'),
+                'precio_usd' => self::f('Precio en USD', 'number', true),
+                'imagen' => self::f('Imagen del servicio', 'file'),
+            ]],
+            'metodos_pago_clinica' => ['db' => 'negocio', 'table' => 'metodos_pago_clinica', 'pk' => 'id_metodo', 'active' => 'activo', 'fields' => [
+                'nombre' => self::f('Método de pago', 'text', true),
+            ]],
+            'insumos_clinica' => ['db' => 'negocio', 'table' => 'insumos_clinica', 'pk' => 'id_insumo', 'active' => 'activo', 'fields' => [
+                'nombre' => self::f('Insumo', 'text', true), 'unidad' => self::f('Unidad', 'text', true),
+                'stock_minimo' => self::f('Stock mínimo', 'number', true),
+            ]],
+            'proveedores_clinica' => ['db' => 'negocio', 'table' => 'proveedores_clinica', 'pk' => 'id_proveedor', 'active' => 'activo', 'fields' => [
+                'nombre' => self::f('Proveedor', 'text', true), 'documento' => self::f('Documento fiscal'),
+                'telefono' => self::f('Teléfono'), 'correo' => self::f('Correo', 'email'),
             ]],
         ];
     }

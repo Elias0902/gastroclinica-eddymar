@@ -78,4 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    const extraElement = document.getElementById('dashboard-extra-data');
+    if (extraElement) {
+        const extra = JSON.parse(extraElement.textContent);
+        for (const [key, type] of [['nuevos','doughnut'], ['edades','pie'], ['diagnosticos','bar'], ['metodos','pie']]) {
+            const canvas = document.getElementById('dashboard-extra-' + key);
+            if (!canvas || !extra[key]?.length) continue;
+            new Chart(canvas, { type, data: { labels: extra[key].map(row => row.etiqueta), datasets: [{ data: extra[key].map(row => Number(row.total)), backgroundColor: ['#a3185b','#d34f86','#e7a6bb','#d4af37','#8670ae'], borderWidth: 2, borderColor: '#fff' }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: key === 'diagnosticos' ? 'y' : 'x', plugins: { legend: { display: key !== 'diagnosticos', position: 'bottom' } }, scales: key === 'diagnosticos' ? { x: { beginAtZero: true, ticks: { precision: 0 } } } : {} } });
+        }
+    }
 });

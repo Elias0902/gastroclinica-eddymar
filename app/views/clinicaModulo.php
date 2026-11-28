@@ -30,9 +30,23 @@ $gruposClinicos = [
         'prescripciones' => ['Prescripciones', 'Tratamientos e indicaciones', 'Transaccional'],
         'documentos' => ['Reposos y constancias', 'Documentos clínicos', 'Transaccional'],
     ],
-    'Consulta y reportes' => [
+    'Consulta clínica' => [
         'historia' => ['Historia clínica', 'Consulta de la trayectoria de cada paciente', 'Vista'],
-        'reportes_clinicos' => ['Reportes clínicos', 'Indicadores e informes agregados', 'Vista'],
+    ],
+    'Administración y finanzas' => [
+        'cobros_clinica' => ['Cobros y saldos', 'Estado de pago de los cargos de cada paciente', 'Finanzas'],
+        'cargos_clinica' => ['Cargos a pacientes', 'Servicios y conceptos facturados', 'Finanzas'],
+        'pagos_clinica' => ['Pagos de pacientes', 'Recibos y métodos de pago', 'Finanzas'],
+        'servicios_clinica' => ['Servicios y tarifas', 'Catálogo de prestaciones y precios de referencia', 'Catálogo'],
+        'metodos_pago_clinica' => ['Métodos de pago', 'Formas de cobro disponibles', 'Catálogo'],
+        'insumos_clinica' => ['Insumos y stock', 'Existencias y mínimos para reposición', 'Inventario'],
+        'movimientos_insumo_clinica' => ['Movimientos de insumos', 'Entradas, consumos, ajustes y devoluciones', 'Inventario'],
+        'compras_insumos_clinica' => ['Compras de insumos', 'Compras registradas a proveedores', 'Inventario'],
+        'proveedores_clinica' => ['Proveedores clínicos', 'Datos de proveedores de insumos', 'Catálogo'],
+    ],
+    'Reportes' => [
+        'reportes_generales_clinica' => ['Reportes generales', 'Actividad clínica y documentos', 'Vista'],
+        'reportes_estadisticos_clinica' => ['Reportes estadísticos', 'Tendencias e indicadores', 'Vista'],
     ],
     'Seguridad y sistema' => [
         'seguridad_clinica' => ['Seguridad', 'Control de acceso y auditoría', 'Vista'],
@@ -204,6 +218,12 @@ if ($rutaClinica === 'dashboard') {
                 'values' => array_map('intval', array_column($filasEstudios, 'total')),
             ],
         ];
+        try {
+            $datosDashboardClinico['ocho_metricas'] = \App\Natys\Models\DashboardMetricasClinica::consultar($conexionDashboard, $inicioMes, $finMes, $inicioHoy, $finHoy);
+        } catch (Throwable $errorMetricas) {
+            error_log('Métricas adicionales: ' . $errorMetricas->getMessage());
+            $datosDashboardClinico['ocho_metricas'] = null;
+        }
     } catch (PDOException $e) {
         error_log('Error al cargar dashboard clínico: ' . $e->getMessage());
         $errorDashboardClinico = 'Verifica que la base de datos clínica esté conectada y tenga las tablas necesarias.';
@@ -231,11 +251,12 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/bootstrap/css/bootstrap.min.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-base.css">
-    <?php if ($rutaClinica === 'dashboard'): ?><link rel="stylesheet" href="assets/css/stylesModules/dashboard-clinico.css"><?php endif; ?>
+    <?php if (in_array($rutaClinica, ['dashboard', 'reportes_generales_clinica', 'reportes_estadisticos_clinica'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/dashboard-clinico.css"><?php endif; ?>
     <?php if (in_array($rutaClinica, ['mi_perfil_clinica', 'datos_personales_clinica', 'perfil_paciente_clinica'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/perfil-clinico.css"><?php endif; ?>
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-shell.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-typography.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-tablas.css">
+    <?php if (in_array($rutaClinica, ['pacientes', 'imagenes'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/detalle-clinico.css"><?php endif; ?>
 </head>
 <body>
 <div class="clinic-layout">
@@ -266,7 +287,7 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
             <div class="clinic-top-left"><a class="clinic-top-brand" href="index.php?url=dashboard"><img src="assets/img/gastroclinica/logo.png" alt="" width="38" height="38"><span>Gastroclínica Eddymar</span></a></div>
             <div class="clinic-top-actions">
                 <div class="clinic-rates" aria-label="Tasas de referencia"><span>Binance USDT <strong id="binance_value" aria-live="polite">— Bs/USDT</strong><a class="clinic-rates-credit" href="https://criptoya.com/ve" target="_blank" rel="noopener noreferrer" aria-label="Fuente de Binance USDT: CriptoYa" title="Fuente: CriptoYa">ⓘ</a></span><i aria-hidden="true"></i><span>BCV <strong id="dolar_value" aria-live="polite">— Bs/$</strong></span><a class="clinic-rates-credit" href="https://dolarapi.com/" target="_blank" rel="noopener noreferrer" aria-label="Fuente de BCV: DolarApi" title="Fuente: DolarApi">ⓘ</a></div>
-                <details class="clinic-popover clinic-notifications"><summary class="clinic-icon-button" aria-label="Notificaciones" title="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></summary><div class="clinic-popover-panel"><strong>Notificaciones</strong><p>Los avisos se mostrarán aquí cuando conectemos el módulo.</p><a href="index.php?url=notificaciones_clinica">Ver notificaciones</a></div></details>
+                <details class="clinic-popover clinic-notifications"><summary class="clinic-icon-button" aria-label="Notificaciones" title="Notificaciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><span id="clinic-notification-count" aria-live="polite"></span></summary><div class="clinic-popover-panel"><strong>Notificaciones</strong><p id="clinic-notification-preview">Consulta los avisos de tu cuenta.</p><a href="index.php?url=notificaciones_clinica">Ver notificaciones</a></div></details>
                 <button class="clinic-icon-button clinic-theme-button" type="button" aria-label="Activar modo oscuro" title="Cambiar modo claro u oscuro"><span class="theme-icon" aria-hidden="true">☾</span></button>
                 <details class="clinic-popover clinic-profile"><summary class="clinic-profile-trigger"><img src="<?= htmlspecialchars($avatarUsuario, ENT_QUOTES, 'UTF-8') ?>" alt="" width="38" height="38"><span class="clinic-profile-identity"><strong><?= htmlspecialchars($nombreUsuario, ENT_QUOTES, 'UTF-8') ?></strong><small><?= htmlspecialchars($correoUsuario, ENT_QUOTES, 'UTF-8') ?></small></span><span class="clinic-profile-chevron" aria-hidden="true">⌄</span></summary><div class="clinic-popover-panel"><a href="index.php?url=mi_perfil_clinica">Mi perfil</a><a href="index.php?url=datos_personales_clinica">Datos personales</a><form method="post" action="index.php?url=autenticator&action=cerrar"><button type="submit">Cerrar sesión</button></form></div></details>
             </div>
@@ -279,6 +300,12 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
                 <?php require __DIR__ . '/partials/ejemploTipografiaClinica.php'; ?>
             <?php elseif (in_array($rutaClinica, ['mi_perfil_clinica', 'datos_personales_clinica', 'perfil_paciente_clinica'], true)): ?>
                 <?php require __DIR__ . '/partials/perfilClinico.php'; ?>
+            <?php elseif (in_array($rutaClinica, ['reportes_generales_clinica', 'reportes_estadisticos_clinica'], true)): ?>
+                <?php require __DIR__ . '/partials/reportesClinicos.php'; ?>
+            <?php elseif ($rutaClinica === 'notificaciones_clinica'): ?>
+                <?php require __DIR__ . '/partials/notificacionesClinicas.php'; ?>
+            <?php elseif (!empty($esModuloFinanzas)): ?>
+                <?php require __DIR__ . '/partials/finanzasModulo.php'; ?>
             <?php else: ?>
                 <?php require __DIR__ . '/partials/tablaModuloClinico.php'; ?>
             <?php endif; ?>
@@ -289,5 +316,8 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
 <script src="assets/js/clinica-shell.js" defer></script>
 <script src="assets/js/clinica-formularios.js" defer></script>
 <script src="api/DolarApi.js" defer></script>
+<script src="api/PrecioDual.js" defer></script>
+<script src="assets/js/notificaciones-clinicas.js" defer></script>
+<?php if (in_array($rutaClinica, ['pacientes', 'imagenes'], true)): ?><script src="assets/js/detalle-clinico.js" defer></script><?php endif; ?>
 </body>
 </html>

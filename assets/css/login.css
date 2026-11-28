@@ -368,4 +368,27 @@ body.dark-mode .right-panel h3 {
     color: var(--text);
 }
 
+#login-submit {
+    background: linear-gradient(135deg, #A3185B, #D34F86) !important;
+    box-shadow: 0 4px 12px rgba(163, 24, 91, .25);
+}
+
+#login-submit:hover {
+    background: linear-gradient(135deg, #831245, #A3185B) !important;
+}
+
+#register-next,
+#register-submit {
+    background: linear-gradient(135deg, #A3185B, #D34F86) !important;
+    box-shadow: 0 4px 12px rgba(163, 24, 91, .2);
+}
+
+#register-next:hover,
+#register-submit:hover {
+    background: linear-gradient(135deg, #831245, #A3185B) !important;
+}
+
+.login-welcome-alert .swal2-timer-progress-bar {
+    background: #D34F86 !important;
+}
  

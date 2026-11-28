@@ -1,0 +1,4 @@
+<dialog class="clinic-image-dialog" id="clinic-image-dialog" aria-labelledby="clinic-image-title">
+    <div class="clinic-image-toolbar"><div><strong id="clinic-image-title">Imagen de estudio</strong><small id="clinic-image-meta"></small></div><div class="clinic-image-actions"><button type="button" data-image-zoom="out" aria-label="Reducir imagen">−</button><button type="button" data-image-zoom="reset" aria-label="Restablecer imagen">100%</button><button type="button" data-image-zoom="in" aria-label="Ampliar imagen">+</button><button type="button" data-image-close aria-label="Cerrar imagen">×</button></div></div>
+    <div class="clinic-image-stage" id="clinic-image-stage"><img id="clinic-image-large" alt="Imagen clínica ampliada" draggable="false"><p>Arrastra para mover · rueda o botones para ampliar</p></div>
+</dialog>

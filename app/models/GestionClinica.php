@@ -26,8 +26,8 @@ class GestionClinica extends Conexion
             return match ($action) {
                 'opciones' => ['status' => true, 'data' => $this->opciones($config)],
                 'obtener' => ['status' => true, 'data' => $this->obtener($config, (int) ($datos['id'] ?? 0))],
-                'registrar' => $this->guardar($config, $datos['campos'] ?? [], 0, $datos['archivos'] ?? []),
-                'modificar' => $this->guardar($config, $datos['campos'] ?? [], (int) ($datos['id'] ?? 0), $datos['archivos'] ?? []),
+                'registrar' => $this->guardar($config, $datos['campos'] ?? [], 0, $datos['archivos'] ?? [], (int) ($datos['usuario_actual'] ?? 0)),
+                'modificar' => $this->guardar($config, $datos['campos'] ?? [], (int) ($datos['id'] ?? 0), $datos['archivos'] ?? [], (int) ($datos['usuario_actual'] ?? 0)),
                 'estado' => $this->cambiarEstado($config, (int) ($datos['id'] ?? 0), (int) ($datos['valor'] ?? -1), (int) ($datos['usuario_actual'] ?? 0)),
                 default => ['status' => false, 'msj' => 'Acción inválida.'],
             };
@@ -40,7 +40,12 @@ class GestionClinica extends Conexion
 
     private function conexion(array $config): PDO
     {
-        return $config['db'] === 'negocio' ? $this->getConnectionNegocio() : $this->getConnectionSeguridad();
+        static $negocio = null;
+        static $seguridad = null;
+        if ($config['db'] === 'negocio') {
+            return $negocio ??= new PDO(natysMariaDbDsn(DB_HOST_NEGOCIO, DB_PORT_NEGOCIO, DB_NAME_NEGOCIO), DB_USER_NEGOCIO, DB_PASS_NEGOCIO, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]);
+        }
+        return $seguridad ??= new PDO(natysMariaDbDsn(DB_HOST_SECURITY, DB_PORT_SECURITY, DB_NAME_SECURITY), DB_USER_SECURITY, DB_PASS_SECURITY, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]);
     }
 
     private function opciones(array $config): array
@@ -70,7 +75,7 @@ class GestionClinica extends Conexion
                 continue;
             }
             [$base, $sql] = $consultas[$fuente];
-            $conexion = $base === 'negocio' ? $this->getConnectionNegocio() : $this->getConnectionSeguridad();
+            $conexion = $this->conexion(['db' => $base]);
             $resultado[$fuente] = $conexion->query($sql)->fetchAll(PDO::FETCH_KEY_PAIR);
         }
         return $resultado;
@@ -187,7 +192,7 @@ class GestionClinica extends Conexion
         return $objeto !== false && $objeto->format($formato) === $fecha;
     }
 
-    private function guardar(array $config, array $entrada, int $id, array $archivos): array
+    private function guardar(array $config, array $entrada, int $id, array $archivos, int $usuarioActual): array
     {
         if ($id < 0 || !is_array($entrada)) {
             throw new \InvalidArgumentException('Datos de formulario inválidos.');
@@ -199,6 +204,15 @@ class GestionClinica extends Conexion
         $conexion->beginTransaction();
         try {
             switch ($config['special'] ?? '') {
+                case 'servicio':
+                    $archivoNuevo = $this->guardarImagenServicio($archivos['imagen'] ?? null, $crear);
+                    if ($archivoNuevo !== null) {
+                        $datos['imagen'] = $archivoNuevo;
+                    }
+                    $datos['moneda_referencia'] = 'USD';
+                    $this->validarFechasRelacionadas($config['table'], $datos);
+                    $id = $this->escribir($conexion, $config['table'], $config['pk'], $id, $datos);
+                    break;
                 case 'paciente':
                 case 'profesional':
                     $id = $this->guardarPersona($conexion, $config, $datos, $id);
@@ -260,6 +274,9 @@ class GestionClinica extends Conexion
                     $id = $this->escribir($conexion, $config['table'], $config['pk'], $id, $datos);
                     break;
             }
+            if ($this->esCatalogoFinanciero($config)) {
+                $this->auditarFinanzas($conexion, $config['table'], $crear ? 'registrar' : 'modificar', $id, $usuarioActual);
+            }
             $conexion->commit();
             return ['status' => true, 'msj' => $crear ? 'Registro creado.' : 'Registro actualizado.', 'id' => $id];
         } catch (\Throwable $e) {
@@ -304,6 +321,20 @@ class GestionClinica extends Conexion
     {
         if (($datos['tipo_documento'] === null) !== ($datos['numero_documento'] === null)) {
             throw new \InvalidArgumentException('El tipo y número de documento deben completarse juntos.');
+        }
+        if ($config['special'] === 'paciente') {
+            $fechaNacimiento = DateTimeImmutable::createFromFormat('!Y-m-d', (string) ($datos['fecha_nacimiento'] ?? ''));
+            if ($fechaNacimiento === false) {
+                throw new \InvalidArgumentException('Completa una fecha de nacimiento válida.');
+            }
+            $hoy = new DateTimeImmutable('today');
+            if ($fechaNacimiento > $hoy) {
+                throw new \InvalidArgumentException('La fecha de nacimiento no puede ser futura.');
+            }
+            if ($fechaNacimiento->diff($hoy)->y < 18
+                && (empty($datos['representante_nombres']) || empty($datos['representante_apellidos']) || empty($datos['parentesco_o_vinculo']))) {
+                throw new \InvalidArgumentException('Los pacientes menores de 18 años deben registrar el nombre, apellido y vínculo de un representante.');
+            }
         }
         $camposPersona = array_intersect_key($datos, array_flip(['nombres','apellidos','tipo_documento','numero_documento','fecha_nacimiento','telefono','correo','direccion']));
         $id = $this->escribir($conexion, 'personas', 'id_persona', $id, $camposPersona);
@@ -385,6 +416,9 @@ class GestionClinica extends Conexion
 
     private function validarFechasRelacionadas(string $tabla, array $datos): void
     {
+        if ($tabla === 'servicios_clinica' && (float) ($datos['precio_usd'] ?? 0) <= 0) {
+            throw new \InvalidArgumentException('El precio en USD debe ser mayor que cero.');
+        }
         if ($tabla === 'citas' && $datos['fin'] !== null && $datos['fin'] <= $datos['inicio']) {
             throw new \InvalidArgumentException('El fin de la cita debe ser posterior al inicio.');
         }
@@ -425,6 +459,33 @@ class GestionClinica extends Conexion
         return $rutaRelativa;
     }
 
+    private function guardarImagenServicio(mixed $archivo, bool $requerido): ?string
+    {
+        if (!is_array($archivo) || ($archivo['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
+            if ($requerido) {
+                throw new \InvalidArgumentException('Selecciona una imagen del servicio.');
+            }
+            return null;
+        }
+        if (($archivo['error'] ?? -1) !== UPLOAD_ERR_OK || ($archivo['size'] ?? 0) > 5 * 1024 * 1024 || !is_uploaded_file($archivo['tmp_name'] ?? '')) {
+            throw new \InvalidArgumentException('La imagen no pudo cargarse o supera 5 MB.');
+        }
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($archivo['tmp_name']);
+        $permitidos = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        if (!isset($permitidos[$mime])) {
+            throw new \InvalidArgumentException('La imagen debe ser JPG, PNG o WebP.');
+        }
+        $ruta = 'assets/img/servicios/' . bin2hex(random_bytes(16)) . '.' . $permitidos[$mime];
+        $destino = dirname(__DIR__, 2) . '/' . $ruta;
+        if (!is_dir(dirname($destino)) && !mkdir(dirname($destino), 0755, true)) {
+            throw new \InvalidArgumentException('No se pudo preparar la carpeta de imágenes.');
+        }
+        if (!move_uploaded_file($archivo['tmp_name'], $destino)) {
+            throw new \InvalidArgumentException('No se pudo guardar la imagen del servicio.');
+        }
+        return $ruta;
+    }
+
     private function cambiarEstado(array $config, int $id, int $valor, int $usuarioActual): array
     {
         if ($id < 1 || !in_array($valor, [0, 1], true)) {
@@ -446,8 +507,36 @@ class GestionClinica extends Conexion
         if (!$this->existe($conexion, $tabla, $pk, $id)) {
             throw new \InvalidArgumentException('Registro no encontrado.');
         }
+        if ($this->esCatalogoFinanciero($config)) {
+            $conexion->beginTransaction();
+        }
         $sentencia = $conexion->prepare('UPDATE ' . $tabla . ' SET ' . $config['active'] . ' = :valor WHERE ' . $pk . ' = :id');
-        $sentencia->execute([':valor' => $valor, ':id' => $id]);
+        try {
+            $sentencia->execute([':valor' => $valor, ':id' => $id]);
+            if ($this->esCatalogoFinanciero($config)) {
+                $this->auditarFinanzas($conexion, $tabla, $valor === 0 ? 'desactivar' : 'restaurar', $id, $usuarioActual);
+                $conexion->commit();
+            }
+        } catch (\Throwable $e) {
+            if ($conexion->inTransaction()) {
+                $conexion->rollBack();
+            }
+            throw $e;
+        }
         return ['status' => true, 'msj' => $valor === 0 ? 'Registro enviado a inactivos.' : 'Registro restaurado.'];
+    }
+
+    private function esCatalogoFinanciero(array $config): bool
+    {
+        return in_array($config['table'], ['servicios_clinica','metodos_pago_clinica','insumos_clinica','proveedores_clinica'], true);
+    }
+
+    private function auditarFinanzas(PDO $conexion, string $modulo, string $accion, int $id, int $usuario): void
+    {
+        if ($usuario < 1) {
+            throw new \InvalidArgumentException('No se identificó al usuario para la bitácora.');
+        }
+        $sentencia = $conexion->prepare('INSERT INTO bitacora_finanzas (id_usuario_seguridad, modulo, accion, id_registro) VALUES (:usuario,:modulo,:accion,:registro)');
+        $sentencia->execute([':usuario' => $usuario, ':modulo' => $modulo, ':accion' => $accion, ':registro' => $id]);
     }
 }
