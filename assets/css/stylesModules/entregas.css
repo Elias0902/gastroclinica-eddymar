@@ -1,0 +1,707 @@
+/* ==============================================
+   ESTILOS PARA MODO OSCURO - ENTREGAS
+   ============================================== */
+body.dark-mode .page-header-custom h3 {
+    color: #ffffff !important;
+}
+
+body.dark-mode .page-header-custom .breadcrumb-item.active {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .card {
+    background-color: #1a1f2e !important;
+    border-color: #3a4051 !important;
+}
+
+body.dark-mode .card-header {
+    background-color: #2a3041 !important;
+    color: #ffffff !important;
+    border-color: #3a4051 !important;
+}
+
+body.dark-mode .card-body {
+    background-color: #1a1f2e !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .table {
+    background-color: #1a1f2e !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .table thead th {
+    background-color: #2a3041 !important;
+    color: #ffffff !important;
+    border-color: #3a4051 !important;
+}
+
+body.dark-mode .table tbody tr {
+    background-color: #1a1f2e !important;
+}
+
+body.dark-mode .table tbody tr td {
+    background-color: transparent !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .table tbody tr:nth-child(even) {
+    background-color: #222838 !important;
+}
+
+body.dark-mode .table tbody tr:hover {
+    background-color: #2a3041 !important;
+}
+
+/* Estilos para modo oscuro usando data-background-color */
+body[data-background-color="dark"] .page-header-custom h3 {
+    color: #ffffff !important;
+}
+
+body[data-background-color="dark"] .page-header-custom .breadcrumb-item.active {
+    color: #9ca3af !important;
+}
+
+body[data-background-color="dark"] .card {
+    background-color: #1a1f2e !important;
+    border-color: #3a4051 !important;
+}
+
+body[data-background-color="dark"] .card-header {
+    background-color: #2a3041 !important;
+    color: #ffffff !important;
+    border-color: #3a4051 !important;
+}
+
+body[data-background-color="dark"] .card-body {
+    background-color: #1a1f2e !important;
+    color: #e7e9f0 !important;
+}
+
+body[data-background-color="dark"] .table {
+    background-color: #1a1f2e !important;
+    color: #e7e9f0 !important;
+}
+
+body[data-background-color="dark"] .table thead th {
+    background-color: #2a3041 !important;
+    color: #ffffff !important;
+    border-color: #3a4051 !important;
+}
+
+body[data-background-color="dark"] .table tbody tr {
+    background-color: #1a1f2e !important;
+}
+
+body[data-background-color="dark"] .table tbody tr td {
+    background-color: transparent !important;
+    color: #e7e9f0 !important;
+}
+
+body[data-background-color="dark"] .table tbody tr:nth-child(even) {
+    background-color: #222838 !important;
+}
+
+body[data-background-color="dark"] .table tbody tr:hover {
+    background-color: #2a3041 !important;
+}
+
+/* ==============================================
+   ESTILOS RESPONSIVE PARA ENTREGAS
+   ============================================== */
+
+/* Ajustes para móvil */
+@media (max-width: 767px) {
+    /* Reducir padding del contenedor */
+    .container-fluid.px-4 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    
+    /* Ajustar header de página */
+    .page-header-custom {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+    
+    .page-header-custom .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+        width: 100%;
+    }
+    
+    .page-header-custom button {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    /* Ajustar icono del header */
+    .page-header-custom .icon-circle {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .page-header-custom .icon-circle i {
+        font-size: 16px !important;
+    }
+    
+    .page-header-custom h3 {
+        font-size: 1.25rem !important;
+    }
+    
+    /* Ajustar breadcrumb */
+    .breadcrumb {
+        font-size: 0.8rem !important;
+    }
+    
+    /* Ajustar card header */
+    .card-header {
+        padding: 12px 15px !important;
+    }
+    
+    .card-header h4 {
+        font-size: 1rem !important;
+    }
+    
+    /* Ajustar filtros en móvil */
+    .card-header .btn-group {
+        flex-direction: column !important;
+        width: 100% !important;
+        margin-top: 10px !important;
+    }
+    
+    .card-header .btn-group .btn {
+        width: 100% !important;
+        margin-bottom: 5px !important;
+    }
+    
+    /* Ajustar espaciado superior */
+    div[style*="padding-top: 120px"] {
+        padding-top: 80px !important;
+    }
+    
+    /* Ajustar botones de acción en cards móviles */
+    .table-responsive-standard .table-standard td .btn-group .btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Ajustar badge en móvil */
+    .table-responsive-standard .table-standard td:first-child .badge {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+}
+
+/* Ajustes para tablets */
+@media (min-width: 768px) and (max-width: 991px) {
+    .page-header-custom h3 {
+        font-size: 1.35rem !important;
+    }
+    
+    .card-header h4 {
+        font-size: 1.1rem !important;
+    }
+}
+
+/* ==============================================
+   ESTILOS RESPONSIVE PARA PAGINACIÓN DATATABLES
+   ============================================== */
+
+/* Ajustes para paginación en móvil */
+@media (max-width: 767px) {
+    /* Contenedor de información de paginación */
+    .dataTables_info {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 0 !important;
+        font-size: 0.85rem !important;
+        order: 1;
+    }
+    
+    /* Contenedor de paginación */
+    .dataTables_paginate {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 0 !important;
+        order: 2;
+    }
+    
+    /* Botones de paginación */
+    .dataTables_paginate .paginate_button {
+        display: inline-block !important;
+        margin: 2px !important;
+        padding: 6px 12px !important;
+        font-size: 0.85rem !important;
+        border-radius: 6px !important;
+        min-width: 36px !important;
+    }
+    
+    .dataTables_paginate .paginate_button.current {
+        background: #dc3545 !important;
+        color: white !important;
+        border: none !important;
+    }
+    
+    .dataTables_paginate .paginate_button:hover {
+        background: #c82333 !important;
+        color: white !important;
+    }
+    
+    /* Contenedor principal de DataTables */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+    
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+        width: auto !important;
+        display: inline-block !important;
+    }
+    
+    /* Ajustar el contenedor de la tabla y paginación */
+    .dataTables_wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    .dataTables_wrapper .row {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    
+    .dataTables_wrapper .row .col-sm-12 {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+}
+
+/* ==============================================
+   CAMION VISUAL + PEDIDO LIST
+   ============================================== */
+.camion-card {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    padding: 8px 10px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,.05);
+}
+.camion-header {
+    font-size: 11px;
+    font-weight: 700;
+    color: #dc3545;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 5px;
+}
+.camion-header i { font-size: 16px; }
+.camion-header small {
+    font-size: 10px;
+    color: #666;
+    font-weight: 400;
+}
+.camion-barra {
+    height: 6px;
+    background: #e9ecef;
+    border-radius: 3px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+.camion-barra-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #dc3545, #c82333);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+.camion-grid {
+    display: grid;
+    grid-template-columns: 22px repeat(30, 1fr);
+    gap: 1.5px;
+    margin-bottom: 5px;
+    padding: 3px 4px;
+    background: #2a2a2a;
+    border-radius: 5px;
+}
+.camion-fila-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    font-weight: 600;
+    color: #888;
+    min-height: 10px;
+    line-height: 1;
+}
+.camion-seat {
+    aspect-ratio: 1.2;
+    border-radius: 1.5px 1.5px 2.5px 2.5px;
+    min-height: 10px;
+    transition: all 0.2s;
+}
+.camion-seat.ocupado {
+    background: #dc3545;
+    border: 1px solid #c82333;
+    box-shadow: inset 0 -2px 0 #a71d2a;
+}
+.camion-seat.libre {
+    background: #4a4a4a;
+    border: 1px solid #5a5a5a;
+    box-shadow: inset 0 -2px 0 #333;
+}
+.camion-seat.libre:hover {
+    background: #5a5a5a;
+    border-color: #6a6a6a;
+}
+.camion-stats {
+    display: flex;
+    justify-content: space-around;
+    font-size: 10px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 3px;
+}
+.camion-limites {
+    font-size: 8px;
+    color: #999;
+    line-height: 1.2;
+}
+.camion-aclaracion {
+    font-size: 9.5px;
+    color: #666;
+    line-height: 1.3;
+    margin-bottom: 3px;
+}
+body.dark-mode .camion-aclaracion,
+body[data-background-color="dark"] .camion-aclaracion { color: #9ca3af; }
+
+/* Pedido list */
+.pedido-list-container {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+}
+.pedido-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: #f1f3f5;
+    font-size: 12px;
+    font-weight: 600;
+    color: #333;
+    border-bottom: 1px solid #e0e0e0;
+}
+.pedido-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.15s;
+}
+.pedido-list-item:last-child { border-bottom: none; }
+.pedido-list-item:hover { background: #f8f9fa; }
+.pedido-list-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+}
+.pedido-list-num {
+    font-weight: 700;
+    color: #dc3545;
+    font-size: 13px;
+    min-width: 45px;
+}
+.pedido-list-cliente {
+    font-size: 13px;
+    color: #333;
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.pedido-list-actions {
+    display: flex;
+    gap: 4px;
+}
+.pedido-list-actions .btn {
+    padding: 2px 8px;
+    font-size: 12px;
+}
+
+/* Dark mode - modal registro */
+body.dark-mode #entregaModal .modal-body {
+    background: #1a1f2e !important;
+}
+body.dark-mode #entregaModal .modal-footer {
+    background: #1a1f2e !important;
+    border-top-color: #3a4051 !important;
+}
+body.dark-mode #entregaModal label {
+    color: #e7e9f0 !important;
+}
+body.dark-mode #entregaModal .form-control,
+body.dark-mode #entregaModal .form-select {
+    background: #2a3041;
+    color: #e7e9f0;
+    border-color: #3a4051;
+}
+body.dark-mode #entregaModal .form-control:read-only {
+    background: #222838;
+    color: #9ca3af;
+}
+
+/* Dark mode - modal detalle */
+body.dark-mode #detalleModal .modal-body {
+    background: #1a1f2e !important;
+}
+body.dark-mode #detalleModal .modal-footer {
+    background: #1a1f2e !important;
+    border-top-color: #3a4051 !important;
+}
+body.dark-mode #detalleModal [style*="background:#fff"] {
+    background: #1a1f2e !important;
+}
+body.dark-mode #detalleModal [style*="color:#333"] {
+    color: #e7e9f0 !important;
+}
+body.dark-mode #detalleModal [style*="color:#555"] {
+    color: #9ca3af !important;
+}
+body.dark-mode #detalleModal [style*="background:#f8d7da"] {
+    background: #3a2022 !important;
+}
+body.dark-mode #detalleModal #detallePedidosList [style*="border-bottom:1px solid #eee"] {
+    border-bottom-color: #2a3041 !important;
+}
+body.dark-mode #detalleModal #detallePedidosList [style*="color:#555"] {
+    color: #9ca3af !important;
+}
+body.dark-mode #detalleModal #detallePedidosList .badge.bg-secondary {
+    background: #4a5568 !important;
+}
+
+/* Dark mode */
+body.dark-mode .camion-card {
+    background: #1a1f2e;
+    border-color: #3a4051;
+}
+body.dark-mode .camion-header { color: #f08080; }
+body.dark-mode .camion-header small { color: #9ca3af; }
+body.dark-mode .camion-barra { background: #2a3041; }
+body.dark-mode .camion-grid { background: #1a1a1a; }
+body.dark-mode .camion-seat.libre {
+    background: #3a3a3a;
+    border-color: #4a4a4a;
+    box-shadow: inset 0 -2px 0 #2a2a2a;
+}
+body.dark-mode .camion-stats { color: #e7e9f0; }
+body.dark-mode .camion-limites { color: #6b7280; }
+body.dark-mode .pedido-list-container {
+    background: #1a1f2e;
+    border-color: #3a4051;
+}
+body.dark-mode .pedido-list-header {
+    background: #2a3041;
+    color: #e7e9f0;
+    border-color: #3a4051;
+}
+body.dark-mode .pedido-list-item { border-color: #2a3041; }
+body.dark-mode .pedido-list-item:hover { background: #222838; }
+body.dark-mode .pedido-list-cliente { color: #e7e9f0; }
+
+body[data-background-color="dark"] #entregaModal .modal-body {
+    background: #1a1f2e !important;
+}
+body[data-background-color="dark"] #entregaModal .modal-footer {
+    background: #1a1f2e !important;
+    border-top-color: #3a4051 !important;
+}
+body[data-background-color="dark"] #entregaModal label {
+    color: #e7e9f0 !important;
+}
+body[data-background-color="dark"] #entregaModal .form-control,
+body[data-background-color="dark"] #entregaModal .form-select {
+    background: #2a3041;
+    color: #e7e9f0;
+    border-color: #3a4051;
+}
+body[data-background-color="dark"] #entregaModal .form-control:read-only {
+    background: #222838;
+    color: #9ca3af;
+}
+body[data-background-color="dark"] #detalleModal .modal-body {
+    background: #1a1f2e !important;
+}
+body[data-background-color="dark"] #detalleModal .modal-footer {
+    background: #1a1f2e !important;
+    border-top-color: #3a4051 !important;
+}
+body[data-background-color="dark"] #detalleModal [style*="background:#fff"] {
+    background: #1a1f2e !important;
+}
+body[data-background-color="dark"] #detalleModal [style*="color:#333"] {
+    color: #e7e9f0 !important;
+}
+body[data-background-color="dark"] #detalleModal [style*="color:#555"] {
+    color: #9ca3af !important;
+}
+body[data-background-color="dark"] #detalleModal [style*="background:#f8d7da"] {
+    background: #3a2022 !important;
+}
+body[data-background-color="dark"] #detalleModal #detallePedidosList [style*="border-bottom:1px solid #eee"] {
+    border-bottom-color: #2a3041 !important;
+}
+body[data-background-color="dark"] #detalleModal #detallePedidosList [style*="color:#555"] {
+    color: #9ca3af !important;
+}
+body[data-background-color="dark"] #detalleModal #detallePedidosList .badge.bg-secondary {
+    background: #4a5568 !important;
+}
+body[data-background-color="dark"] .camion-card {
+    background: #1a1f2e;
+    border-color: #3a4051;
+}
+body[data-background-color="dark"] .camion-header { color: #f08080; }
+body[data-background-color="dark"] .camion-header small { color: #9ca3af; }
+body[data-background-color="dark"] .camion-barra { background: #2a3041; }
+body[data-background-color="dark"] .camion-grid { background: #1a1a1a; }
+body[data-background-color="dark"] .camion-seat.libre {
+    background: #3a3a3a;
+    border-color: #4a4a4a;
+    box-shadow: inset 0 -2px 0 #2a2a2a;
+}
+body[data-background-color="dark"] .camion-stats { color: #e7e9f0; }
+body[data-background-color="dark"] .camion-limites { color: #6b7280; }
+body[data-background-color="dark"] .pedido-list-container {
+    background: #1a1f2e;
+    border-color: #3a4051;
+}
+body[data-background-color="dark"] .pedido-list-header {
+    background: #2a3041;
+    color: #e7e9f0;
+    border-color: #3a4051;
+}
+body[data-background-color="dark"] .pedido-list-item { border-color: #2a3041; }
+body[data-background-color="dark"] .pedido-list-item:hover { background: #222838; }
+body[data-background-color="dark"] .pedido-list-cliente { color: #e7e9f0; }
+
+/* ============================================================
+   Botones de la lista de pedidos (ver / quitar) - bonitos
+   ============================================================ */
+.pedido-btn {
+    border: none;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+.pedido-btn-ver { background: rgba(13,110,253,.12); color: #0d6efd; }
+.pedido-btn-ver:hover {
+    background: #0d6efd;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(13,110,253,.4);
+}
+.pedido-btn-quitar { background: rgba(220,53,69,.12); color: #dc3545; }
+.pedido-btn-quitar:hover {
+    background: #dc3545;
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(220,53,69,.4);
+}
+body.dark-mode .pedido-btn-ver,
+body[data-background-color="dark"] .pedido-btn-ver { background: rgba(96,165,250,.18); color: #60a5fa; }
+body.dark-mode .pedido-btn-ver:hover,
+body[data-background-color="dark"] .pedido-btn-ver:hover { background: #2563eb; color: #fff; }
+body.dark-mode .pedido-btn-quitar,
+body[data-background-color="dark"] .pedido-btn-quitar { background: rgba(248,113,113,.18); color: #f87171; }
+body.dark-mode .pedido-btn-quitar:hover,
+body[data-background-color="dark"] .pedido-btn-quitar:hover { background: #dc3545; color: #fff; }
+
+/* ============================================================
+   Trompas decorativas del camión (solo visual)
+   ============================================================ */
+.camion-vagon {
+    display: flex;
+    align-items: stretch;
+    gap: 3px;
+    margin-bottom: 5px;
+}
+.camion-vagon .camion-grid {
+    flex: 1;
+    margin-bottom: 0;
+}
+/* Cabina del camión (forma de camión, mirando a la izquierda) */
+.camion-trompa {
+    flex: 0 0 56px;
+    width: 56px;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    box-shadow: none;
+}
+.camion-trompa svg {
+    width: 100%;
+    height: auto;
+    max-height: 100px;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.25));
+}
+/* Dos extremos traseros (derecha) */
+.camion-traseras {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 4px;
+    width: 9px;
+    padding: 3px 0;
+}
+.camion-traseras span {
+    flex: 1;
+    background: linear-gradient(90deg, #c82333, #dc3545);
+    border-radius: 2px 4px 4px 2px;
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.25);
+}
+
+/* ============================================================
+   Modo oscuro para el modal de detalle (SweetAlert2)
+   ============================================================ */
+body.dark-mode .swal-detalle,
+body[data-background-color="dark"] .swal-detalle {
+    background: #1a1f2e !important;
+    color: #e7e9f0 !important;
+}
+body.dark-mode .swal-detalle .swal2-title,
+body[data-background-color="dark"] .swal-detalle .swal2-title { color: #f08080 !important; }
+body.dark-mode .swal-detalle .swal2-html-container,
+body[data-background-color="dark"] .swal-detalle .swal2-html-container { color: #e7e9f0 !important; }
+body.dark-mode .swal-detalle strong,
+body[data-background-color="dark"] .swal-detalle strong { color: #ffffff !important; }
+body.dark-mode .swal-detalle table,
+body[data-background-color="dark"] .swal-detalle table { color: #e7e9f0 !important; }
+body.dark-mode .swal-detalle thead tr,
+body[data-background-color="dark"] .swal-detalle thead tr { background: #2a3041 !important; }
+body.dark-mode .swal-detalle th,
+body.dark-mode .swal-detalle td,
+body[data-background-color="dark"] .swal-detalle th,
+body[data-background-color="dark"] .swal-detalle td {
+    color: #e7e9f0 !important;
+    border-color: #3a4051 !important;
+}

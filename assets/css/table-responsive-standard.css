@@ -1,0 +1,216 @@
+/* ==============================================
+   ESTÁNDAR CSS PARA TABLAS RESPONSIVE
+   Convierte tablas en cards verticales en móviles
+   ============================================== */
+
+/* Estilos base para la tabla responsive */
+.table-responsive-standard {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* En desktop: mostrar tabla normal */
+@media (min-width: 768px) {
+    .table-responsive-standard .table-standard {
+        display: table;
+    }
+    
+    .table-responsive-standard .table-standard thead {
+        display: table-header-group;
+    }
+    
+    .table-responsive-standard .table-standard tbody {
+        display: table-row-group;
+    }
+    
+    .table-responsive-standard .table-standard tr {
+        display: table-row;
+    }
+    
+    .table-responsive-standard .table-standard th,
+    .table-responsive-standard .table-standard td {
+        display: table-cell;
+    }
+}
+
+/* En móvil: convertir tabla en cards verticales */
+@media (max-width: 767px) {
+    .table-responsive-standard .table-standard {
+        display: block;
+        width: 100%;
+    }
+    
+    /* Ocultar el encabezado de la tabla en móvil */
+    .table-responsive-standard .table-standard thead {
+        display: none;
+    }
+    
+    .table-responsive-standard .table-standard tbody {
+        display: block;
+        width: 100%;
+    }
+    
+    .table-responsive-standard .table-standard tr {
+        display: block;
+        width: 100%;
+        margin-bottom: 15px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        border: 1px solid #e0e0e0;
+    }
+    
+    .table-responsive-standard .table-standard tr:hover {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        transform: translateY(-2px);
+        transition: all 0.3s ease;
+    }
+    
+    .table-responsive-standard .table-standard td {
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        padding: 12px 15px;
+        border-bottom: 1px solid #f0f0f0;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    
+    .table-responsive-standard .table-standard td:last-child {
+        border-bottom: none;
+    }
+    
+    /* Agregar etiquetas antes de cada celda usando data-label */
+    .table-responsive-standard .table-standard td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #dc3545;
+        flex: 0 0 auto;
+        width: 120px;
+        margin-right: 15px;
+        display: flex;
+        align-items: center;
+    }
+    
+    /* Contenedor para el contenido de la celda */
+    .table-responsive-standard .table-standard td > span,
+    .table-responsive-standard .table-standard td > div,
+    .table-responsive-standard .table-standard td > a,
+    .table-responsive-standard .table-standard td > i,
+    .table-responsive-standard .table-standard td > .badge {
+        flex: 1 1 auto;
+        text-align: right;
+        word-wrap: break-word;
+        word-break: break-word;
+        min-width: 0;
+    }
+    
+    /* Para contenido de texto directo, crear un wrapper con ::after */
+    .table-responsive-standard .table-standard td {
+        position: relative;
+    }
+    
+    /* Excepción para botones de acción */
+    .table-responsive-standard .table-standard td .btn-group {
+        flex: 1;
+        text-align: right;
+        margin-left: auto;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+    
+    /* Estilo especial para la primera celda (ID) */
+    .table-responsive-standard .table-standard td:first-child {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        color: white;
+        font-weight: 600;
+    }
+    
+    .table-responsive-standard .table-standard td:first-child::before {
+        color: rgba(255, 255, 255, 0.9);
+    }
+    
+    .table-responsive-standard .table-standard td:first-child .badge {
+        background: rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+    
+    /* Ajustar botones de acción en móvil */
+    .table-responsive-standard .table-standard td .btn-group {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+    }
+    
+    .table-responsive-standard .table-standard td .btn-group .btn {
+        flex: 1;
+        text-align: center;
+    }
+}
+
+/* Modo oscuro para tablas responsive */
+@media (max-width: 767px) {
+    body.dark-mode .table-responsive-standard .table-standard tr,
+    body[data-background-color="dark"] .table-responsive-standard .table-standard tr {
+        background: #1a1f2e;
+        border-color: #3a4051;
+    }
+    
+    body.dark-mode .table-responsive-standard .table-standard tr:hover,
+    body[data-background-color="dark"] .table-responsive-standard .table-standard tr:hover {
+        background: #2a3041;
+    }
+    
+    body.dark-mode .table-responsive-standard .table-standard td,
+    body[data-background-color="dark"] .table-responsive-standard .table-standard td {
+        border-bottom-color: #3a4051;
+        color: #e7e9f0;
+    }
+    
+    body.dark-mode .table-responsive-standard .table-standard td::before,
+    body[data-background-color="dark"] .table-responsive-standard .table-standard td::before {
+        color: #ff6b6b;
+    }
+    
+    body.dark-mode .table-responsive-standard .table-standard td:first-child,
+    body[data-background-color="dark"] .table-responsive-standard .table-standard td:first-child {
+        background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    }
+}
+
+/* Animaciones suaves */
+.table-responsive-standard .table-standard tr {
+    transition: all 0.3s ease;
+}
+
+/* Scrollbar personalizado para table-responsive en desktop */
+.table-responsive-standard::-webkit-scrollbar {
+    height: 8px;
+}
+
+.table-responsive-standard::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+.table-responsive-standard::-webkit-scrollbar-thumb {
+    background: #dc3545;
+    border-radius: 4px;
+}
+
+.table-responsive-standard::-webkit-scrollbar-thumb:hover {
+    background: #c82333;
+}
+
+/* Modo oscuro para scrollbar */
+body.dark-mode .table-responsive-standard::-webkit-scrollbar-track,
+body[data-background-color="dark"] .table-responsive-standard::-webkit-scrollbar-track {
+    background: #2a3041;
+}
+
+body.dark-mode .table-responsive-standard::-webkit-scrollbar-thumb,
+body[data-background-color="dark"] .table-responsive-standard::-webkit-scrollbar-thumb {
+    background: #dc3545;
+}

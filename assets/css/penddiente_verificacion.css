@@ -1,0 +1,291 @@
+/* ── Variables ──────────────────────────────────────────────────────────── */
+:root {
+    --red:      #cc1d1d;
+    --red-dark: #a81717;
+    --text:     #1a1b2b;
+    --gray:     #6b7280;
+    --border:   #e5e7eb;
+    --bg-body:  #eaeaea;
+    --bg-card:  #ffffff;
+    --bg-input: #f4f6f9;
+    --shadow:   0 10px 40px rgba(0,0,0,.10);
+}
+
+body.dark-mode, html[data-theme="dark"] {
+    --text:     #e7e9f0;
+    --gray:     #9ca3af;
+    --border:   #2a3041;
+    --bg-body:  #1a1b2b;
+    --bg-card:  #1a1f2e;
+    --bg-input: #252b3b;
+    --shadow:   0 10px 40px rgba(0,0,0,.35);
+}
+
+/* ── Reset / Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg-body);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    transition: background .3s, color .3s;
+}
+
+/* ── Card ───────────────────────────────────────────────────────────────── */
+.card {
+    background: var(--bg-card);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.card-header {
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    padding: 36px 32px 28px;
+    text-align: center;
+    color: #fff;
+}
+
+.card-header .icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 28px;
+}
+
+.card-header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.card-header p {
+    font-size: 14px;
+    opacity: .85;
+}
+
+/* ── Body ───────────────────────────────────────────────────────────────── */
+.card-body {
+    padding: 28px 32px 32px;
+}
+
+/* ── Steps ──────────────────────────────────────────────────────────────── */
+.steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.step-text {
+    font-size: 14px;
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ── Alert info ─────────────────────────────────────────────────────────── */
+.alert-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: #e9f7ff;
+    border: 1px solid #b8daff;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: #31708f;
+    margin-bottom: 22px;
+    line-height: 1.5;
+}
+
+body.dark-mode .alert-info,
+html[data-theme="dark"] .alert-info {
+    background: #1a2d3d;
+    border-color: #1e4060;
+    color: #7ec8e3;
+}
+
+/* ── Primary button ─────────────────────────────────────────────────────── */
+.btn-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: opacity .2s, transform .15s;
+    margin-bottom: 24px;
+}
+
+.btn-login:hover {
+    opacity: .9;
+    transform: translateY(-1px);
+    color: #fff;
+}
+
+/* ── Divider ────────────────────────────────────────────────────────────── */
+.divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 0 22px;
+}
+
+/* ── Resend box ─────────────────────────────────────────────────────────── */
+.resend-box {
+    text-align: center;
+}
+
+.resend-box > p {
+    font-size: 14px;
+    color: var(--gray);
+    margin-bottom: 8px;
+}
+
+.btn-resend {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 24px;
+    background: var(--bg-input);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+}
+
+.btn-resend:hover {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.btn-resend:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+#resend-cooldown {
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 8px;
+    min-height: 18px;
+}
+
+/* ── Secondary link ─────────────────────────────────────────────────────── */
+.link-secondary {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+    color: var(--gray);
+    text-decoration: none;
+    transition: color .2s;
+}
+
+.link-secondary:hover {
+    color: var(--red);
+}
+
+/* ── SMTP fallback block ─────────────────────────────────────────────────── */
+.smtp-fallback {
+    background: #fff8e1;
+    border: 1px solid #ffc107;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+body.dark-mode .smtp-fallback,
+html[data-theme="dark"] .smtp-fallback {
+    background: #2a2010;
+    border-color: #7a5c00;
+}
+
+.smtp-fallback p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #856404;
+    margin-bottom: 8px;
+}
+
+body.dark-mode .smtp-fallback p,
+html[data-theme="dark"] .smtp-fallback p {
+    color: #ffd54f;
+}
+
+.smtp-fallback a.url {
+    word-break: break-all;
+    font-size: 12px;
+    color: #0d6efd;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.smtp-fallback .btn-confirm {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: #fff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: opacity .2s;
+}
+
+.smtp-fallback .btn-confirm:hover {
+    opacity: .88;
+    color: #fff;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────────────── */
+@media (max-width: 520px) {
+    .card-header  { padding: 28px 20px 22px; }
+    .card-body    { padding: 22px 20px 26px; }
+}

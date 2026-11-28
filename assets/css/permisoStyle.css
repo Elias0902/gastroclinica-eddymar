@@ -1,0 +1,648 @@
+        body {
+            background-color: #f8f9fa;
+        }
+
+        /* ===== HEADER ESTILIZADO ===== */
+        .page-header-custom {
+            background: white;
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .icon-circle i {
+            font-size: 16px;
+        }
+
+        /* ===== CARDS ===== */
+        .card-custom {
+            border-radius: 12px;
+            overflow: hidden;
+            border: none;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+
+        .card-header-gradient {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            padding: 12px 20px;
+        }
+
+        .card-header-gradient h4 {
+            color: white;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* ===== TABLAS ===== */
+        .table-custom thead th {
+            background: #f8f9fa;
+            color: #dc3545;
+            font-weight: 600;
+            border-bottom: 2px solid #dc3545;
+            padding: 10px 12px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .table-custom tbody td {
+            padding: 8px 12px;
+            vertical-align: middle;
+        }
+
+        .table-custom tbody tr {
+            transition: all 0.2s;
+        }
+
+        .table-custom tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* ===== BADGES ===== */
+        .badge-custom {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.8rem;
+        }
+
+        .badge-rojo {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-gris {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .badge-activo {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-inactivo {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        /* ===== BOTONES ===== */
+        .btn-accion {
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.75rem;
+            transition: all 0.2s;
+        }
+
+        .btn-ver {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-editar {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-eliminar {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-restaurar {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-accion:hover {
+            opacity: 0.85;
+            color: white;
+        }
+
+        .btn-registrar {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .btn-outline-custom {
+            border: 1px solid #dc3545;
+            color: #dc3545;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-outline-custom:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-dark-custom {
+            background: #1a1a2e;
+            border: none;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+
+        .btn-dark-custom:hover {
+            background: #2d2d44;
+            color: white;
+        }
+
+        .btn-registrar:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* ===== USUARIOS SIDEBAR ===== */
+        .users-sidebar {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            height: calc(50vh - 80px);
+            min-height: 280px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .users-sidebar-header {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e9ecef;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .users-sidebar-header h5 {
+            color: white;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .users-search {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .users-search input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            background: #f8f9fa;
+            font-size: 0.9rem;
+        }
+
+        .users-search input:focus {
+            outline: none;
+            border-color: #dc3545;
+            background: white;
+        }
+
+        .users-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .user-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+        }
+
+        .user-item:hover {
+            background: #f8f9fa;
+        }
+
+        .user-item.active {
+            background: #fee2e2;
+            border: 1px solid #dc3545;
+        }
+
+        .user-avatar-placeholder {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-weight: 600;
+            color: #333;
+            font-size: 0.85rem;
+        }
+
+        .user-role {
+            font-size: 0.75rem;
+            color: #6c757d;
+        }
+
+        /* ===== DETALLE PANEL ===== */
+        .detail-panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 20px;
+            min-height: calc(50vh - 80px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .empty-state-icon {
+            width: 60px;
+            height: 60px;
+            background: #f8f9fa;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .empty-state-icon i {
+            font-size: 1.5rem;
+            color: #dc3545;
+        }
+
+        .empty-state h4 {
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .empty-state p {
+            color: #6c757d;
+        }
+
+        /* ===== PERMISOS TABLE ===== */
+        .permisos-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .permisos-header-custom {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            padding: 12px 20px;
+            color: white;
+        }
+
+        .permisos-header-custom h4 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .permiso-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            border: 2px solid #dc3545;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: white;
+            font-size: 0.7rem;
+        }
+
+        .permiso-check.active {
+            background: #dc3545;
+        }
+
+        .permiso-check.disabled {
+            background: #e9ecef;
+            border-color: #e9ecef;
+            cursor: not-allowed;
+        }
+
+        /* ===== ROLES CARDS ===== */
+        .roles-container {
+            margin-top: 15px;
+        }
+
+        .role-card-custom {
+            background: white;
+            border-radius: 10px;
+            padding: 12px 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.2s;
+        }
+
+        .role-card-custom:hover {
+            border-color: #dc3545;
+            box-shadow: 0 4px 15px rgba(220, 53, 69, 0.15);
+        }
+
+        .role-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .role-title {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .role-modules {
+            color: #6c757d;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .role-modules strong {
+            color: #dc3545;
+        }
+
+        /* ===== MODALES ===== */
+        .modal-header-custom {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 20px;
+            border: none;
+        }
+
+        .modal-title-custom {
+            font-weight: 600;
+            margin: 0;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-control-custom {
+            border-radius: 8px;
+            padding: 12px;
+            border: 1px solid #e9ecef;
+        }
+
+        .form-control-custom:focus {
+            outline: none;
+            border-color: #dc3545;
+            box-shadow: 0 0 0 3px rgba(220, 53, 69, 0.1);
+        }
+
+        .btn-guardar-custom {
+            background: #cc1d1d;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .btn-guardar-custom:hover {
+            opacity: 0.9;
+            color: white;
+        }
+
+        /* ===== SIMULACIÓN ALERT ===== */
+        .simulation-alert {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            color: #856404;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .simulation-alert.show {
+            display: block;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .users-sidebar {
+                height: auto;
+                max-height: 400px;
+            }
+        }
+
+        /* ==============================================
+           ESTILOS MODO OSCURO PARA PERFILES
+           ============================================== */
+        body.dark-mode {
+            background: #12131d !important;
+        }
+
+        body.dark-mode .page-header-custom {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .page-header-custom h4,
+        body.dark-mode .page-header-custom .fw-bold {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .page-header-custom p {
+            color: #9ca3af !important;
+        }
+
+        body.dark-mode .card-custom {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .card-header-gradient h4 {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .table-custom thead th {
+            background: #131725 !important;
+            color: #e7e9f0 !important;
+            border-bottom-color: #2a3041 !important;
+        }
+
+        body.dark-mode .table-custom tbody td {
+            color: #e7e9f0 !important;
+            border-bottom-color: #2a3041 !important;
+        }
+
+        body.dark-mode .table-custom tbody tr:hover {
+            background: rgba(255, 255, 255, 0.05) !important;
+        }
+
+        body.dark-mode .users-sidebar {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .users-sidebar-header {
+            background: #1a1f2e !important;
+            border-bottom-color: #2a3041 !important;
+        }
+
+        body.dark-mode .users-sidebar-header h5 {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .users-search input {
+            background: #2a3041 !important;
+            border-color: #3a4055 !important;
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .users-search input:focus {
+            background: #2a3041 !important;
+            border-color: #cc1d1d !important;
+        }
+
+        body.dark-mode .user-item:hover {
+            background: #2a3041 !important;
+        }
+
+        body.dark-mode .user-item.active {
+            background: #2a3041 !important;
+            border-color: #cc1d1d !important;
+        }
+
+        body.dark-mode .user-name {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .user-role {
+            color: #9ca3af !important;
+        }
+
+        body.dark-mode .detail-panel {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .empty-state h4 {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .empty-state p {
+            color: #9ca3af !important;
+        }
+
+        body.dark-mode .permisos-container {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .permisos-header-custom {
+            background: #1a1f2e !important;
+            border-bottom-color: #2a3041 !important;
+        }
+
+        body.dark-mode .permisos-header-custom h4 {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .role-card-custom {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .role-card-custom:hover {
+            border-color: #cc1d1d !important;
+        }
+
+        body.dark-mode .role-title {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .role-modules {
+            color: #9ca3af !important;
+        }
+
+        body.dark-mode .role-modules strong {
+            color: #cc1d1d !important;
+        }
+
+        body.dark-mode .modal-header-custom {
+            background: #1a1f2e !important;
+            border-bottom-color: #2a3041 !important;
+        }
+
+        body.dark-mode .modal-title-custom {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .modal-content {
+            background: #1a1f2e !important;
+            border-color: #2a3041 !important;
+        }
+
+        body.dark-mode .form-label {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .form-control-custom {
+            background: #2a3041 !important;
+            border-color: #3a4055 !important;
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .form-control-custom:focus {
+            background: #2a3041 !important;
+            border-color: #cc1d1d !important;
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .text-muted {
+            color: #9ca3af !important;
+        }
+
+        body.dark-mode h2,
+        body.dark-mode h3 {
+            color: #e7e9f0 !important;
+        }
+
+        body.dark-mode .btn-close {
+            filter: invert(1) brightness(2);
+        }

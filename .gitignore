@@ -1,0 +1,54 @@
+# Dependencies
+
+
+# Logs
+*.log
+*.log.*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# XAMPP / Desarrollo
+xampp/
+htdocs/
+cache/
+temp/
+cache_assets/
+assets/img/.thumbs/
+assets/img/*/_originales/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+chatbot_service/tests/interfaz/sesion.json
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+
+# PHP / pruebas
+.phpunit.result.cache
+**/tests/_output/
+
+# Temporales y respaldos
+*.bak
+*.bak_*
+*.old
+*.tmp
+bd/tmp_restore/
+
+# Respaldos generados por el sistema
+bd/*/backups/*.sql
+/storage/respaldos/*
+!/storage/respaldos/.htaccess

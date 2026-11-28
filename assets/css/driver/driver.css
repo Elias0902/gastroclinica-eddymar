@@ -1,0 +1,219 @@
+/* ============================================================
+   Driver.js  ·  Tema "Natys" (oscuro + acentos rojos)
+   Solo estilos visuales. La lógica/posiciones se conservan.
+   ============================================================ */
+
+/* ---- Interacción / overlay (no tocar) ---- */
+.driver-active .driver-overlay,
+.driver-active * { pointer-events: none; }
+.driver-active .driver-active-element,
+.driver-active .driver-active-element *,
+.driver-popover,
+.driver-popover * { pointer-events: auto; }
+:not(body):has(> .driver-active-element) { overflow: hidden !important; }
+.driver-no-interaction,
+.driver-no-interaction * { pointer-events: none !important; }
+
+/* ---- Animaciones ---- */
+@keyframes animate-fade-in { 0% { opacity: 0; } to { opacity: 1; } }
+@keyframes natys-pop-in {
+    0%   { opacity: 0; transform: translateY(8px) scale(.96); }
+    100% { opacity: 1; transform: translateY(0)   scale(1); }
+}
+.driver-fade .driver-overlay { animation: animate-fade-in .25s ease-in-out; }
+.driver-fade .driver-popover { animation: natys-pop-in .28s cubic-bezier(.16,.84,.44,1); }
+
+/* ---- Tarjeta del popover ---- */
+.driver-popover {
+    all: unset;
+    box-sizing: border-box;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000000000;
+    margin: 0;
+    padding: 20px 20px 16px;
+    min-width: 280px;
+    max-width: 340px;
+    color: #f3ebec;
+    background: linear-gradient(160deg, #211519 0%, #170d10 100%);
+    border: 1px solid rgba(199, 58, 79, .35);
+    border-radius: 16px;
+    box-shadow:
+        0 18px 48px rgba(0, 0, 0, .55),
+        0 2px 0 rgba(255, 255, 255, .04) inset,
+        0 0 0 1px rgba(0, 0, 0, .3);
+}
+/* Franja roja superior decorativa */
+.driver-popover::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 18px; right: 18px;
+    height: 3px;
+    border-radius: 0 0 4px 4px;
+    background: linear-gradient(90deg, #c73a4f, #e85a6f, #c73a4f);
+}
+.driver-popover * {
+    font-family: "Inter", "Helvetica Neue", ui-sans-serif, Helvetica, Arial, sans-serif;
+}
+
+/* ---- Título ---- */
+.driver-popover-title {
+    display: block;
+    position: relative;
+    margin: 0;
+    padding-right: 24px;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    letter-spacing: -.2px;
+    color: #ffffff;
+}
+.driver-popover-title[style*="block"] + .driver-popover-description { margin-top: 8px; }
+
+/* ---- Descripción ---- */
+.driver-popover-description {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #c9b9bd;
+}
+
+/* ---- Botón cerrar ---- */
+.driver-popover-close-btn {
+    all: unset;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+    color: #8d7479;
+    border-radius: 8px;
+    transition: color .18s ease, background-color .18s ease;
+    z-index: 1;
+}
+.driver-popover-close-btn:hover,
+.driver-popover-close-btn:focus {
+    color: #ffffff;
+    background-color: rgba(199, 58, 79, .25);
+}
+
+/* ---- Footer ---- */
+.driver-popover-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, .07);
+}
+.driver-popover-progress-text {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    color: #9a8488;
+}
+
+/* ---- Botones de navegación ---- */
+.driver-popover-navigation-btns {
+    display: flex;
+    flex-grow: 1;
+    justify-content: flex-end;
+    gap: 8px;
+}
+.driver-popover-footer button {
+    all: unset;
+    box-sizing: border-box;
+    display: inline-block;
+    padding: 7px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.2;
+    cursor: pointer;
+    outline: 0;
+    border-radius: 9px;
+    transition: transform .12s ease, background-color .18s ease, box-shadow .18s ease;
+}
+/* Botón secundario (Anterior) */
+.driver-popover-footer .driver-popover-prev-btn {
+    color: #e6d6d9;
+    background-color: rgba(255, 255, 255, .06);
+    border: 1px solid rgba(255, 255, 255, .12);
+}
+.driver-popover-footer .driver-popover-prev-btn:hover {
+    background-color: rgba(255, 255, 255, .12);
+}
+/* Botón primario (Siguiente / Finalizar) */
+.driver-popover-footer .driver-popover-next-btn {
+    color: #ffffff;
+    background: linear-gradient(135deg, #d33d53, #a82338);
+    box-shadow: 0 4px 14px rgba(199, 58, 79, .4);
+}
+.driver-popover-footer .driver-popover-next-btn:hover {
+    background: linear-gradient(135deg, #e2495f, #b9283f);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(199, 58, 79, .55);
+}
+.driver-popover-footer button:active { transform: translateY(0); }
+.driver-popover-footer .driver-popover-btn-disabled {
+    opacity: .4;
+    pointer-events: none;
+}
+
+/* ============================================================
+   Flechas (apuntan a la tarjeta) — color del fondo del popover
+   ============================================================ */
+.driver-popover-arrow {
+    content: "";
+    position: absolute;
+    border: 7px solid #1c1014;
+}
+.driver-popover-arrow-side-over   { display: none; }
+.driver-popover-arrow-side-center { display: none; }
+.driver-popover-arrow-none        { display: none; }
+
+.driver-popover-arrow-side-left {
+    left: 100%;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-top-color: transparent;
+}
+.driver-popover-arrow-side-right {
+    right: 100%;
+    border-left-color: transparent;
+    border-bottom-color: transparent;
+    border-top-color: transparent;
+}
+.driver-popover-arrow-side-top {
+    top: 100%;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    border-left-color: transparent;
+}
+.driver-popover-arrow-side-bottom {
+    bottom: 100%;
+    border-left-color: transparent;
+    border-top-color: transparent;
+    border-right-color: transparent;
+}
+
+/* Alineación de flechas */
+.driver-popover-arrow-side-left.driver-popover-arrow-align-start,
+.driver-popover-arrow-side-right.driver-popover-arrow-align-start { top: 16px; }
+.driver-popover-arrow-side-top.driver-popover-arrow-align-start,
+.driver-popover-arrow-side-bottom.driver-popover-arrow-align-start { left: 16px; }
+.driver-popover-arrow-align-end.driver-popover-arrow-side-left,
+.driver-popover-arrow-align-end.driver-popover-arrow-side-right { bottom: 16px; }
+.driver-popover-arrow-side-top.driver-popover-arrow-align-end,
+.driver-popover-arrow-side-bottom.driver-popover-arrow-align-end { right: 16px; }
+.driver-popover-arrow-side-left.driver-popover-arrow-align-center,
+.driver-popover-arrow-side-right.driver-popover-arrow-align-center { top: 50%; margin-top: -7px; }
+.driver-popover-arrow-side-top.driver-popover-arrow-align-center,
+.driver-popover-arrow-side-bottom.driver-popover-arrow-align-center { left: 50%; margin-left: -7px; }

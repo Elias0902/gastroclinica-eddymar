@@ -1,0 +1,334 @@
+ /* ----- FUENTE Y RESET ----- */
+    @import url("https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700;800&display=swap");
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      cursor: default;
+    }
+
+    body {
+      background: linear-gradient(145deg, #d9e2ec 0%, #eef2f7 100%);
+      font-family: "Comic Neue", cursive;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ----- WRAPPER PRINCIPAL ----- */
+    .wrapper {
+      min-width: 100vw;
+      min-height: 100vh;
+      display: flex;
+      flex-wrap: wrap;
+      text-align: center;
+      align-items: center;
+      background: radial-gradient(circle at 20% 40%, #eef2f7, #dfe6ed);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ----- TEXTO 404 (con brillo) ----- */
+    .text_group {
+      text-align: center;
+      z-index: 10;
+      backdrop-filter: blur(2px);
+      transition: transform 0.2s;
+    }
+    .text_404 {
+      font-family: "Comic Neue", cursive;
+      font-size: 10em;
+      font-weight: 800;
+      background: linear-gradient(135deg, #1f2c38, #2a3f4e);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 4px 4px 12px rgba(0,0,0,0.1);
+      letter-spacing: 8px;
+    }
+    .text_lost {
+      font-family: "Comic Neue", cursive;
+      font-size: 2em;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #2c4a5e;
+      background: rgba(255,255,245,0.3);
+      display: inline-block;
+      padding: 0 1rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+    }
+    .space-tag {
+      font-size: 1rem;
+      margin-top: 20px;
+      color: #5f7f9e;
+      font-weight: 400;
+      letter-spacing: 1px;
+    }
+
+    /* ----- BOTÓN DE RETORNO ----- */
+    .btn-return {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 32px;
+      background: linear-gradient(135deg, #1f6390 0%, #144a6b 100%);
+      color: #fff;
+      font-family: "Comic Neue", cursive;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(31, 99, 144, 0.3);
+      transition: all 0.3s ease;
+    }
+    .btn-return:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(31, 99, 144, 0.4);
+      background: linear-gradient(135deg, #2372a3 0%, #1a5580 100%);
+    }
+    .btn-return:active {
+      transform: translateY(-1px);
+    }
+
+    /* ----- VENTANA ESPACIAL (window con estrellas) ----- */
+    .window_group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 8;
+    }
+    .window_404 {
+      width: 380px;
+      height: 480px;
+      border-radius: 180px 180px 160px 160px;
+      box-shadow: -12px -12px 0px 8px rgba(160, 170, 180, 0.5),
+                  14px 14px 0px 6px rgba(255, 255, 245, 0.8),
+                  inset 0px 0px 35px rgba(0,0,0,0.4);
+      background: radial-gradient(circle at 30% 20%, #02021a, #000000);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      cursor: crosshair;
+    }
+    .window_404:hover {
+      transform: scale(1.01);
+    }
+
+    /* ----- ESTRELLAS (campo estelar en movimiento) ----- */
+    .stars {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 100%;
+      background: transparent;
+      will-change: left;
+      animation: flyby 35s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .star {
+      position: absolute;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(255,245,180,0.9);
+      will-change: transform, opacity;
+    }
+    .star::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 250, 210, 0.95);
+      filter: blur(1.2px);
+      border-radius: inherit;
+    }
+
+    /* ----- PLANETA DISTANTE (decorativo) ----- */
+    .distant-planet {
+      position: absolute;
+      top: 12%;
+      right: 10%;
+      width: 55px;
+      height: 55px;
+      background: radial-gradient(circle at 35% 35%, #f7e5b5, #c28b3b);
+      border-radius: 50%;
+      box-shadow: 0 0 20px rgba(255, 200, 80, 0.7);
+      z-index: 5;
+      opacity: 0.85;
+      animation: planetFloat 6s infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes planetFloat {
+      0% { transform: translateY(0px) scale(1); opacity: 0.7; }
+      100% { transform: translateY(-10px) scale(1.05); opacity: 1; }
+    }
+    .distant-planet::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      left: -20px;
+      width: 95px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,210,90,0.5);
+      transform: rotate(-25deg);
+      pointer-events: none;
+    }
+
+    /* ----- ASTRONAUTA GIGANTE QUE PERSIGUE AL PUNTERO ----- */
+    .giant-astronaut {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      z-index: 30;
+      pointer-events: none;  /* para que no interfiera con el mouse, pero sigue la posición del cursor dentro de la ventana */
+      filter: drop-shadow(0 15px 25px rgba(0, 0, 0, 0.6));
+      transition: all 0.08s linear; /* movimiento ultra suave */
+      will-change: left, top;
+      transform-origin: center;
+    }
+    
+    /* versión grande en desktop */
+    .astro-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      animation: gentleBob 2.2s infinite ease-in-out;
+      filter: drop-shadow(0 0 6px rgba(255,215,0,0.4));
+    }
+    
+    @keyframes gentleBob {
+      0% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-4px) rotate(3deg); }
+      100% { transform: translateY(0px) rotate(0deg); }
+    }
+    
+    /* reflejo de ventana */
+    .window-reflection {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(circle at 25% 30%, rgba(255,255,245,0.1) 0%, rgba(0,0,0,0.25) 90%);
+      z-index: 15;
+    }
+    
+    /* anillo sutil interior */
+    .inner-ring {
+      position: absolute;
+      bottom: 6%;
+      left: 6%;
+      width: 88%;
+      height: 88%;
+      border-radius: 50%;
+      border: 2px solid rgba(255,215,130,0.3);
+      pointer-events: none;
+      z-index: 14;
+      animation: pulseRing 4s infinite alternate;
+    }
+    @keyframes pulseRing {
+      0% { opacity: 0.2; transform: scale(0.96); border-color: rgba(255,215,150,0.2);}
+      100% { opacity: 0.7; transform: scale(1.02); border-color: rgba(255,215,150,0.8);}
+    }
+    
+    /* Animación del cielo estelar */
+    @keyframes flyby {
+      0% { left: 0%; }
+      100% { left: -100%; }
+    }
+
+    /* ----- RESPONSIVE: ajustes para diferentes tamaños ----- */
+    @media only screen and (min-width: 1080px) {
+      .wrapper {
+        justify-content: flex-start;
+        padding: 0 6%;
+      }
+      .text_group {
+        flex: 0 0 32%;
+        margin-left: 8%;
+        text-align: left;
+      }
+      .window_group {
+        flex: 1 0 38%;
+        margin-left: 6%;
+      }
+      .window_404 {
+        width: 400px;
+        height: 500px;
+      }
+      .giant-astronaut {
+        width: 170px;
+        height: 170px;
+      }
+    }
+    @media only screen and (max-width: 1079px) {
+      .wrapper {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 2rem 1rem;
+      }
+      .text_group {
+        width: 100%;
+        text-align: center;
+      }
+      .text_404 {
+        font-size: 5.5rem;
+      }
+      .text_lost {
+        font-size: 1.6rem;
+      }
+      .window_404 {
+        width: 320px;
+        height: 420px;
+        margin: 0 auto;
+      }
+      .giant-astronaut {
+        width: 130px;
+        height: 130px;
+      }
+    }
+    @media only screen and (max-width: 480px) {
+      .text_404 {
+        font-size: 3.8rem;
+      }
+      .text_lost {
+        font-size: 1.3rem;
+      }
+      .window_404 {
+        width: 280px;
+        height: 370px;
+      }
+      .giant-astronaut {
+        width: 110px;
+        height: 110px;
+      }
+    }
+    
+    /* Reducción de movimiento si el usuario lo prefiere */
+    @media (prefers-reduced-motion: reduce) {
+      .stars, .giant-astronaut, .distant-planet, .astro-svg {
+        animation: none !important;
+        transition: none !important;
+      }
+      .giant-astronaut {
+        left: 30% !important;
+        top: 40% !important;
+      }
+    }
+    
+    /* efecto de brillo extra al perseguir */
+    @keyframes chaseGlow {
+      0% { filter: drop-shadow(0 0 5px #ffcc66); }
+      100% { filter: drop-shadow(0 0 18px #ffaa33); }
+    }
+    .chasing-effect {
+      animation: chaseGlow 0.3s infinite alternate;
+    }

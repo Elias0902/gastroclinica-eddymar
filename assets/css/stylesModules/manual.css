@@ -1,0 +1,412 @@
+/* ==========================================================================
+   MANUAL DE USUARIO - ESTILOS MODO CLARO & MODO OSCURO (KAIADMIN & BOOTSTRAP 5)
+   ========================================================================== */
+
+/* Variables Base Modo Claro */
+:root {
+    --manual-card-bg: #ffffff;
+    --manual-card-border: #e2e8f0;
+    --manual-text: #212529;
+    --manual-text-muted: #6c757d;
+    --manual-step-bg: #f8fafc;
+    --manual-step-border: #e9ecef;
+    --manual-accordion-bg: #ffffff;
+    --manual-accordion-active-bg: #fff5f5;
+    --manual-input-bg: #ffffff;
+    --manual-input-border: #ced4da;
+    --manual-chapter-bg: #ffffff;
+    --manual-chapter-hover: #fff5f5;
+    --manual-chapter-active: #fee2e2;
+}
+
+/* Variables Modo Oscuro */
+body.dark-mode,
+html[data-theme="dark"] body,
+body[data-background-color="dark"] {
+    --manual-card-bg: #1a1f2e;
+    --manual-card-border: #3a4051;
+    --manual-text: #e7e9f0;
+    --manual-text-muted: #9ca3af;
+    --manual-step-bg: #222736;
+    --manual-step-border: #32384a;
+    --manual-accordion-bg: #1a1f2e;
+    --manual-accordion-active-bg: #2d1e25;
+    --manual-input-bg: #222736;
+    --manual-input-border: #3a4051;
+    --manual-chapter-bg: #1a1f2e;
+    --manual-chapter-hover: #262c3d;
+    --manual-chapter-active: #3b1c24;
+}
+
+/* Visor PDF */
+.pdf-container {
+    width: 100%;
+    height: calc(100vh - 270px);
+    min-height: 600px;
+    border: 1px solid var(--manual-card-border);
+    border-radius: 12px;
+    overflow: hidden;
+    background: #525659;
+}
+.pdf-viewer {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+body.dark-mode .pdf-container {
+    background: #11141c;
+    border-color: #3a4051;
+}
+
+/* Área de subida */
+.upload-area {
+    border: 2px dashed #dc3545;
+    border-radius: 12px;
+    padding: 35px 20px;
+    text-align: center;
+    background: var(--manual-step-bg);
+    transition: all 0.2s ease;
+}
+.upload-area:hover {
+    background: rgba(220, 53, 69, 0.06);
+    border-color: #b02a37;
+}
+
+/* Pestañas de Navegación */
+.nav-pills-natys .nav-link {
+    color: var(--manual-text-muted);
+    font-weight: 600;
+    padding: 10px 24px;
+    border-radius: 30px;
+    background: var(--manual-card-bg);
+    border: 1px solid var(--manual-card-border);
+    transition: all 0.2s ease;
+}
+.nav-pills-natys .nav-link:hover {
+    color: #dc3545;
+    border-color: #dc3545;
+}
+.nav-pills-natys .nav-link.active {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    color: #ffffff !important;
+    border-color: #dc3545 !important;
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.35);
+}
+
+/* Tarjeta y Buscador */
+.manual-card {
+    background: var(--manual-card-bg) !important;
+    border: 1px solid var(--manual-card-border) !important;
+    border-radius: 12px;
+}
+.manual-search-group .input-group-text {
+    background: var(--manual-input-bg) !important;
+    border-color: var(--manual-input-border) !important;
+    color: var(--manual-text-muted) !important;
+}
+.manual-search-group .form-control {
+    background: var(--manual-input-bg) !important;
+    border-color: var(--manual-input-border) !important;
+    color: var(--manual-text) !important;
+}
+.manual-search-group .form-control::placeholder {
+    color: var(--manual-text-muted);
+}
+.manual-search-group .form-control:focus {
+    border-color: #dc3545 !important;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15) !important;
+}
+
+/* Botones de filtro de roles */
+body.dark-mode .filtro-rol-btn:not(.active) {
+    background: #222736 !important;
+    border-color: #3a4051 !important;
+    color: #adb5bd !important;
+}
+body.dark-mode .filtro-rol-btn:not(.active):hover {
+    background: #2d3345 !important;
+    border-color: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+/* Acordeón de Procesos */
+.accordion-manual {
+    border: 1px solid var(--manual-card-border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.accordion-manual .accordion-item {
+    background: var(--manual-card-bg) !important;
+    border-color: var(--manual-card-border) !important;
+}
+.accordion-manual .accordion-button {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 16px 20px;
+    background: var(--manual-accordion-bg) !important;
+    color: var(--manual-text) !important;
+    border: none;
+}
+.accordion-manual .accordion-button small {
+    color: var(--manual-text-muted) !important;
+}
+.accordion-manual .accordion-button:not(.collapsed) {
+    background: var(--manual-accordion-active-bg) !important;
+    color: #dc3545 !important;
+    box-shadow: inset 0 -1px 0 var(--manual-card-border);
+}
+.accordion-manual .accordion-button:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.15);
+}
+body.dark-mode .accordion-manual .accordion-button::after {
+    filter: invert(1) brightness(0.8);
+}
+.accordion-manual .accordion-body {
+    background: var(--manual-card-bg) !important;
+    color: var(--manual-text) !important;
+}
+
+/* Tarjetas de Pasos (Step Cards) */
+.step-card {
+    background: var(--manual-step-bg) !important;
+    border: 1px solid var(--manual-step-border) !important;
+    border-radius: 10px;
+    height: 100%;
+}
+.step-card h6 {
+    color: var(--manual-text) !important;
+}
+.step-card p {
+    color: var(--manual-text-muted) !important;
+}
+.step-badge {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    background: #dc3545 !important;
+    color: #ffffff !important;
+}
+
+/* Alertas de requisitos */
+.manual-callout-danger {
+    background: rgba(220, 53, 69, 0.08) !important;
+    border-left: 4px solid #dc3545 !important;
+    color: var(--manual-text) !important;
+    border-radius: 8px;
+}
+.manual-callout-warning {
+    background: rgba(245, 158, 11, 0.1) !important;
+    border-left: 4px solid #f59e0b !important;
+    color: var(--manual-text) !important;
+    border-radius: 8px;
+}
+
+/* Lista de Capítulos (Lateral) */
+.chapter-item-btn {
+    border: none;
+    border-bottom: 1px solid var(--manual-card-border) !important;
+    padding: 14px 18px;
+    transition: all 0.15s ease;
+    text-align: left;
+    background: var(--manual-chapter-bg) !important;
+    color: var(--manual-text) !important;
+    display: block;
+    width: 100%;
+}
+.chapter-item-btn strong {
+    color: var(--manual-text) !important;
+}
+.chapter-item-btn small {
+    color: var(--manual-text-muted) !important;
+}
+.chapter-item-btn:hover {
+    background: var(--manual-chapter-hover) !important;
+    color: #dc3545 !important;
+}
+.chapter-item-btn.active {
+    background: var(--manual-chapter-active) !important;
+    border-left: 4px solid #dc3545 !important;
+}
+.chapter-item-btn.active strong {
+    color: #dc3545 !important;
+}
+
+/* Ficha del capítulo seleccionado */
+.chapter-info-card {
+    background: var(--manual-card-bg) !important;
+    border: 1px solid var(--manual-card-border) !important;
+    border-radius: 12px;
+}
+.chapter-info-card h5 {
+    color: var(--manual-text) !important;
+}
+.chapter-info-card p {
+    color: var(--manual-text-muted) !important;
+}
+
+/* Modales en modo oscuro */
+body.dark-mode .modal-content {
+    background: #1a1f2e !important;
+    border: 1px solid #3a4051 !important;
+    color: #e7e9f0 !important;
+}
+body.dark-mode .modal-footer {
+    background: #151926 !important;
+    border-top: 1px solid #3a4051 !important;
+}
+body.dark-mode .upload-area {
+    background: #222736 !important;
+    border-color: #dc3545 !important;
+}
+
+/* Ajustes finales del Manual en modo oscuro */
+body.dark-mode .page-header-custom,
+body[data-background-color="dark"] .page-header-custom,
+html[data-theme="dark"] body .page-header-custom {
+    background: #1a1f2e !important;
+    border: 1px solid #3a4051;
+}
+
+body.dark-mode .page-header-custom .breadcrumb-item,
+body.dark-mode .page-header-custom .breadcrumb-item a,
+body[data-background-color="dark"] .page-header-custom .breadcrumb-item,
+body[data-background-color="dark"] .page-header-custom .breadcrumb-item a,
+html[data-theme="dark"] body .page-header-custom .breadcrumb-item,
+html[data-theme="dark"] body .page-header-custom .breadcrumb-item a {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .page-header-custom .breadcrumb-item.active,
+body[data-background-color="dark"] .page-header-custom .breadcrumb-item.active,
+html[data-theme="dark"] body .page-header-custom .breadcrumb-item.active {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .manual-card,
+body.dark-mode .chapter-info-card,
+body.dark-mode .accordion-manual,
+body.dark-mode .accordion-manual .accordion-item,
+body.dark-mode .accordion-manual .accordion-body,
+body.dark-mode .manual-card .card-body,
+body[data-background-color="dark"] .manual-card,
+body[data-background-color="dark"] .chapter-info-card,
+html[data-theme="dark"] body .manual-card,
+html[data-theme="dark"] body .chapter-info-card {
+    background: #1a1f2e !important;
+    color: #e7e9f0 !important;
+    border-color: #3a4051 !important;
+}
+
+body.dark-mode .manual-card .card-header,
+body[data-background-color="dark"] .manual-card .card-header,
+html[data-theme="dark"] body .manual-card .card-header {
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%) !important;
+    border-color: transparent !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .manual-card h4,
+body.dark-mode .manual-card h5,
+body.dark-mode .manual-card h6,
+body.dark-mode .chapter-info-card h5,
+body.dark-mode .accordion-manual h6,
+body.dark-mode .accordion-manual p,
+body.dark-mode .step-card h6,
+body[data-background-color="dark"] .manual-card h4,
+body[data-background-color="dark"] .manual-card h5,
+body[data-background-color="dark"] .manual-card h6,
+html[data-theme="dark"] body .manual-card h4,
+html[data-theme="dark"] body .manual-card h5,
+html[data-theme="dark"] body .manual-card h6 {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .step-card p,
+body.dark-mode .chapter-info-card p,
+body.dark-mode .chapter-item-btn small,
+body[data-background-color="dark"] .step-card p,
+body[data-background-color="dark"] .chapter-info-card p,
+html[data-theme="dark"] body .step-card p,
+html[data-theme="dark"] body .chapter-info-card p {
+    color: #aab2bf !important;
+}
+
+body.dark-mode .accordion-manual .badge.bg-primary,
+body[data-background-color="dark"] .accordion-manual .badge.bg-primary,
+html[data-theme="dark"] body .accordion-manual .badge.bg-primary {
+    background: #0d6efd !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .accordion-manual .badge.bg-warning,
+body[data-background-color="dark"] .accordion-manual .badge.bg-warning,
+html[data-theme="dark"] body .accordion-manual .badge.bg-warning {
+    background: #ffc107 !important;
+    color: #212529 !important;
+}
+
+body.dark-mode .accordion-manual .badge.bg-info,
+body[data-background-color="dark"] .accordion-manual .badge.bg-info,
+html[data-theme="dark"] body .accordion-manual .badge.bg-info {
+    background: #0dcaf0 !important;
+    color: #212529 !important;
+}
+
+body.dark-mode .manual-card .badge.bg-white,
+body[data-background-color="dark"] .manual-card .badge.bg-white,
+html[data-theme="dark"] body .manual-card .badge.bg-white {
+    background: #ffffff !important;
+    color: #dc3545 !important;
+}
+
+body.dark-mode .manual-card .text-muted,
+body.dark-mode .no-pdf-message,
+body.dark-mode .no-pdf-message p,
+body[data-background-color="dark"] .manual-card .text-muted,
+body[data-background-color="dark"] .no-pdf-message,
+html[data-theme="dark"] body .manual-card .text-muted,
+html[data-theme="dark"] body .no-pdf-message {
+    color: #9ca3af !important;
+}
+
+/* Corrección de alineación estricta para Accordion Kaiadmin */
+.accordion-manual .accordion-header {
+    text-align: left !important;
+}
+.accordion-manual .accordion-button {
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    text-align: left !important;
+    padding: 16px 20px !important;
+    width: 100% !important;
+}
+.accordion-manual .accordion-button .role-badge-header {
+    min-width: 165px !important;
+    max-width: 165px !important;
+    text-align: center !important;
+    flex-shrink: 0 !important;
+}
+.accordion-manual .accordion-button .accordion-title-box {
+    text-align: left !important;
+    margin-left: 12px !important;
+    flex: 1 1 auto !important;
+}
+.accordion-manual .accordion-button::after {
+    margin-left: auto !important;
+    flex-shrink: 0 !important;
+}

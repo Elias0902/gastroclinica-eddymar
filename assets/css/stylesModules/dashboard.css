@@ -1,0 +1,536 @@
+/* ============================================================
+   ACCESIBILIDAD: contraste mínimo 4.5:1 (Lighthouse)
+   ============================================================ */
+
+/* Botones outline: rojos y azules más oscuros sobre fondo blanco */
+.btn-modern.btn-outline-danger {
+    color: #a51c2c !important;
+    border-color: #a51c2c !important;
+}
+.btn-modern.btn-outline-danger:hover {
+    color: #fff !important;
+    background-color: #a51c2c !important;
+}
+.btn-modern.btn-outline-primary {
+    color: #0a58ca !important;
+    border-color: #0a58ca !important;
+}
+.btn-modern.btn-outline-primary:hover {
+    color: #fff !important;
+    background-color: #0a58ca !important;
+}
+
+/* Badges: fondos más oscuros para texto blanco legible */
+.card .badge.bg-success { background-color: #146c43 !important; }
+.card .badge.bg-info    { background-color: #087990 !important; }
+.card .badge.bg-warning { background-color: #997404 !important; color: #fff !important; }
+.card .badge.bg-danger  { background-color: #b02a37 !important; }
+.card .badge.bg-primary { background-color: #0a58ca !important; }
+.card .badge.bg-secondary { background-color: #5c636a !important; }
+
+/* Estilos modernos para el dashboard */
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background: #ffffff;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-stats {
+    background: #ffffff;
+    color: #333;
+    border: 1px solid #e9ecef;
+}
+
+.card-stats .card-category,
+.card-stats .card-title {
+    color: #333;
+}
+
+.stat-card-1 .card-category,
+.stat-card-1 .card-title,
+.stat-card-1 .stat-label,
+.stat-card-1 .stat-number,
+.stat-card-1 .trend-up,
+.stat-card-1 .trend-down {
+    color: #ffffff;
+}
+
+.stat-card-2 .card-category,
+.stat-card-2 .card-title,
+.stat-card-2 .stat-label,
+.stat-card-2 .stat-number,
+.stat-card-2 .trend-up,
+.stat-card-2 .trend-down {
+    color: #ffffff;
+}
+
+.stat-card-3 .card-category,
+.stat-card-3 .card-title,
+.stat-card-3 .stat-label,
+.stat-card-3 .stat-number,
+.stat-card-3 .trend-up,
+.stat-card-3 .trend-down {
+    color: #ffffff;
+}
+
+.stat-card-4 .card-category,
+.stat-card-4 .card-title,
+.stat-card-4 .stat-label,
+.stat-card-4 .stat-number,
+.stat-card-4 .trend-up,
+.stat-card-4 .trend-down {
+    color: #ffffff;
+}
+
+.card-stats .icon-big {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px;
+}
+
+.stat-card-1 { background: linear-gradient(135deg, #d46a6a 0%, #cc1d1d 100%); }
+.stat-card-2 { background: linear-gradient(135deg, #34A853 0%, #2C8C46 100%); }
+.stat-card-3 { background: linear-gradient(135deg, #FBBC05 0%, #F9AB00 100%); }
+.stat-card-4 { background: linear-gradient(135deg, #17A2B8 0%, #138496 100%); }
+
+.table-modern {
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.table-modern thead th {
+    background: #f8f9fc;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.badge-modern {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+
+.btn-modern {
+    border-radius: 10px;
+    padding: 8px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.btn-modern:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.map-frame {
+    width: 100%;
+    height: 350px;
+    border-radius: 15px;
+    border: none;
+}
+
+.avatar-modern {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.status-badge {
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.status-completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.progress-bar-modern {
+    border-radius: 10px;
+    height: 8px;
+}
+
+.page-header-modern {
+    background: #ffffff;
+    border: 2px solid #e9ecef;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 30px;
+    color: #333;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    margin-bottom: 0;
+}
+
+.trend-up {
+    color: #34A853;
+    font-size: 0.8rem;
+}
+
+.trend-down {
+    color: #DC3545;
+    font-size: 0.8rem;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+@keyframes countUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.stat-number {
+    animation: countUp 0.5s ease-out;
+}
+
+.live-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #28a745;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+    margin-left: 5px;
+}
+
+.updating {
+    position: relative;
+    overflow: hidden;
+}
+
+.updating::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+/* ==============================================
+   ESTILOS MODO OSCURO PARA DASHBOARD
+   ============================================== */
+body.dark-mode {
+    background: #12131d !important;
+}
+
+body.dark-mode .card {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+body.dark-mode .card-header {
+    background: transparent !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .card-title,
+body.dark-mode .card-header .fw-bold,
+body.dark-mode .card-header h5,
+body.dark-mode .card-body .fw-bold {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .text-muted,
+body.dark-mode .card-text,
+body.dark-mode small:not(.trend-up):not(.trend-down),
+body.dark-mode p:not(.stat-label):not(.stat-number) {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .page-header-modern {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .page-header-modern h2,
+body.dark-mode .page-header-modern p {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .table-modern thead th {
+    background: #131725 !important;
+    color: #e7e9f0 !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .table-modern tbody td,
+body.dark-mode .table-modern tbody th {
+    color: #e7e9f0 !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .table-modern tbody tr {
+    background: transparent !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .table-modern tbody td,
+body.dark-mode .table-modern tbody th {
+    background: transparent !important;
+}
+
+body.dark-mode .table-modern tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.dark-mode .table-modern tbody th i {
+    color: #8bc34a !important;
+}
+
+body.dark-mode .table-modern tbody th i.text-warning {
+    color: #ffc107 !important;
+}
+
+body.dark-mode .status-completed {
+    background: #1e4620 !important;
+    color: #8bc34a !important;
+}
+
+body.dark-mode .status-pending {
+    background: #4a3e1e !important;
+    color: #ffc107 !important;
+}
+
+body.dark-mode .btn-outline-secondary,
+body.dark-mode .btn-outline-light {
+    border-color: #3a4055 !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .btn-outline-secondary:hover,
+body.dark-mode .btn-outline-light:hover {
+    background: #2a3041 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .btn-light {
+    background: #2a3041 !important;
+    border-color: #3a4055 !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .btn-light:hover {
+    background: #3a4055 !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode .bg-transparent {
+    background: transparent !important;
+}
+
+body.dark-mode .dropdown-menu {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+}
+
+body.dark-mode .dropdown-item {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .dropdown-item:hover {
+    background: #2a3041 !important;
+}
+
+body.dark-mode .progress {
+    background: #2a3041 !important;
+}
+
+body.dark-mode .border-bottom {
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .text-dark {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .text-primary {
+    color: #cc1d1d !important;
+}
+
+body.dark-mode .bg-primary {
+    background: #cc1d1d !important;
+}
+
+body.dark-mode .badge.bg-primary {
+    background: #cc1d1d !important;
+}
+
+body.dark-mode .badge.bg-success {
+    background: #2C8C46 !important;
+}
+
+body.dark-mode .badge.bg-warning {
+    background: #F9AB00 !important;
+    color: #1a1b2b !important;
+}
+
+body.dark-mode .badge.bg-info {
+    background: #138496 !important;
+}
+
+body.dark-mode .badge.bg-danger {
+    background: #b02a37 !important;
+}
+
+body.dark-mode .badge.bg-secondary {
+    background: #4a5568 !important;
+}
+
+body.dark-mode .text-success {
+    color: #8bc34a !important;
+}
+
+body.dark-mode .text-warning {
+    color: #ffc107 !important;
+}
+
+body.dark-mode .text-danger {
+    color: #f56565 !important;
+}
+
+body.dark-mode .text-info {
+    color: #6bc2d1 !important;
+}
+
+/* Estilos para el mapa en modo oscuro */
+body.dark-mode .leaflet-tile-pane {
+    filter: brightness(0.6) contrast(1.2) invert(0.1);
+}
+
+body.dark-mode .leaflet-popup-content-wrapper {
+    background: #1a1f2e;
+    color: #e7e9f0;
+}
+
+body.dark-mode .leaflet-popup-tip {
+    background: #1a1f2e;
+}
+
+body.dark-mode .leaflet-popup-content {
+    color: #e7e9f0;
+}
+
+body.dark-mode .leaflet-popup-content small {
+    color: #9ca3af !important;
+}
+
+/* Estilos para el gráfico en modo oscuro */
+body.dark-mode canvas {
+    filter: brightness(0.9);
+}
+
+/* Estilos para los avatares en modo oscuro */
+body.dark-mode .d-flex.align-items-center.p-2.mb-2 {
+    background: #131725 !important;
+    border-left-color: #cc1d1d !important;
+}
+
+body.dark-mode .d-flex.align-items-center.p-2.mb-2 .badge.bg-primary {
+    background: #cc1d1d !important;
+}
+
+/* Estilos para los contenedores de iniciales */
+body.dark-mode .d-flex.align-items-center.justify-content-center.fw-bold {
+    background: #2a3041 !important;
+    color: #e7e9f0 !important;
+}
+
+/* Estilos para las notificaciones flotantes */
+body.dark-mode .alert-success {
+    background: #1e4620 !important;
+    color: #8bc34a !important;
+    border-color: #2a5a2a !important;
+}
+
+body.dark-mode .alert-info {
+    background: #1a4a5a !important;
+    color: #6bc2d1 !important;
+    border-color: #1a5a6a !important;
+}
+
+body.dark-mode .alert-warning {
+    background: #4a3e1e !important;
+    color: #ffc107 !important;
+    border-color: #5a4a2a !important;
+}
+
+body.dark-mode .btn-close {
+    filter: invert(1) brightness(2);
+}
+
+/* ==============================================
+   DASHBOARD — MEJORAS DE INTERACTIVIDAD Y TEMA
+   ============================================== */
+
+/* Tarjetas de indicadores clicables */
+.stat-card-link { cursor: pointer; }
+.stat-card-link:focus-visible { outline: 3px solid rgba(255,255,255,.7); outline-offset: 2px; }
+
+/* Caption de la tendencia y estado neutro */
+.trend-caption { opacity: .8; font-weight: 400; font-size: .72rem; }
+.stat-card-1 .trend-neutral, .stat-card-2 .trend-neutral,
+.stat-card-3 .trend-neutral, .stat-card-4 .trend-neutral { color: #ffffff; }
+.trend-neutral { color: #6c757d; }
+
+/* Pulso al actualizar un valor en tiempo real */
+@keyframes statPulse { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+.stat-updated { animation: statPulse .6s ease; display: inline-block; }
+
+/* Fila de rol en "Usuarios en Línea" (reemplaza el estilo inline) */
+.dash-role-row { background: rgba(0,0,0,0.03); }
+body.dark-mode .dash-role-row { background: #131725 !important; }
+
+/* Encabezado de tabla suave (reemplaza .table-light para respetar el tema) */
+.table-head-soft th { background: #f8f9fa; }
+body.dark-mode .table-head-soft th { background: #131725 !important; color: #e7e9f0 !important; border-bottom-color: #2a3041 !important; }
+
+/* Modal "Todas las direcciones/transacciones": legibles en modo oscuro */
+body.dark-mode .modal-content { background: #1a1f2e !important; color: #e7e9f0 !important; }
+body.dark-mode .modal-dir th { background: #131725 !important; color: #e7e9f0 !important; border-bottom-color: #2a3041 !important; }
+body.dark-mode .modal-dir td { color: #e7e9f0 !important; }
+body.dark-mode .modal-dir .progress { background: #2a3041 !important; }
+
+/* Indicador de refresco en tiempo real */
+#dashRefreshSpinner { color: #34A853; }

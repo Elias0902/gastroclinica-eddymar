@@ -1,0 +1,178 @@
+/* ===== Checkout & Mis Pedidos (ecommerce usuario) ===== */
+
+.ck-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.ck-card {
+  background: #fff;
+  border: 1px solid #e9e9ef;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  margin-bottom: 24px;
+}
+.ck-card-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  background: linear-gradient(135deg, #f8f9fa 0%, #fff 100%);
+  border-bottom: 1px solid #efefef;
+}
+.ck-step-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 15px;
+}
+.ck-card-head h5 {
+  margin: 0;
+  font-weight: 700;
+  color: #333;
+  font-size: 1.05rem;
+}
+.ck-card-body {
+  padding: 22px;
+}
+.ck-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+.ck-item:last-child { border-bottom: none; }
+.ck-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f4f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 18px;
+  color: #dc3545;
+}
+.ck-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.ck-item-info { flex: 1; min-width: 0; }
+.ck-item-name { font-size: 0.92rem; font-weight: 600; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ck-item-unit { font-size: 0.8rem; color: #8a8a93; }
+.ck-item-qty { font-size: 0.85rem; color: #555; background: #f4f4f6; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.ck-item-sub { font-weight: 700; color: #cc1d1d; white-space: nowrap; font-size: 0.95rem; }
+
+.ck-sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 0.95rem;
+  color: #555;
+}
+.ck-sum-total {
+  border-top: 2px dashed #e3e3e3;
+  margin-top: 8px;
+  padding-top: 12px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #cc1d1d;
+}
+.ck-pay-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+.ck-btn {
+  border: none;
+  border-radius: 32px;
+  padding: 12px 22px;
+  font-weight: 600;
+  width: 100%;
+  color: #fff;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.ck-btn:hover { transform: translateY(-1px); opacity: 0.92; }
+.ck-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.ck-btn-primary { background: #cc1d1d; }
+.ck-btn-secundario { background: #059669; }
+.ck-btn-gris { background: #6c757d; }
+.ck-hint {
+  font-size: 0.82rem;
+  color: #8a8a93;
+  text-align: center;
+}
+.ck-success-box {
+  text-align: center;
+  padding: 30px 20px;
+}
+.ck-success-box .ck-icon {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #059669;
+  color: #fff;
+  font-size: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+}
+
+/* Tabla Mis Pedidos */
+.ck-table thead th {
+  background: #f8f9fa;
+  color: #555;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border-bottom: 2px solid #e9e9ef;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+.ck-table tbody td {
+  padding: 13px 14px;
+  vertical-align: middle;
+  font-size: 0.9rem;
+  border-bottom: 1px solid #f1f1f1;
+}
+.ck-badge {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.ck-badge-pendiente { background: #d97706; }
+.ck-badge-pagado { background: #059669; }
+.ck-badge-proceso { background: #0284c7; }
+.ck-badge-gris { background: #6b7280; }
+
+/* Dark mode */
+body.dark-mode .ck-card { background: #1a1f2e; border-color: #2c3347; box-shadow: none; }
+body.dark-mode .ck-card-head { background: #202636; border-color: #2c3347; }
+body.dark-mode .ck-card-head h5 { color: #e7e9f0; }
+body.dark-mode .ck-item { border-color: #2c3347; }
+body.dark-mode .ck-item-name { color: #e7e9f0; }
+body.dark-mode .ck-item-unit { color: #9ca3af; }
+body.dark-mode .ck-item-qty { background: #242938; color: #cfd3e0; }
+body.dark-mode .ck-sum-row { color: #cfd3e0; }
+body.dark-mode .ck-thumb { background: #242938; }
+body.dark-mode .ck-table thead th { background: #202636; color: #9ca3af; border-color: #2c3347; }
+body.dark-mode .ck-table tbody td { border-color: #2c3347; }
+body.dark-mode .ck-hint { color: #9ca3af; }
+body.dark-mode .form-control, body.dark-mode .form-select {
+  background-color: #242938 !important;
+  color: #e7e9f0 !important;
+  border-color: #37415c !important;
+}

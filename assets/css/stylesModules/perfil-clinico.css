@@ -1,0 +1,57 @@
+.clinic-content-profile{max-width:none;padding:clamp(1.25rem,2.5vw,2.5rem)}
+.profile-page{max-width:1400px;margin:0 auto}
+.profile-page-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:1.4rem}
+.profile-page-heading .clinic-eyebrow{margin:0 0 .35rem}
+.profile-page-heading h1{margin:0;color:#46243a}
+.profile-page-heading p:last-child{color:#6c5362;margin:.55rem 0 0}
+.profile-back{padding:.65rem .85rem;border:1px solid #e6d4de;border-radius:.55rem;background:#fff;color:#86214f;font-weight:600;text-decoration:none;white-space:nowrap}
+.profile-back:hover{background:#fbedf3}
+.profile-grid{display:grid;grid-template-columns:minmax(260px,310px) minmax(0,1fr);gap:1.25rem;align-items:start}
+.profile-identity-card,.profile-panel{background:#fff;border:1px solid #f0e7ec;border-radius:.9rem;box-shadow:0 6px 20px #3921370a}
+.profile-identity-card{padding:1.5rem;text-align:center}
+.profile-avatar{width:112px;height:112px;display:grid;place-items:center;margin:0 auto 1rem;border-radius:50%;background:#f9e5ed;border:4px solid #fff;box-shadow:0 0 0 1px #ebd8e1;color:#a3185b;font:700 2.5rem/1 var(--font-accent)}
+.profile-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-type-chip{display:inline-block;padding:.25rem .6rem;border-radius:100px;background:#fbeaf2;color:#893250;font-size:var(--text-sm);font-weight:600}
+.profile-identity-card h2{font-size:1.25rem;line-height:1.3;color:#46243a;margin:.75rem 0 .2rem;overflow-wrap:anywhere}
+.profile-subtitle{color:#6c5362;margin:.2rem 0}
+.profile-email{color:#86214f;overflow-wrap:anywhere;margin:.5rem 0}
+.profile-identity-divider{height:1px;background:#f0e7ec;margin:1.35rem 0}
+.profile-identity-card h3{text-align:left;font-size:1rem;margin:0 0 .8rem;color:#46243a}
+.profile-detail-list{text-align:left;margin:0;display:grid;gap:.85rem}
+.profile-detail-list div{display:grid;gap:.15rem}
+.profile-detail-list dt,.profile-data-grid dt{color:#6c5362;font-size:var(--text-sm);font-weight:500}
+.profile-detail-list dd,.profile-data-grid dd{margin:0;color:#422d3b;font-size:1rem;font-weight:600;overflow-wrap:anywhere}
+.profile-main-column{min-width:0;display:grid;gap:1rem}
+.profile-tabs{display:flex;gap:.35rem;overflow-x:auto;border-bottom:1px solid #e9dae2}
+.profile-tabs a{display:block;padding:.75rem 1rem;white-space:nowrap;color:#674a5b;text-decoration:none;font-size:var(--text-sm);font-weight:600;border-bottom:3px solid transparent}
+.profile-tabs a:hover,.profile-tabs a:focus-visible{color:#a3185b;border-bottom-color:#a3185b}
+.profile-panel{padding:1.35rem 1.5rem;scroll-margin-top:1rem}
+.profile-panel-heading{display:flex;justify-content:space-between;align-items:end;gap:1rem;margin-bottom:.85rem}
+.profile-panel-heading .clinic-eyebrow{margin:0 0 .2rem}
+.profile-panel-heading h2{font-size:1.25rem;margin:0;color:#46243a}
+.profile-panel>p{margin:.3rem 0;color:#604a58}
+.profile-info-note{padding:.85rem 1rem;border-radius:.6rem;background:#fff8e9;border:1px solid #eeddb8;color:#694d20;margin-top:1rem}
+.profile-count{font-size:var(--text-sm);color:#6c5362;white-space:nowrap}
+.profile-gallery-categories{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.profile-gallery-categories span{display:inline-flex;padding:.35rem .65rem;border-radius:.45rem;background:#f7eff3;color:#654259;font-size:var(--text-sm);font-weight:500}
+.profile-gallery-empty{display:grid;justify-items:center;align-content:center;min-height:210px;border:1px dashed #dbc8d3;border-radius:.7rem;background:#fdfafd;text-align:center;padding:1.5rem}
+.profile-gallery-empty svg{width:48px;height:48px;margin-bottom:.7rem;fill:none;stroke:#ad7190;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.profile-gallery-empty strong{font-size:1rem;color:#46243a}
+.profile-gallery-empty p{max-width:430px;margin:.45rem 0 0;color:#6c5362}
+.profile-data-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0}
+.profile-data-grid div{padding:.8rem .9rem;background:#fcf9fb;border:1px solid #f1e8ed;border-radius:.55rem}
+.profile-data-grid dd{margin-top:.25rem}
+.profile-data-footnote{font-size:var(--text-sm);margin-top:1rem!important}
+body.clinic-dark .profile-page-heading h1,body.clinic-dark .profile-identity-card h2,body.clinic-dark .profile-identity-card h3,body.clinic-dark .profile-panel-heading h2,body.clinic-dark .profile-gallery-empty strong{color:#f9e7ee}
+body.clinic-dark .profile-page-heading p:last-child,body.clinic-dark .profile-subtitle,body.clinic-dark .profile-panel>p,body.clinic-dark .profile-gallery-empty p,body.clinic-dark .profile-count,body.clinic-dark .profile-detail-list dt,body.clinic-dark .profile-data-grid dt{color:#d5b4c1}
+body.clinic-dark .profile-identity-card,body.clinic-dark .profile-panel,body.clinic-dark .profile-back{background:#352631;border-color:#59414f}
+body.clinic-dark .profile-detail-list dd,body.clinic-dark .profile-data-grid dd{color:#f9e7ee}
+body.clinic-dark .profile-gallery-empty,body.clinic-dark .profile-data-grid div{background:#3b2a35;border-color:#59414f}
+body.clinic-dark .profile-tabs{border-color:#59414f}
+body.clinic-dark .profile-tabs a,body.clinic-dark .profile-back{color:#f4a2bd}
+body.clinic-dark .profile-gallery-categories span{background:#513545;color:#f9e7ee}
+body.clinic-dark .profile-info-note{background:#49372b;border-color:#8b6630;color:#ffe8c7}
+body.clinic-dark .profile-email{color:#f4a2bd}
+body.clinic-dark .profile-identity-divider{background:#59414f}
+@media(max-width:950px){.profile-grid{grid-template-columns:1fr}.profile-identity-card{display:grid;grid-template-columns:112px 1fr;column-gap:1.25rem;text-align:left}.profile-avatar{grid-row:1/5;margin:0}.profile-identity-divider,.profile-identity-card h3,.profile-detail-list{grid-column:1/-1}.profile-identity-card h2{margin:.3rem 0}}
+@media(max-width:620px){.profile-page-heading{align-items:start;flex-direction:column}.profile-identity-card{display:block;text-align:center}.profile-avatar{margin:0 auto 1rem}.profile-detail-list,.profile-identity-card h3{text-align:left}.profile-data-grid{grid-template-columns:1fr}.profile-panel{padding:1.1rem}.profile-panel-heading{align-items:start;flex-direction:column;gap:.3rem}}

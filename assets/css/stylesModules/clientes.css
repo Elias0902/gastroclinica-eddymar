@@ -1,0 +1,477 @@
+/* ==============================================
+   ESTILOS PERSONALIZADOS PARA SELECT E INPUTS
+   ============================================== */
+
+/* Estilos para los select */
+.form-select {
+    padding: 12px 40px 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23dc3545' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px 12px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    appearance: none;
+    min-height: 48px;
+}
+
+.form-select:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+    background-color: #fff;
+}
+
+.form-select:hover {
+    border-color: #dc3545;
+}
+
+/* Estilos para los inputs de texto */
+.form-control {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #495057;
+    background-color: #fff;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #dc3545;
+    box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.15);
+    background-color: #fff;
+}
+
+.form-control:hover {
+    border-color: #dc3545;
+}
+
+/* Estilos para el input de archivo (imagen) */
+.form-control[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    border: 2px dashed #dee2e6;
+}
+
+.form-control[type="file"]:hover {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+/* Estilos para labels */
+.form-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* Estilos para el contenedor del input de imagen */
+.image-upload-container {
+    border: 2px dashed #dee2e6;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    background: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.image-upload-container:hover {
+    border-color: #dc3545;
+    background: #fff5f5;
+}
+
+.image-upload-container input[type="file"] {
+    display: none;
+}
+
+.image-upload-label {
+    cursor: pointer;
+    color: #666;
+    font-weight: 500;
+}
+
+.image-upload-label i {
+    font-size: 32px;
+    color: #dc3545;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ==============================================
+   ESTILOS MODO OSCURO PARA CLIENTES
+   ============================================== */
+body.dark-mode {
+    background: #12131d !important;
+}
+
+body.dark-mode .page-header-custom {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+}
+
+body.dark-mode .page-header-custom h3,
+body.dark-mode .page-header-custom .fw-bold {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .breadcrumb-item a {
+    color: #9ca3af !important;
+}
+
+body.dark-mode .breadcrumb-item.active {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .card {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+}
+
+body.dark-mode .card-header:not(.py-3) {
+    background: transparent !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .card-title,
+body.dark-mode .card-header h4 {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .table thead th {
+    background: #131725 !important;
+    color: #e7e9f0 !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .table tbody td {
+    color: #e7e9f0 !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.dark-mode .badge {
+    background: #2a3041 !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .modal-content {
+    background: #1a1f2e !important;
+    border-color: #2a3041 !important;
+}
+
+body.dark-mode .modal-header {
+    background: transparent !important;
+    border-bottom-color: #2a3041 !important;
+}
+
+body.dark-mode .modal-title {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .modal-body {
+    background: #1a1f2e !important;
+}
+
+body.dark-mode .form-label {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .form-control,
+body.dark-mode .form-select {
+    background-color: #2a3041 !important;
+    border-color: #3a4055 !important;
+    color: #e7e9f0 !important;
+}
+
+/* flecha única blanca para selects en dark mode */
+body.dark-mode .form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23e7e9f0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 12px center !important;
+    background-size: 16px 12px !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+
+body.dark-mode .form-control:focus,
+body.dark-mode .form-select:focus {
+    background-color: #2a3041 !important;
+    border-color: #cc1d1d !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .text-muted {
+    color: #9ca3af !important;
+}
+
+body.dark-mode #detalleDiasCredito,
+body.dark-mode #detalleDesempenoTitulo,
+body.dark-mode #detalleFidelizacionTitulo {
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode #clienteDetalleModal .modal-body {
+    background: #1a1f2e !important;
+}
+
+body.dark-mode #clienteDetalleModal .modal-footer {
+    background: #1a1f2e !important;
+    border-top-color: #2a3041 !important;
+}
+
+body.dark-mode #clienteDetalleModal .card {
+    background: #2a3041 !important;
+}
+
+body.dark-mode #clienteDetalleModal .card small.text-muted {
+    color: #9ca3af !important;
+}
+
+body.dark-mode #clienteDetalleModal .progress {
+    background: #3a4055 !important;
+}
+
+body.dark-mode #clienteDetalleModal .card.border-0[style*="gradient"] {
+    background: #2a3041 !important;
+    border-color: #3a4055 !important;
+}
+
+body.dark-mode #clienteDetalleModal small[style*="color: #666"] {
+    color: #9ca3af !important;
+}
+
+body.dark-mode #clienteDetalleModal .modal-footer .btn {
+    background: #3a4055 !important;
+    color: #e7e9f0 !important;
+}
+
+body.dark-mode .alert-info {
+    background: #2a3041 !important;
+    color: #c7ccd3 !important;
+    border-color: #3a4055 !important;
+}
+body.dark-mode .alert-info i,
+body.dark-mode .alert-info small,
+body.dark-mode .alert-info strong {
+    color: #c7ccd3 !important;
+}
+
+body.dark-mode .btn-close {
+    filter: invert(1) brightness(2);
+}
+
+body.dark-mode .image-upload-container {
+    background: #2a3041 !important;
+    border-color: #3a4055 !important;
+}
+
+body.dark-mode .image-upload-container:hover {
+    border-color: #dc3545 !important;
+    background: #3a3041 !important;
+}
+
+body.dark-mode .image-upload-label {
+    color: #9ca3af !important;
+}
+
+/* ==============================================
+   ESTILOS RESPONSIVE PARA CLIENTES
+   ============================================== */
+
+/* Ajustes para móvil */
+@media (max-width: 767px) {
+    /* Reducir padding del contenedor */
+    .container-fluid.px-4 {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    
+    /* Ajustar header de página */
+    .page-header-custom {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 15px;
+    }
+    
+    .page-header-custom .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+        width: 100%;
+    }
+    
+    .page-header-custom button {
+        width: 100%;
+        margin-top: 10px;
+    }
+    
+    /* Ajustar icono del header */
+    .page-header-custom .icon-circle {
+        width: 40px !important;
+        height: 40px !important;
+    }
+    
+    .page-header-custom .icon-circle i {
+        font-size: 16px !important;
+    }
+    
+    .page-header-custom h3 {
+        font-size: 1.25rem !important;
+    }
+    
+    /* Ajustar breadcrumb */
+    .breadcrumb {
+        font-size: 0.8rem !important;
+    }
+    
+    /* Ajustar card header */
+    .card-header {
+        padding: 12px 15px !important;
+    }
+    
+    .card-header h4 {
+        font-size: 1rem !important;
+    }
+    
+    /* Ajustar filtros en móvil */
+    #filtrosClientes {
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 5px !important;
+    }
+    
+    #filtrosClientes .btn {
+        width: 100% !important;
+        font-size: 0.85rem !important;
+        padding: 8px !important;
+    }
+    
+    /* Ajustar espaciado superior */
+    div[style*="padding-top: 120px"] {
+        padding-top: 80px !important;
+    }
+    
+    /* Ajustar botones de acción en cards móviles */
+    .table-responsive-standard .table-standard td .btn-group .btn {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+    
+    /* Ajustar badge en móvil */
+    .table-responsive-standard .table-standard td:first-child .badge {
+        font-size: 0.8rem;
+        padding: 4px 8px;
+    }
+    
+    /* Ajustar imagen de perfil en móvil */
+    .table-responsive-standard .table-standard td:first-child img {
+        width: 40px !important;
+        height: 40px !important;
+    }
+}
+
+/* Ajustes para tablets */
+@media (min-width: 768px) and (max-width: 991px) {
+    .page-header-custom h3 {
+        font-size: 1.35rem !important;
+    }
+    
+    .card-header h4 {
+        font-size: 1.1rem !important;
+    }
+    
+    #filtrosClientes .btn {
+        font-size: 0.85rem !important;
+        padding: 6px 10px !important;
+    }
+}
+
+/* ==============================================
+   ESTILOS RESPONSIVE PARA PAGINACIÓN DATATABLES
+   ============================================== */
+
+/* Ajustes para paginación en móvil */
+@media (max-width: 767px) {
+    /* Contenedor de información de paginación */
+    .dataTables_info {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 0 !important;
+        font-size: 0.85rem !important;
+        order: 1;
+    }
+    
+    /* Contenedor de paginación */
+    .dataTables_paginate {
+        width: 100% !important;
+        text-align: center !important;
+        padding: 10px 0 !important;
+        order: 2;
+    }
+    
+    /* Botones de paginación */
+    .dataTables_paginate .paginate_button {
+        display: inline-block !important;
+        margin: 2px !important;
+        padding: 6px 12px !important;
+        font-size: 0.85rem !important;
+        border-radius: 6px !important;
+        min-width: 36px !important;
+    }
+    
+    .dataTables_paginate .paginate_button.current {
+        background: #dc3545 !important;
+        color: white !important;
+        border: none !important;
+    }
+    
+    .dataTables_paginate .paginate_button:hover {
+        background: #c82333 !important;
+        color: white !important;
+    }
+    
+    /* Contenedor principal de DataTables */
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        margin-bottom: 10px !important;
+    }
+    
+    .dataTables_wrapper .dataTables_length select,
+    .dataTables_wrapper .dataTables_filter input {
+        width: auto !important;
+        display: inline-block !important;
+    }
+    
+    /* Ajustar el contenedor de la tabla y paginación */
+    .dataTables_wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    
+    .dataTables_wrapper .row {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+    }
+    
+    .dataTables_wrapper .row .col-sm-12 {
+        width: 100% !important;
+        padding: 0 !important;
+    }
+}
+

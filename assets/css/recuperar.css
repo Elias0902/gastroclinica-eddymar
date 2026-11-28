@@ -1,0 +1,185 @@
+               /* ── Variables: modo claro ── */
+        :root {
+            --red:        #cc1d1d;
+            --red-dark:   #a81717;
+            --text:       #1a1b2b;
+            --gray:       #6b7280;
+            --border:     #e5e7eb;
+            --bg-body:    #eaeaea;
+            --bg-card:    #ffffff;
+            --bg-panel:   #f4f6f9;
+            --bg-input:   #ffffff;
+            --shadow:     0 10px 30px rgba(0,0,0,.08);
+        }
+
+        /* ── Variables: modo oscuro ── */
+        html[data-theme="dark"],
+        body.dark-mode {
+            --text:       #e7e9f0;
+            --gray:       #9ca3af;
+            --border:     #2a3041;
+            --bg-body:    #1a1b2b;
+            --bg-card:    #1a1f2e;
+            --bg-panel:   #131725;
+            --bg-input:   #2a3041;
+            --shadow:     0 10px 30px rgba(0,0,0,.3);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+
+        body {
+            background: var(--bg-body);
+            display: flex; justify-content: center; align-items: center;
+            min-height: 100vh; padding: 20px;
+            transition: background .3s, color .3s;
+        }
+
+        /* ── Controles superiores ── */
+        .top-controls {
+            position: fixed; top: 20px; right: 20px; z-index: 1000;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        /* ── Toggle dark mode ── */
+        .theme-toggle {
+            background: var(--bg-card); border-radius: 50px; padding: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,.15);
+            display: flex; align-items: center; gap: 8px; cursor: pointer;
+            transition: all .3s;
+        }
+        .theme-toggle:hover { transform: scale(1.05); }
+        .theme-toggle .sw { width:50px;height:26px;background:#e5e7eb;border-radius:13px;position:relative;transition:background .3s; }
+        .theme-toggle.dark .sw { background: var(--red); }
+        .theme-toggle .sl { width:22px;height:22px;background:#fff;border-radius:50%;position:absolute;top:2px;left:2px;transition:transform .3s;box-shadow:0 2px 4px rgba(0,0,0,.2); }
+        .theme-toggle.dark .sl { transform: translateX(24px); }
+
+        /* ── Contenedor principal ── */
+        .container {
+            background: var(--bg-card);
+            width: 100%; max-width: 1100px; min-height: 620px;
+            border-radius: 12px; box-shadow: var(--shadow);
+            display: flex; overflow: hidden;
+        }
+
+        .left-panel {
+            width: 50%; padding: 40px 50px;
+            display: flex; flex-direction: column;
+        }
+
+        .right-panel {
+            width: 50%; background: var(--bg-panel);
+            padding: 40px; display: flex; flex-direction: column;
+        }
+
+        /* ── Barra de pasos ── */
+        .steps-bar {
+            display: flex; align-items: center; justify-content: center; gap: 0;
+            margin-bottom: 32px;
+        }
+
+        .step-dot {
+            width: 32px; height: 32px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; font-weight: 700; transition: all .3s;
+        }
+
+        .step-dot.done { background: var(--red); color: #fff; }
+        .step-dot.active { background: var(--red); color: #fff; box-shadow: 0 0 0 4px rgba(204,29,29,.2); }
+        .step-dot.pending { background: #e5e7eb; color: #9ca3af; }
+        html[data-theme="dark"] .step-dot.pending,
+        body.dark-mode .step-dot.pending { background: #3a4055; }
+
+        .step-line {
+            width: 48px; height: 3px; background: #e5e7eb;
+            border-radius: 2px; transition: background .3s;
+        }
+        .step-line.done { background: var(--red); }
+        html[data-theme="dark"] .step-line,
+        body.dark-mode .step-line { background: #3a4055; }
+
+        /* ── Botón volver ── */
+        .back-btn {
+            background: none; border: none; color: var(--gray);
+            font-size: 14px; font-weight: 600; cursor: pointer;
+            display: inline-flex; align-items: center; gap: 6px;
+            margin-bottom: 24px; width: fit-content;
+            transition: color .3s, transform .3s;
+        }
+        .back-btn:hover { color: var(--red); transform: translateX(-3px); }
+        .back-btn svg { width: 18px; height: 18px; }
+
+        /* ── Formularios ── */
+        .form-wrapper { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .step-view { display: none; }
+        .step-view.active { display: block; }
+
+        h1 { font-size: 28px; color: var(--text); margin-bottom: 8px; text-align: center; }
+        .subtitle { text-align: center; color: var(--gray); font-size: 14px; margin-bottom: 28px; line-height: 1.6; }
+
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+
+        .input-group { position: relative; display: flex; align-items: center; }
+        .input-icon-left { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--gray); font-size: 14px; pointer-events: none; z-index: 2; }
+        .input-icon-right { position: absolute; right: 12px; font-size: 14px; pointer-events: none; z-index: 2; }
+
+        .form-control {
+            width: 100%; padding: 12px 40px; border: 1px solid var(--border);
+            border-radius: 8px; font-size: 14px; outline: none;
+            transition: border .3s, box-shadow .3s; color: var(--text);
+            background: var(--bg-input);
+        }
+        .form-control::placeholder { color: #6b7280; }
+        .form-control:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(204,29,29,.1); }
+        .form-control.is-valid { border-color: #28a745; }
+        .form-control.is-invalid { border-color: #dc3545; }
+
+        .submit-btn {
+            width: 100%; padding: 14px;
+            background: linear-gradient(135deg, var(--red), var(--red-dark));
+            color: #fff; border: none; border-radius: 8px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
+            transition: opacity .2s, transform .2s; margin-bottom: 16px;
+            box-shadow: 0 4px 12px rgba(204,29,29,.25);
+        }
+        .submit-btn:hover { opacity: .9; transform: translateY(-1px); }
+        .submit-btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+        .error-msg { color: #dc3545; font-size: 12px; margin-top: 5px; display: block; min-height: 16px; }
+        .bottom-text { text-align: center; font-size: 14px; color: var(--gray); margin-top: 8px; }
+        .link-red { color: var(--red); text-decoration: none; font-weight: 600; cursor: pointer; }
+        .link-red:hover { text-decoration: underline; }
+
+        .timer-badge {
+            display: inline-flex; align-items: center; gap: 6px;
+            background: #fff3cd; border: 1px solid #ffc107;
+            border-radius: 20px; padding: 5px 14px;
+            font-size: 13px; color: #856404; font-weight: 600;
+            margin-bottom: 16px;
+        }
+        html[data-theme="dark"] .timer-badge,
+        body.dark-mode .timer-badge { background: #2a2a00; border-color: #856404; color: #ffc107; }
+
+        .password-toggle-btn {
+            position: absolute; right: 36px; background: none; border: none;
+            color: var(--gray); cursor: pointer; padding: 4px; z-index: 3;
+        }
+
+        .system-info {
+            align-self: flex-end; text-align: right; max-width: 350px;
+            background: var(--bg-card); padding: 20px; border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,.03);
+        }
+        .system-info h3 { font-size: 16px; color: var(--text); margin-bottom: 8px; display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+        .system-info p { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+        .illustration-container {
+            flex: 1; display: flex; justify-content: center; align-items: center; margin-top: 20px;
+        }
+
+        @media(max-width: 768px) {
+            .container { flex-direction: column; }
+            .left-panel, .right-panel { width: 100%; }
+            .right-panel { display: none; }
+            .left-panel { padding: 30px 20px; }
+        }
