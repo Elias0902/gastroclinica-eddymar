@@ -31,9 +31,11 @@ $gruposClinicos = [
         'documentos' => ['Reposos y constancias', 'Documentos clínicos', 'Transaccional'],
     ],
     'Consulta clínica' => [
-        'historia' => ['Historia clínica', 'Consulta de la trayectoria de cada paciente', 'Vista'],
+        'historia' => ['Historia clínica', 'Identificación, antecedentes, atenciones, estudios y seguimiento de cada paciente', 'Clínica'],
+        'anotaciones_historia' => ['Anotaciones de historia', 'Registro y corrección de anotaciones adicionales de la historia clínica', 'Clínica'],
     ],
     'Administración y finanzas' => [
+        'billetera_clinica' => ['Billetera', 'Entradas, salidas y gastos de la clínica', 'Finanzas'],
         'cobros_clinica' => ['Cobros y saldos', 'Estado de pago de los cargos de cada paciente', 'Finanzas'],
         'cargos_clinica' => ['Cargos a pacientes', 'Servicios y conceptos facturados', 'Finanzas'],
         'pagos_clinica' => ['Pagos de pacientes', 'Recibos y métodos de pago', 'Finanzas'],
@@ -256,7 +258,9 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-shell.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-typography.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-tablas.css">
-    <?php if (in_array($rutaClinica, ['pacientes', 'imagenes'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/detalle-clinico.css"><?php endif; ?>
+    <link rel="stylesheet" href="assets/css/tablas-moviles.css">
+    <script src="assets/js/tablas-moviles.js" defer></script>
+    <?php if (in_array($rutaClinica, ['pacientes', 'historia', 'imagenes'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/detalle-clinico.css"><?php endif; ?>
 </head>
 <body>
 <div class="clinic-layout">
@@ -273,6 +277,7 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
                         <summary class="clinic-nav-heading"><?= htmlspecialchars($grupo, ENT_QUOTES, 'UTF-8') ?></summary>
                         <div class="clinic-nav-items">
                             <?php foreach ($modulos as $ruta => [$nombre]): ?>
+                                <?php if ($grupo === 'Administración y finanzas' && !in_array($ruta, ['pagos_clinica','cargos_clinica','billetera_clinica'], true)) continue; ?>
                                 <a class="clinic-nav-link <?= $ruta === $rutaClinica ? 'active' : '' ?>" href="index.php?url=<?= urlencode($ruta) ?>" <?= $ruta === $rutaClinica ? 'aria-current="page"' : '' ?>><?= htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8') ?></a>
                             <?php endforeach; ?>
                         </div>
@@ -318,6 +323,6 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
 <script src="api/DolarApi.js" defer></script>
 <script src="api/PrecioDual.js" defer></script>
 <script src="assets/js/notificaciones-clinicas.js" defer></script>
-<?php if (in_array($rutaClinica, ['pacientes', 'imagenes'], true)): ?><script src="assets/js/detalle-clinico.js" defer></script><?php endif; ?>
+<?php if (in_array($rutaClinica, ['pacientes', 'historia', 'imagenes'], true)): ?><script src="assets/js/detalle-clinico.js" defer></script><?php endif; ?>
 </body>
 </html>

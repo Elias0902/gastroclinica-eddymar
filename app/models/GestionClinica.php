@@ -9,8 +9,10 @@ use PDOException;
 /** Escritura controlada para los formularios clínicos. */
 class GestionClinica extends Conexion
 {
-    public function __construct()
+    private ?PDO $conexionNegocio;
+    public function __construct(?PDO $conexionNegocio = null)
     {
+        $this->conexionNegocio = $conexionNegocio;
         // La conexión se abre solo al esquema requerido.
     }
 
@@ -29,6 +31,7 @@ class GestionClinica extends Conexion
                 'registrar' => $this->guardar($config, $datos['campos'] ?? [], 0, $datos['archivos'] ?? [], (int) ($datos['usuario_actual'] ?? 0)),
                 'modificar' => $this->guardar($config, $datos['campos'] ?? [], (int) ($datos['id'] ?? 0), $datos['archivos'] ?? [], (int) ($datos['usuario_actual'] ?? 0)),
                 'estado' => $this->cambiarEstado($config, (int) ($datos['id'] ?? 0), (int) ($datos['valor'] ?? -1), (int) ($datos['usuario_actual'] ?? 0)),
+                'emitir' => $this->emitirInforme($config, (int) ($datos['id'] ?? 0)),
                 default => ['status' => false, 'msj' => 'Acción inválida.'],
             };
         } catch (PDOException $e) {
@@ -43,9 +46,32 @@ class GestionClinica extends Conexion
         static $negocio = null;
         static $seguridad = null;
         if ($config['db'] === 'negocio') {
+            if ($this->conexionNegocio !== null) return $this->conexionNegocio;
             return $negocio ??= new PDO(natysMariaDbDsn(DB_HOST_NEGOCIO, DB_PORT_NEGOCIO, DB_NAME_NEGOCIO), DB_USER_NEGOCIO, DB_PASS_NEGOCIO, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]);
         }
         return $seguridad ??= new PDO(natysMariaDbDsn(DB_HOST_SECURITY, DB_PORT_SECURITY, DB_NAME_SECURITY), DB_USER_SECURITY, DB_PASS_SECURITY, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_TIMEOUT => 3]);
+    }
+
+    private function emitirInforme(array $config, int $id): array
+    {
+        if (($config['special'] ?? '') !== 'informe' || $id < 1) throw new \InvalidArgumentException('Informe inválido.');
+        $db = $this->conexion($config);
+        $db->beginTransaction();
+        try {
+            $bloqueo = $db->getAttribute(PDO::ATTR_DRIVER_NAME) === 'mysql' ? ' FOR UPDATE' : '';
+            $q = $db->prepare('SELECT vi.id_version, vi.estado, vi.conclusion, i.id_consulta FROM informes i JOIN versiones_informe vi ON vi.id_informe = i.id_informe JOIN consultas c ON c.id_consulta = i.id_consulta WHERE i.id_informe = ? AND i.activo = 1 AND c.activo = 1 AND c.estado <> \'anulada\' ORDER BY vi.numero_version DESC LIMIT 1' . $bloqueo);
+            $q->execute([$id]); $version = $q->fetch(PDO::FETCH_ASSOC);
+            if (!$version || $version['estado'] !== 'borrador') throw new \InvalidArgumentException('Solo se puede emitir la última versión en borrador de una consulta vigente.');
+            if (trim((string)$version['conclusion']) === '') throw new \InvalidArgumentException('Completa y revisa la conclusión antes de emitir el informe.');
+            $q = $db->prepare('SELECT COUNT(*) AS total, SUM(CASE WHEN e.estado <> \'realizado\' THEN 1 ELSE 0 END) AS pendientes FROM estudios e WHERE e.id_consulta = ? AND e.activo = 1 AND (NOT EXISTS (SELECT 1 FROM informes_estudios ie WHERE ie.id_informe = ' . $id . ') OR EXISTS (SELECT 1 FROM informes_estudios ie WHERE ie.id_informe = ' . $id . ' AND ie.id_estudio = e.id_estudio))');
+            $q->execute([$version['id_consulta']]);
+            $estudios = $q->fetch(PDO::FETCH_ASSOC);
+            if (!(int)$estudios['total'] || (int)$estudios['pendientes'] > 0) throw new \InvalidArgumentException('Todos los estudios del informe deben estar realizados antes de emitirlo.');
+            $fecha = (new DateTimeImmutable('now', new \DateTimeZone('America/Caracas')))->format('Y-m-d H:i:s');
+            $db->prepare('UPDATE versiones_informe SET estado = \'emitido\', fecha_emision = ? WHERE id_version = ? AND estado = \'borrador\'')->execute([$fecha, $version['id_version']]);
+            $db->commit();
+            return ['status'=>true, 'msj'=>'Informe emitido. El PDF ya está disponible para firma y sello.', 'id'=>$id];
+        } catch (\Throwable $e) { if ($db->inTransaction()) $db->rollBack(); throw $e; }
     }
 
     private function opciones(array $config): array
@@ -112,10 +138,26 @@ class GestionClinica extends Conexion
                 $extra->execute([':id' => $id]);
                 $fila = array_merge($fila, $extra->fetch(PDO::FETCH_ASSOC) ?: []);
                 break;
+            case 'estudio':
+                $grupos = AnatomiaEstudio::leer($conexion, $id);
+                $fila['mediciones_estudio_json'] = json_encode($grupos, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+                $fila['revision_anatomia'] = hash('sha256', $fila['mediciones_estudio_json']);
+                break;
             case 'informe':
-                $extra = $conexion->prepare('SELECT conclusion, recomendaciones FROM versiones_informe WHERE id_informe = :id ORDER BY numero_version DESC LIMIT 1');
+                require_once dirname(__DIR__) . '/utils/ContenidoInforme.php';
+                $extra = $conexion->prepare('SELECT id_version, conclusion, recomendaciones FROM versiones_informe WHERE id_informe = :id ORDER BY numero_version DESC LIMIT 1');
                 $extra->execute([':id' => $id]);
                 $fila = array_merge($fila, $extra->fetch(PDO::FETCH_ASSOC) ?: []);
+                $secciones = $conexion->prepare('SELECT titulo, contenido FROM secciones_informe WHERE id_version = ? ORDER BY orden');
+                $secciones->execute([$fila['id_version'] ?? 0]);
+                foreach ($secciones->fetchAll(PDO::FETCH_ASSOC) as $seccion) {
+                    $clave = array_search($seccion['titulo'], \App\Natys\utils\ContenidoInforme::SECCIONES, true);
+                    if ($clave !== false) $fila[$clave] = $seccion['contenido'];
+                    if ($seccion['titulo'] === \App\Natys\utils\ContenidoInforme::MEDICIONES) $fila['mediciones_json'] = $seccion['contenido'];
+                }
+                $diagnosticos = $conexion->prepare('SELECT descripcion FROM diagnosticos_informe WHERE id_version = ? ORDER BY orden');
+                $diagnosticos->execute([$fila['id_version'] ?? 0]);
+                $fila['diagnosticos_texto'] = implode("\n", $diagnosticos->fetchAll(PDO::FETCH_COLUMN));
                 break;
             case 'prescripcion':
                 $extra = $conexion->prepare('SELECT id_medicamento, indicacion, dosis, via_administracion, frecuencia, duracion FROM detalle_prescripcion WHERE id_prescripcion = :id ORDER BY id_detalle LIMIT 1');
@@ -151,7 +193,12 @@ class GestionClinica extends Conexion
                 $resultado[$nombre] = null;
                 continue;
             }
-            if (mb_strlen($valor, 'UTF-8') > ($campo['type'] === 'textarea' ? 10000 : 255)) {
+            $limite = match ($nombre) {
+                'mediciones_json' => 30000,
+                'mediciones_estudio_json' => 1000000,
+                default => $campo['type'] === 'textarea' ? 10000 : 255,
+            };
+            if (mb_strlen($valor, 'UTF-8') > $limite) {
                 throw new \InvalidArgumentException('El campo ' . $campo['label'] . ' es demasiado largo.');
             }
             if ($campo['type'] === 'email' && !filter_var($valor, FILTER_VALIDATE_EMAIL)) {
@@ -199,6 +246,9 @@ class GestionClinica extends Conexion
         }
         $crear = $id === 0;
         $datos = $this->validar($config, $entrada, $crear);
+        if (($config['special'] ?? '') === 'informe' && $datos['colposcopia_estado'] === 'alterada' && $datos['colposcopia_motivo'] === null) {
+            throw new \InvalidArgumentException('Describe por qué la colposcopia fue alterada.');
+        }
         $conexion = $this->conexion($config);
         $archivoNuevo = null;
         $conexion->beginTransaction();
@@ -218,7 +268,7 @@ class GestionClinica extends Conexion
                     $id = $this->guardarPersona($conexion, $config, $datos, $id);
                     break;
                 case 'consulta':
-                    $evaluacion = array_intersect_key($datos, array_flip(['altura_cm','peso_kg','tension_sistolica','tension_diastolica','fecha_ultima_menstruacion','gestas','cesareas','abortos','evaluacion_observaciones']));
+                    $evaluacion = array_intersect_key($datos, array_flip(['altura_cm','peso_kg','tension_sistolica','tension_diastolica','fecha_ultima_menstruacion','gestas','cesareas','abortos','partos','antecedentes_ginecologicos','antecedentes_obstetricos','examen_fisico','evaluacion_observaciones']));
                     $base = array_diff_key($datos, $evaluacion);
                     $this->validarConsultaCita($conexion, $base);
                     $id = $this->escribir($conexion, $config['table'], $config['pk'], $id, $base);
@@ -228,7 +278,20 @@ class GestionClinica extends Conexion
                         $this->escribir($conexion, 'evaluaciones_consulta', 'id_consulta', $this->existe($conexion, 'evaluaciones_consulta', 'id_consulta', $id) ? $id : 0, ['id_consulta' => $id] + $evaluacion);
                     }
                     break;
+                case 'estudio':
+                    $plantilla = $datos['mediciones_estudio_json'];
+                    $revision = $datos['revision_anatomia'];
+                    unset($datos['mediciones_estudio_json'], $datos['revision_anatomia']);
+                    $id = $this->escribir($conexion, $config['table'], $config['pk'], $id, $datos);
+                    if ($plantilla !== null) AnatomiaEstudio::guardar($conexion, $id, $plantilla, $crear ? null : $revision);
+                    break;
                 case 'informe':
+                    require_once dirname(__DIR__) . '/utils/ContenidoInforme.php';
+                    $mediciones = \App\Natys\utils\ContenidoInforme::mediciones($datos['mediciones_json']);
+                    $camposContenido = array_intersect_key($datos, \App\Natys\utils\ContenidoInforme::SECCIONES);
+                    $diagnosticosTexto = $datos['diagnosticos_texto'] ?? '';
+                    unset($datos['mediciones_json'], $datos['diagnosticos_texto']);
+                    $datos = array_diff_key($datos, $camposContenido);
                     $version = array_intersect_key($datos, array_flip(['conclusion','recomendaciones']));
                     $base = array_diff_key($datos, $version);
                     $id = $this->escribir($conexion, $config['table'], $config['pk'], $id, $base);
@@ -236,12 +299,27 @@ class GestionClinica extends Conexion
                     $sentencia->execute([':id' => $id]);
                     $ultima = $sentencia->fetch(PDO::FETCH_ASSOC);
                     if (!$ultima) {
-                        $this->escribir($conexion, 'versiones_informe', 'id_version', 0, ['id_informe' => $id, 'numero_version' => 1, 'estado' => 'borrador'] + $version);
+                        $versionId = $this->escribir($conexion, 'versiones_informe', 'id_version', 0, ['id_informe' => $id, 'numero_version' => 1, 'estado' => 'borrador'] + $version);
                     } elseif ($ultima['estado'] === 'borrador') {
-                        $this->escribir($conexion, 'versiones_informe', 'id_version', (int) $ultima['id_version'], $version);
+                        $versionId = $this->escribir($conexion, 'versiones_informe', 'id_version', (int) $ultima['id_version'], $version);
                     } else {
-                        $this->escribir($conexion, 'versiones_informe', 'id_version', 0, ['id_informe' => $id, 'numero_version' => (int) $ultima['numero_version'] + 1, 'estado' => 'borrador'] + $version);
+                        $versionId = $this->escribir($conexion, 'versiones_informe', 'id_version', 0, ['id_informe' => $id, 'numero_version' => (int) $ultima['numero_version'] + 1, 'estado' => 'borrador'] + $version);
+                        $copiar = $conexion->prepare('INSERT INTO secciones_informe (id_version, orden, titulo, contenido) SELECT ?, orden, titulo, contenido FROM secciones_informe WHERE id_version = ?');
+                        $copiar->execute([$versionId, $ultima['id_version']]);
                     }
+                    $existentes = $conexion->prepare('SELECT titulo, contenido FROM secciones_informe WHERE id_version = ? ORDER BY orden');
+                    $existentes->execute([$versionId]);
+                    $secciones = array_filter($existentes->fetchAll(PDO::FETCH_ASSOC), static fn($s) => !in_array($s['titulo'], \App\Natys\utils\ContenidoInforme::SECCIONES, true) && $s['titulo'] !== \App\Natys\utils\ContenidoInforme::MEDICIONES);
+                    foreach ($camposContenido as $clave => $contenido) {
+                        if ($contenido !== null) $secciones[] = ['titulo' => \App\Natys\utils\ContenidoInforme::SECCIONES[$clave], 'contenido' => $contenido];
+                    }
+                    if ($mediciones) $secciones[] = ['titulo' => \App\Natys\utils\ContenidoInforme::MEDICIONES, 'contenido' => json_encode($mediciones, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)];
+                    $conexion->prepare('DELETE FROM secciones_informe WHERE id_version = ?')->execute([$versionId]);
+                    $insertar = $conexion->prepare('INSERT INTO secciones_informe (id_version, orden, titulo, contenido) VALUES (?, ?, ?, ?)');
+                    foreach (array_values($secciones) as $orden => $seccion) $insertar->execute([$versionId, $orden + 1, $seccion['titulo'], $seccion['contenido']]);
+                    $conexion->prepare('DELETE FROM diagnosticos_informe WHERE id_version = ?')->execute([$versionId]);
+                    $insertar = $conexion->prepare('INSERT INTO diagnosticos_informe (id_version, orden, descripcion) VALUES (?, ?, ?)');
+                    foreach (array_values(array_filter(array_map('trim', preg_split('/\R/u', $diagnosticosTexto)))) as $orden => $descripcion) $insertar->execute([$versionId, $orden + 1, $descripcion]);
                     break;
                 case 'prescripcion':
                     $detalle = array_intersect_key($datos, array_flip(['id_medicamento','indicacion','dosis','via_administracion','frecuencia','duracion']));
@@ -339,7 +417,7 @@ class GestionClinica extends Conexion
         $camposPersona = array_intersect_key($datos, array_flip(['nombres','apellidos','tipo_documento','numero_documento','fecha_nacimiento','telefono','correo','direccion']));
         $id = $this->escribir($conexion, 'personas', 'id_persona', $id, $camposPersona);
         $camposEntidad = $config['special'] === 'paciente'
-            ? array_intersect_key($datos, array_flip(['numero_historia','edad_menarquia','edad_menopausia','observaciones_administrativas']))
+            ? array_intersect_key($datos, array_flip(['numero_historia','ocupacion','sexo','edad_menarquia','edad_menopausia','observaciones_administrativas']))
             : array_intersect_key($datos, array_flip(['numero_mpps','numero_colegio','especialidad']));
         $this->escribir($conexion, $config['table'], 'id_persona', $this->existe($conexion, $config['table'], 'id_persona', $id) ? $id : 0, ['id_persona' => $id] + $camposEntidad);
         if ($config['special'] === 'paciente') {
@@ -403,6 +481,9 @@ class GestionClinica extends Conexion
 
     private function validarConsultaCita(PDO $conexion, array $datos): void
     {
+        if (!empty($datos['proxima_cita']) && $datos['proxima_cita'] <= $datos['fecha_atencion']) {
+            throw new \InvalidArgumentException('La próxima cita debe ser posterior a la atención.');
+        }
         if (empty($datos['id_cita'])) {
             return;
         }

@@ -13,7 +13,7 @@ class ListadoClinicoController
     private const NEGOCIO = [
         'pacientes', 'profesionales', 'tipos_estudio', 'medicamentos',
         'citas', 'consultas', 'estudios', 'informes', 'imagenes',
-        'prescripciones', 'documentos', 'historia', 'reportes_clinicos',
+        'prescripciones', 'documentos', 'historia', 'anotaciones_historia', 'reportes_clinicos',
     ];
 
     private const SEGURIDAD = [
@@ -60,7 +60,7 @@ class ListadoClinicoController
             return;
         }
 
-        if ($metodo === 'POST' && $formularioClinico !== null && in_array($accion, ['registrar', 'modificar', 'estado'], true)) {
+        if ($metodo === 'POST' && $formularioClinico !== null && in_array($accion, ['registrar', 'modificar', 'estado', 'emitir'], true)) {
             if (!is_string($_POST['csrf_clinica'] ?? null) || !hash_equals($csrfClinica, $_POST['csrf_clinica'])) {
                 http_response_code(403);
                 echo 'Solicitud no válida. Recarga la página.';

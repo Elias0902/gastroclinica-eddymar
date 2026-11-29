@@ -1,0 +1,29 @@
+@media (max-width: 767px) {
+  .main-panel, .page-inner, .content, .container, .container-fluid, .card, .card-body,
+  .table-responsive, .table-responsive-standard, .dataTables_wrapper { min-width: 0; max-width: 100%; }
+  .table-responsive, .table-responsive-standard, .dataTables_wrapper { overflow-x: visible; }
+  .dataTables_wrapper .row { min-width: 0; }
+  .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter,
+  .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate {
+    float: none; width: 100%; text-align: left; margin-bottom: .8rem;
+  }
+  table.natys-mobile-table { display: block; width: 100% !important; min-width: 0 !important; border: 0; }
+  table.natys-mobile-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  table.natys-mobile-table tbody { display: block; width: 100%; }
+  table.natys-mobile-table tbody tr { display: block; width: 100%; height: auto; margin-bottom: 1rem; border: 1px solid #d8dce5; border-radius: .7rem; overflow: hidden; }
+  table.natys-mobile-table tbody tr > td, table.natys-mobile-table tbody tr > th {
+    display: flex !important; align-items: flex-start; justify-content: space-between; gap: .75rem;
+    width: 100% !important; height: auto; min-width: 0; box-sizing: border-box;
+    padding: .7rem .85rem; text-align: right; white-space: normal !important;
+    overflow-wrap: anywhere; border: 0; border-bottom: 1px solid #e5e7ee;
+  }
+  table.natys-mobile-table tbody tr > :last-child { border-bottom: 0; }
+  table.natys-mobile-table tbody tr > [data-label]::before {
+    content: attr(data-label); flex: 0 0 38%; max-width: 38%; text-align: left;
+    font-weight: 600; color: #bd2846; overflow-wrap: anywhere;
+  }
+  table.natys-mobile-table tbody tr > [colspan] { display: block !important; text-align: left; }
+  table.natys-mobile-table tbody tr > td a, table.natys-mobile-table tbody tr > td button { max-width: 100%; }
+  table.natys-mobile-table tbody tr > td:last-child .btn-group,
+  table.natys-mobile-table tbody tr > td:last-child .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+}

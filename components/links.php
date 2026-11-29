@@ -16,6 +16,8 @@
       content="width=device-width, initial-scale=1.0, shrink-to-fit=no"
       name="viewport"
     />
+    <link rel="stylesheet" href="assets/css/tablas-moviles.css" />
+    <script src="assets/js/tablas-moviles.js" defer></script>
     <?php if (function_exists('csrfToken')): ?><meta name="csrf-token" content="<?= htmlspecialchars(csrfToken()) ?>" /><?php endif; ?>
     <?php /* Meta description global (SEO) — solo si la vista no define una propia */ ?>
     <meta name="description" content="Dra. Eddymar Pérez Martos. Ginecología y Obstetricia en Barquisimeto." />

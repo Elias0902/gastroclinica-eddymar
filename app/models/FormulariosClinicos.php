@@ -12,6 +12,21 @@ final class FormulariosClinicos
 
     public static function todos(): array
     {
+        require_once dirname(__DIR__) . '/utils/ContenidoInforme.php';
+        $contenidoInforme = [];
+        foreach (\App\Natys\utils\ContenidoInforme::SECCIONES as $clave => $titulo) {
+            if ($clave === 'citologia') {
+                $contenidoInforme[$clave] = self::f('Se tomó citología', 'checkbox', options: ['true'=>'Sí','false'=>'No','si'=>'Sí','no'=>'No','pendiente'=>'Pendiente','no_aplica'=>'No aplica'], section: 'Procedimientos y estudios complementarios');
+            } elseif ($clave === 'colposcopia_estado') {
+                $contenidoInforme[$clave] = self::f('Colposcopia', 'select', options: ['normal'=>'Normal','alterada'=>'Alterada','no_realizada'=>'No realizada']);
+            } elseif ($clave === 'mamario') {
+                $contenidoInforme[$clave] = self::f('Conclusión del ecosonograma mamario (si se realizó)', 'textarea');
+            } elseif ($clave === 'colposcopia_motivo') {
+                $contenidoInforme[$clave] = self::f($titulo . ' (describir si es alterada)', 'textarea');
+            } else {
+                $contenidoInforme[$clave] = self::f($titulo, 'textarea', section: $clave === 'resumen_clinico' ? 'Hallazgos y atención' : '');
+            }
+        }
         $persona = [
             'nombres' => self::f('Nombres', 'text', true, section: 'Identidad'),
             'apellidos' => self::f('Apellidos', 'text', true),
@@ -28,6 +43,8 @@ final class FormulariosClinicos
         return [
             'pacientes' => ['db' => 'negocio', 'table' => 'pacientes', 'pk' => 'id_persona', 'active_table' => 'personas', 'active_pk' => 'id_persona', 'active' => 'activo', 'special' => 'paciente', 'fields' => $paciente + [
                 'numero_historia' => self::f('Número de historia', section: 'Ficha clínica'),
+                'ocupacion' => self::f('Ocupación'),
+                'sexo' => self::f('Sexo', 'select', false, options: ['femenino'=>'Femenino','masculino'=>'Masculino','intersexual'=>'Intersexual','no_especificado'=>'No especificado']),
                 'edad_menarquia' => self::f('Edad de menarquia', 'number'),
                 'edad_menopausia' => self::f('Edad de menopausia', 'number'),
                 'observaciones_administrativas' => self::f('Observaciones administrativas', 'textarea'),
@@ -54,6 +71,13 @@ final class FormulariosClinicos
             'medicamentos' => ['db' => 'negocio', 'table' => 'medicamentos', 'pk' => 'id_medicamento', 'active' => 'activo', 'fields' => [
                 'nombre' => self::f('Medicamento', 'text', true), 'presentacion' => self::f('Presentación'),
             ]],
+            'anotaciones_historia' => ['db' => 'negocio', 'table' => 'entradas_historia', 'pk' => 'id_entrada', 'active' => 'activo', 'fields' => [
+                'id_paciente' => self::f('Paciente', 'select', true, 'pacientes'),
+                'id_profesional' => self::f('Profesional', 'select', true, 'profesionales'),
+                'fecha' => self::f('Fecha de la anotación', 'datetime-local', true),
+                'titulo' => self::f('Título / evento clínico', 'text', true),
+                'contenido' => self::f('Anotación de historia clínica', 'textarea', true),
+            ]],
             'citas' => ['db' => 'negocio', 'table' => 'citas', 'pk' => 'id_cita', 'active' => 'activo', 'fields' => [
                 'id_paciente' => self::f('Paciente', 'select', true, 'pacientes'),
                 'id_profesional' => self::f('Profesional', 'select', true, 'profesionales'),
@@ -68,21 +92,35 @@ final class FormulariosClinicos
                 'fecha_atencion' => self::f('Fecha de atención', 'datetime-local', true),
                 'estado' => self::f('Estado de la consulta', 'select', true, options: ['en_curso'=>'En curso','finalizada'=>'Finalizada','anulada'=>'Anulada']),
                 'motivo' => self::f('Motivo', 'textarea'), 'notas' => self::f('Notas clínicas', 'textarea'),
+                'referido_por' => self::f('Referida por / procedencia'),
+                'antecedentes_ginecologicos' => self::f('Antecedentes ginecológicos', 'textarea', section: 'Antecedentes de esta atención'),
+                'antecedentes_obstetricos' => self::f('Antecedentes obstétricos', 'textarea'),
                 'altura_cm' => self::f('Altura (cm)', 'number', section: 'Evaluación'), 'peso_kg' => self::f('Peso (kg)', 'number'),
                 'tension_sistolica' => self::f('Tensión sistólica', 'number'), 'tension_diastolica' => self::f('Tensión diastólica', 'number'),
                 'fecha_ultima_menstruacion' => self::f('Última menstruación', 'date'),
                 'gestas' => self::f('Gestas', 'number'), 'cesareas' => self::f('Cesáreas', 'number'), 'abortos' => self::f('Abortos', 'number'),
+                'partos' => self::f('Partos', 'number'),
+                'examen_fisico' => self::f('Examen físico', 'textarea', section: 'Examen físico'),
                 'evaluacion_observaciones' => self::f('Observaciones de evaluación', 'textarea'),
+                'diagnostico_clinico' => self::f('Diagnóstico clínico', 'textarea', section: 'Diagnóstico y plan'),
+                'recomendaciones' => self::f('Recomendaciones', 'textarea'),
+                'proxima_cita' => self::f('Próxima cita indicada', 'datetime-local'),
+                'procedimiento_proxima_visita' => self::f('Procedimiento previsto para la próxima visita', 'textarea'),
             ]],
-            'estudios' => ['db' => 'negocio', 'table' => 'estudios', 'pk' => 'id_estudio', 'active' => 'activo', 'fields' => [
+            'estudios' => ['db' => 'negocio', 'table' => 'estudios', 'pk' => 'id_estudio', 'active' => 'activo', 'special' => 'estudio', 'fields' => [
                 'id_consulta' => self::f('Consulta', 'select', true, 'consultas'),
                 'id_tipo_estudio' => self::f('Tipo de estudio', 'select', true, 'tipos_estudio'),
                 'fecha_estudio' => self::f('Fecha del estudio', 'datetime-local', true),
                 'estado' => self::f('Estado del estudio', 'select', true, options: ['pendiente'=>'Pendiente','realizado'=>'Realizado','anulado'=>'Anulado']),
                 'observaciones' => self::f('Observaciones', 'textarea'),
+                'mediciones_estudio_json' => self::f('Mediciones anatómicas', 'hidden'),
+                'revision_anatomia' => self::f('Revisión de medidas', 'hidden'),
             ]],
             'informes' => ['db' => 'negocio', 'table' => 'informes', 'pk' => 'id_informe', 'active' => 'activo', 'special' => 'informe', 'fields' => [
                 'id_consulta' => self::f('Consulta', 'select', true, 'consultas'), 'tipo' => self::f('Tipo de informe', 'text', true),
+                ...$contenidoInforme,
+                'diagnosticos_texto' => self::f('Diagnósticos (uno por línea)', 'textarea', section: 'Resultados del informe'),
+                'mediciones_json' => self::f('Mediciones y referencias', 'hidden'),
                 'conclusion' => self::f('Conclusión', 'textarea', false, section: 'Versión del informe'),
                 'recomendaciones' => self::f('Recomendaciones', 'textarea'),
             ]],

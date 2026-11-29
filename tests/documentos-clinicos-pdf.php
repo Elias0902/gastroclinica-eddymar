@@ -1,0 +1,23 @@
+<?php
+require dirname(__DIR__) . '/lib/fpdf.php';
+require dirname(__DIR__) . '/app/utils/PlantillaInformeClinico.php';
+require dirname(__DIR__) . '/app/utils/PlantillaHistoriaClinica.php';
+$paciente = ['id_persona'=>9,'nombres'=>'Paciente','apellidos'=>'de prueba','numero_historia'=>'PRUEBA','tipo_documento'=>'CI','numero_documento'=>'000000','fecha_nacimiento'=>'1990-01-01','sexo'=>'femenino','direccion'=>'SOLO_HISTORIA_DIRECCION','ocupacion'=>'SOLO_HISTORIA_OCUPACION','telefono'=>'000000','correo'=>'prueba@example.invalid','edad_menarquia'=>12,'edad_menopausia'=>null];
+$estudios = [['id_estudio'=>1,'nombre'=>'Estudio de prueba','fecha_estudio'=>'2026-11-23 09:40:00','estado'=>'realizado','observaciones'=>'DESCRIPCION_ESTUDIO','hallazgos'=>[]]];
+$secciones = [['titulo'=>'Resumen clínico de la atención','contenido'=>'SOLO_HISTORIA_RESUMEN'],['titulo'=>'Vejiga','contenido'=>'HALLAZGO_ESTUDIO']];
+$informe = $paciente + ['id_informe'=>999,'id_consulta'=>1,'numero_version'=>1,'tipo'=>'INFORME DE ESTUDIO DE PRUEBA','estado'=>'emitido','fecha_emision'=>'2026-11-23 10:00:00','fecha_atencion'=>'2026-11-23 09:30:00','gestas'=>1,'partos'=>0,'cesareas'=>1,'abortos'=>0,'antecedentes_ginecologicos'=>'GINECO_COMUN','antecedentes_obstetricos'=>'OBSTETRICO_COMUN','fecha_ultima_menstruacion'=>null,'conclusion'=>'CONCLUSION_ESTUDIO','recomendaciones'=>'RECOMENDACION_ESTUDIO'];
+$consulta = ['id_consulta'=>1,'fecha_atencion'=>'2026-11-23 09:30:00','estado'=>'finalizada','profesional'=>'Profesional de prueba','referido_por'=>'SOLO_HISTORIA_REFERENCIA','motivo'=>'SOLO_HISTORIA_MOTIVO','notas'=>'SOLO_HISTORIA_NOTAS','examen_fisico'=>'SOLO_HISTORIA_EXAMEN','evaluacion'=>'Evaluación de prueba','gestas'=>1,'partos'=>0,'cesareas'=>1,'abortos'=>0,'antecedentes_ginecologicos'=>'GINECO_COMUN','antecedentes_obstetricos'=>'OBSTETRICO_COMUN','fecha_ultima_menstruacion'=>null,'diagnostico_clinico'=>'SOLO_HISTORIA_DIAGNOSTICO','recomendaciones'=>'SOLO_HISTORIA_RECOMENDACION','proxima_cita'=>'2026-12-23 10:00:00','estudios'=>$estudios,'informes'=>[['id_informe'=>999,'tipo'=>'Estudio de prueba','numero_version'=>1,'estado'=>'emitido','fecha_emision'=>'2026-11-23 10:00:00','conclusion'=>'CONCLUSION_ESTUDIO','recomendaciones'=>'RECOMENDACION_ESTUDIO','secciones'=>$secciones,'diagnosticos'=>[]]],'prescripciones'=>[]];
+$dir = dirname(__DIR__).'/tmp/pdfs'; if (!is_dir($dir)) mkdir($dir,0775,true);
+$pdf = new \App\Natys\utils\PlantillaInformeClinico('P','mm','Letter');
+$pdf->generar(['informe'=>$informe,'secciones'=>$secciones,'estudios'=>$estudios,'diagnosticos'=>[],'imagenes'=>[],'antecedentes'=>[]]);
+$pdf->Output('F',$dir.'/estudio-separacion-prueba.pdf');
+$pdf = new \App\Natys\utils\PlantillaHistoriaClinica('P','mm','Letter');
+$pdf->generarHistoria(['paciente'=>$paciente,'consultas'=>[$consulta],'representantes'=>[],'alergias'=>[],'antecedentes'=>[],'historia'=>[],'citas'=>[]]);
+$pdf->Output('F',$dir.'/historia-separacion-prueba.pdf');
+set_error_handler(static function ($nivel, $mensaje) { throw new RuntimeException($mensaje); });
+$rutaClinica='historia'; $tituloClinico='Historia clínica'; $tipoClinico='Clínica'; $descripcionClinica='Historia completa'; $formularioClinico=null;
+$listadoClinico=['status'=>true,'data'=>[['PRUEBA','Paciente de prueba','CI 000000','36 años / 1990','2026-11-23','Activo',9]],'total'=>1,'filtrable'=>true,'filtro'=>'activos'];
+ob_start(); require dirname(__DIR__).'/app/views/partials/tablaModuloClinico.php'; $html=ob_get_clean();
+restore_error_handler();
+foreach (['data-patient-detail="9"','clinic-patient-dialog','action=pdf&amp;id=9','anotaciones_historia'] as $esperado) if (!str_contains($html,$esperado)) throw new RuntimeException('Falta en vista: '.$esperado);
+echo 'OK: documentos separados y vista con modal/exportación.', PHP_EOL;

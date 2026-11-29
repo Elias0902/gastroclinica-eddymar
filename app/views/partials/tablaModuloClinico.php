@@ -12,7 +12,8 @@ $columnasPorModulo = [
     'imagenes' => ['Fecha de registro', 'Paciente', 'Estudio', 'Descripción', 'Tipo de archivo', 'Registro'],
     'prescripciones' => ['Fecha', 'Paciente', 'Profesional', 'Medicamentos', 'Observaciones', 'Registro'],
     'documentos' => ['Fecha de emisión', 'Paciente', 'Tipo de documento', 'Vigencia', 'Estado', 'Registro'],
-    'historia' => ['Fecha', 'Paciente', 'Evento clínico', 'Profesional', 'Referencia'],
+    'historia' => ['N.º de historia', 'Paciente', 'Documento', 'Edad / nacimiento', 'Última consulta', 'Estado'],
+    'anotaciones_historia' => ['Fecha', 'Paciente', 'Título', 'Profesional', 'Anotación', 'Registro'],
     'reportes_clinicos' => ['Período', 'Consultas', 'Estudios', 'Informes emitidos'],
     'cobros_clinica' => ['Paciente', 'Concepto', 'Total', 'Pagado', 'Pendiente', 'Moneda base', 'Estado'],
     'cargos_clinica' => ['Fecha', 'Paciente', 'Concepto', 'Cantidad', 'Precio unitario', 'Moneda base', 'Estado'],
@@ -44,11 +45,12 @@ $tamanoPagina = (int) ($resultadoListado['tamano_pagina'] ?? 10);
 $filtrable = !empty($resultadoListado['filtrable']);
 $filtroActual = $resultadoListado['filtro'] ?? 'activos';
 $esPacientes = $rutaClinica === 'pacientes';
+$esHistoria = $rutaClinica === 'historia';
 $esImagenes = $rutaClinica === 'imagenes';
 $esCobros = $rutaClinica === 'cobros_clinica';
 $esTransaccionFinanciera = in_array($rutaClinica, ['cargos_clinica','pagos_clinica','movimientos_insumo_clinica','compras_insumos_clinica'], true);
 $permiteAcciones = isset($formularioClinico) && is_array($formularioClinico);
-$columnasExtra = ($esPacientes ? 1 : 0) + (($permiteAcciones || $esCobros) ? 1 : 0);
+$columnasExtra = ($esPacientes ? 1 : 0) + (($permiteAcciones || $esCobros || $esHistoria) ? 1 : 0);
 $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&estado=' . rawurlencode($filtroActual) : '') . '&pagina=';
 ?>
 <svg class="clinic-table-icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -66,6 +68,8 @@ $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&est
         <?php if ($permiteAcciones): ?><button class="clinic-register-button" type="button" data-clinic-open="registrar" aria-label="Registrar <?= htmlspecialchars($tituloClinico, ENT_QUOTES, 'UTF-8') ?>"><svg><use href="#clinic-icon-plus"/></svg><span>Registrar</span></button><?php endif; ?>
     </div>
     <?php if ($esCobros): ?><div class="clinic-finance-links"><a href="index.php?url=cargos_clinica">Registrar o corregir cargos</a><a href="index.php?url=pagos_clinica">Registrar o corregir pagos</a></div><p class="clinic-form-note">El saldo se recalcula al registrar o anular cargos y pagos; no se edita manualmente.</p><?php endif; ?>
+    <?php if ($esHistoria): ?><div class="clinic-finance-links"><a href="index.php?url=consultas&amp;crear=1">Registrar atención clínica</a><a href="index.php?url=anotaciones_historia">Gestionar anotaciones adicionales</a></div><p class="clinic-form-note">Abre el detalle de la paciente para consultar su historia completa y exportarla a PDF. Cada atención conserva su motivo, examen físico, diagnóstico y seguimiento.</p><?php endif; ?>
+    <?php if ($rutaClinica === 'anotaciones_historia'): ?><a class="profile-back" href="index.php?url=historia">Volver a historias clínicas</a><?php endif; ?>
     <section class="clinic-list-card" aria-label="Listado de <?= htmlspecialchars($tituloClinico, ENT_QUOTES, 'UTF-8') ?>">
         <div class="clinic-list-toolbar">
             <div><h2>Listado</h2><p><?= $totalRegistros ?> <?= $totalRegistros === 1 ? 'registro encontrado' : 'registros encontrados' ?></p></div>
@@ -91,7 +95,7 @@ $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&est
         <div class="clinic-table-scroll">
             <table class="clinic-data-table">
                 <caption class="visually-hidden"><?= htmlspecialchars($tituloTabla, ENT_QUOTES, 'UTF-8') ?></caption>
-                <thead><tr><?php foreach ($columnas as $indice => $columna): ?><th scope="col"><?= htmlspecialchars($columna, ENT_QUOTES, 'UTF-8') ?></th><?php if ($esPacientes && $indice === 0): ?><th scope="col">Foto</th><?php endif; ?><?php endforeach; ?><?php if ($permiteAcciones || $esCobros): ?><th scope="col">Acciones</th><?php endif; ?></tr></thead>
+                <thead><tr><?php foreach ($columnas as $indice => $columna): ?><th scope="col"><?= htmlspecialchars($columna, ENT_QUOTES, 'UTF-8') ?></th><?php if ($esPacientes && $indice === 0): ?><th scope="col">Foto</th><?php endif; ?><?php endforeach; ?><?php if ($permiteAcciones || $esCobros || $esHistoria): ?><th scope="col">Acciones</th><?php endif; ?></tr></thead>
                 <tbody>
                     <?php if (empty($resultadoListado['status'])): ?>
                         <tr><td class="clinic-table-empty" colspan="<?= count($columnas) + $columnasExtra ?>"><div class="clinic-empty-state"><strong>No se pudo cargar el listado</strong><p><?= htmlspecialchars((string) ($resultadoListado['msj'] ?? 'Intenta actualizar la página.'), ENT_QUOTES, 'UTF-8') ?></p></div></td></tr>
@@ -112,7 +116,7 @@ $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&est
                                     <?php else: ?><td><?= htmlspecialchars($texto, ENT_QUOTES, 'UTF-8') ?></td><?php endif; ?>
                                     <?php if ($esPacientes && $indice === 0): ?><td><span class="clinic-patient-photo"><img src="assets/img/gastroclinica/avatar-paciente.svg" alt="Avatar ilustrado de paciente" width="42" height="42"></span></td><?php endif; ?>
                                 <?php endforeach; ?>
-                                <?php if ($permiteAcciones || $esCobros): ?>
+                                <?php if ($permiteAcciones || $esCobros || $esHistoria): ?>
                                     <?php
                                     $idFila = (int) ($fila[count($columnas)] ?? 0);
                                     $estadoFila = mb_strtolower((string) ($fila[count($columnas) - 1] ?? ''), 'UTF-8');
@@ -123,14 +127,21 @@ $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&est
                                     $cargoAplicado = $rutaClinica === 'cargos_clinica' && !empty($fila[count($columnas) + 1]);
                                     ?>
                                     <td><div class="clinic-row-actions">
+                                        <?php if ($esHistoria): ?>
+                                            <a class="clinic-action-button clinic-action-view" href="index.php?url=historia&amp;detalle=<?= $idFila ?>" data-patient-detail="<?= $idFila ?>" title="Ver historia clínica" aria-label="Ver historia clínica completa"><svg><use href="#clinic-icon-eye"/></svg></a>
+                                            <a class="clinic-action-button clinic-action-view" href="index.php?url=detalle_paciente_clinica&amp;action=pdf&amp;id=<?= $idFila ?>" target="_blank" rel="noopener" title="Exportar historia a PDF" aria-label="Exportar historia clínica"><svg><use href="#clinic-icon-eye"/></svg></a>
+                                        <?php else: ?>
                                         <?php if ($esCobros): ?><a class="clinic-action-button clinic-action-view" href="index.php?url=cargos_clinica" title="Gestionar cargo" aria-label="Gestionar cargo #<?= $idFila ?>"><svg><use href="#clinic-icon-eye"/></svg></a><a class="clinic-action-button clinic-action-edit" href="index.php?url=pagos_clinica" title="Gestionar pago" aria-label="Gestionar pago de este cargo"><svg><use href="#clinic-icon-plus"/></svg></a><?php endif; ?>
                                         <?php if ($esPacientes): ?><a class="clinic-action-button clinic-action-view" href="index.php?url=perfil_paciente_clinica&amp;id=<?= $idFila ?>" data-patient-detail="<?= $idFila ?>" title="Ver perfil completo" aria-label="Ver detalle del paciente"><svg><use href="#clinic-icon-eye"/></svg></a><?php endif; ?>
                                         <?php if ($rutaClinica === 'informes'): ?><a class="clinic-action-button clinic-action-view" href="index.php?url=informe_pdf_clinica&amp;id=<?= $idFila ?>" target="_blank" rel="noopener" title="Abrir PDF con imágenes del estudio" aria-label="Abrir PDF del informe"><svg><use href="#clinic-icon-eye"/></svg></a><?php endif; ?>
+                                        <?php if ($rutaClinica === 'pagos_clinica'): ?><a class="clinic-action-button clinic-action-view" href="index.php?url=pagos_clinica&amp;action=comprobante&amp;id=<?= $idFila ?>" target="_blank" rel="noopener" title="Imprimir comprobante de pago" aria-label="Abrir comprobante del pago #<?= $idFila ?>"><svg><use href="#clinic-icon-eye"/></svg></a><?php endif; ?>
+                                        <?php if ($rutaClinica === 'informes' && !$filaInactiva && ($fila[4] ?? '') === 'borrador'): ?><form method="post" action="index.php?url=informes&amp;action=emitir"><input type="hidden" name="csrf_clinica" value="<?= htmlspecialchars($csrfClinica, ENT_QUOTES, 'UTF-8') ?>"><input type="hidden" name="id_registro" value="<?= $idFila ?>"><input type="hidden" name="filtro_actual" value="<?= htmlspecialchars($filtroActual, ENT_QUOTES, 'UTF-8') ?>"><button class="clinic-action-button clinic-action-restore" type="submit" title="Emitir versión revisada para firma y sello" aria-label="Emitir informe revisado"><svg><use href="#clinic-icon-check"/></svg></button></form><?php endif; ?>
                                         <?php if ($permiteAcciones && !$anulada && !($rutaClinica === 'compras_insumos_clinica' && $estadoFila !== 'borrador') && !($rutaClinica === 'movimientos_insumo_clinica' && ($movimientoHistorico || $movimientoCompra)) && !$cargoAplicado): ?><button class="clinic-action-button clinic-action-edit" type="button" data-clinic-edit="<?= $idFila ?>" title="<?= $rutaClinica === 'movimientos_insumo_clinica' ? 'Modificar motivo' : 'Modificar' ?>" aria-label="Modificar registro"><svg><use href="#clinic-icon-edit"/></svg></button><?php endif; ?>
                                         <?php if ($cargoAplicado): ?><a class="clinic-action-button clinic-action-view" href="index.php?url=pagos_clinica" title="Tiene pagos aplicados; gestiona el pago antes de corregir" aria-label="Gestionar pagos aplicados"><svg><use href="#clinic-icon-eye"/></svg></a><?php endif; ?>
                                         <?php if ($rutaClinica === 'compras_insumos_clinica' && in_array($estadoFila, ['borrador','confirmada'], true)): ?><button class="clinic-action-button clinic-action-restore" type="button" data-clinic-receive="<?= $idFila ?>" title="Recibir compra y actualizar stock" aria-label="Recibir compra"><svg><use href="#clinic-icon-check"/></svg></button><?php endif; ?>
                                         <?php if ($permiteAcciones && $esTransaccionFinanciera && !$anulada && !$cargoAplicado && !($rutaClinica === 'movimientos_insumo_clinica' && ($movimientoHistorico || $movimientoCompra))): ?><button class="clinic-action-button clinic-action-delete" type="button" data-clinic-state="0" data-clinic-id="<?= $idFila ?>" title="<?= $rutaClinica === 'movimientos_insumo_clinica' ? 'Revertir' : 'Anular' ?>" aria-label="<?= $rutaClinica === 'movimientos_insumo_clinica' ? 'Revertir movimiento' : 'Anular registro' ?>"><svg><use href="#clinic-icon-trash"/></svg></button><?php endif; ?>
                                         <?php if ($permiteAcciones && !$esTransaccionFinanciera): ?><button class="clinic-action-button <?= $filaInactiva ? 'clinic-action-restore' : 'clinic-action-delete' ?>" type="button" data-clinic-state="<?= $filaInactiva ? 1 : 0 ?>" data-clinic-id="<?= $idFila ?>" title="<?= $filaInactiva ? 'Restaurar' : 'Enviar a inactivos' ?>" aria-label="<?= $filaInactiva ? 'Restaurar registro' : 'Enviar registro a inactivos' ?>"><svg><use href="#clinic-icon-<?= $filaInactiva ? 'restore' : 'trash' ?>"/></svg></button><?php endif; ?>
+                                        <?php endif; ?>
                                     </div></td>
                                 <?php endif; ?>
                             </tr>
@@ -155,6 +166,6 @@ $urlModulo = 'index.php?url=' . rawurlencode($rutaClinica) . ($filtrable ? '&est
         </footer>
     </section>
     <?php if ($permiteAcciones): ?><?php require __DIR__ . '/formularioModalClinico.php'; ?><?php endif; ?>
-    <?php if ($esPacientes): ?><?php require __DIR__ . '/perfilPacienteModal.php'; ?><?php endif; ?>
-    <?php if ($esPacientes || $esImagenes): ?><?php require __DIR__ . '/visorImagenClinica.php'; ?><?php endif; ?>
+    <?php if ($esPacientes || $esHistoria): ?><?php require __DIR__ . '/perfilPacienteModal.php'; ?><?php endif; ?>
+    <?php if ($esPacientes || $esHistoria || $esImagenes): ?><?php require __DIR__ . '/visorImagenClinica.php'; ?><?php endif; ?>
 </div>

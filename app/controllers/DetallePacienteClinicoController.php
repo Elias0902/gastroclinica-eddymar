@@ -27,6 +27,17 @@ class DetallePacienteClinicoController
                 return;
             }
             $perfil = $modelo->perfil($id);
+            if (($_GET['action'] ?? '') === 'pdf') {
+                if (!$perfil) { http_response_code(404); return; }
+                require_once dirname(__DIR__, 2) . '/lib/fpdf.php';
+                require_once dirname(__DIR__) . '/utils/PlantillaInformeClinico.php';
+                require_once dirname(__DIR__) . '/utils/PlantillaHistoriaClinica.php';
+                $pdf = new \App\Natys\utils\PlantillaHistoriaClinica('P','mm','Letter');
+                $pdf->generarHistoria($perfil);
+                header('Cache-Control: private, no-store');
+                $pdf->Output('I', 'Historia-clinica-' . $id . '.pdf');
+                return;
+            }
             header('Content-Type: application/json; charset=utf-8');
             header('Cache-Control: no-store');
             if (!$perfil) { http_response_code(404); echo json_encode(['status' => false, 'msj' => 'Paciente no encontrada.']); return; }

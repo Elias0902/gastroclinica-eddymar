@@ -12,7 +12,7 @@ $opcionesClinicas = $opcionesClinicas ?? [];
         <div class="clinic-form-grid">
             <?php foreach ($formularioClinico['fields'] as $nombreCampo => $campo): ?>
                 <?php if ($campo['section'] !== ''): ?><h3 class="clinic-form-section"><?= htmlspecialchars($campo['section'], ENT_QUOTES, 'UTF-8') ?></h3><?php endif; ?>
-                <div class="clinic-form-field <?= in_array($campo['type'], ['textarea', 'file'], true) ? 'clinic-form-wide' : '' ?>">
+                <div <?= $campo['type'] === 'hidden' ? 'hidden' : '' ?> class="clinic-form-field <?= in_array($campo['type'], ['textarea', 'file'], true) ? 'clinic-form-wide' : '' ?>">
                     <label for="<?= $esPacientes && $nombreCampo === 'fecha_nacimiento' ? 'clinic-field-fecha_nacimiento-text' : 'clinic-field-' . htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>"><?= htmlspecialchars($campo['label'], ENT_QUOTES, 'UTF-8') ?><?= $campo['required'] ? ' *' : '' ?></label>
                     <?php if ($esPacientes && $nombreCampo === 'fecha_nacimiento'): ?>
                         <div class="clinic-date-input">
@@ -22,6 +22,12 @@ $opcionesClinicas = $opcionesClinicas ?? [];
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
                                 <input id="clinic-field-fecha_nacimiento-picker" type="date" aria-label="Elegir fecha de nacimiento en el calendario" tabindex="0">
                             </label>
+                        </div>
+                    <?php elseif ($campo['type'] === 'checkbox'): ?>
+                        <input type="hidden" name="<?= htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>" value="">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="checkbox" id="clinic-field-<?= htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>" data-clinic-boolean="<?= htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>" style="width:1.15rem;min-height:1.15rem;padding:0" aria-describedby="clinic-citologia-estado">
+                            <span id="clinic-citologia-estado">Sin registrar</span>
                         </div>
                     <?php elseif ($campo['type'] === 'textarea'): ?>
                         <textarea id="clinic-field-<?= htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>" name="<?= htmlspecialchars($nombreCampo, ENT_QUOTES, 'UTF-8') ?>" rows="3" <?= $campo['required'] ? 'required' : '' ?>></textarea>
@@ -37,6 +43,7 @@ $opcionesClinicas = $opcionesClinicas ?? [];
             <?php endforeach; ?>
         </div>
         <?php if ($rutaClinica === 'pagos_clinica'): ?>
+            <div class="clinic-finance-lines"><label class="clinic-form-field" for="clinic-comprobante-pago">Captura del comprobante de Pago Móvil (opcional)<input id="clinic-comprobante-pago" name="comprobante_pago" type="file" accept="image/jpeg,image/png,image/webp"></label><p class="clinic-form-note">JPG, PNG o WebP. La imagen se reducirá para facilitar su almacenamiento.</p></div>
             <section class="clinic-finance-lines"><div class="clinic-finance-lines-title"><h3>Aplicar a cargos</h3><button type="button" class="clinic-dialog-secondary" data-finance-add="aplicacion">Añadir cargo</button></div><p class="clinic-form-note">Puedes repartir el pago entre varios cargos de la misma paciente. La suma aplicada no puede superar el monto recibido.</p><div data-finance-lines="aplicacion"></div></section>
             <template id="clinic-template-aplicacion"><div class="clinic-finance-line"><label>Cargo<select name="cargo_id[]" required><option value="">Seleccionar cargo</option><?php foreach ($opcionesClinicas['cargos'] ?? [] as $idCargo => $nombreCargo): ?><option value="<?= (int) $idCargo ?>"><?= htmlspecialchars((string) $nombreCargo, ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?></select></label><label>Monto USD<input name="monto_aplicado[]" type="number" min="0.01" step="0.01" required></label><button type="button" class="clinic-dialog-secondary" data-finance-remove aria-label="Quitar cargo">Quitar</button></div></template>
         <?php elseif ($rutaClinica === 'compras_insumos_clinica'): ?>
@@ -44,7 +51,20 @@ $opcionesClinicas = $opcionesClinicas ?? [];
             <template id="clinic-template-detalle"><div class="clinic-finance-line"><label>Insumo<select name="detalle_insumo[]" required><option value="">Seleccionar insumo</option><?php foreach ($opcionesClinicas['insumos'] ?? [] as $idInsumo => $nombreInsumo): ?><option value="<?= (int) $idInsumo ?>"><?= htmlspecialchars((string) $nombreInsumo, ENT_QUOTES, 'UTF-8') ?></option><?php endforeach; ?></select></label><label>Cantidad<input name="detalle_cantidad[]" type="number" min="0.001" step="0.001" required></label><label>Costo unitario USD<input name="detalle_costo[]" type="number" min="0.01" step="0.01" required></label><button type="button" class="clinic-dialog-secondary" data-finance-remove aria-label="Quitar insumo">Quitar</button></div></template>
         <?php endif; ?>
         <?php if ($esPacientes): ?><p class="clinic-form-note" id="clinic-patient-age" aria-live="polite">Escribe DD/MM/AAAA o selecciona la fecha en el calendario para calcular la edad automáticamente.</p><p class="clinic-form-note">Los pacientes menores de 18 años deben registrar un representante. Las alergias y antecedentes iniciales se agregan como registros separados; G/C/A se registra en cada consulta.</p><?php endif; ?>
-        <?php if ($rutaClinica === 'informes'): ?><p class="clinic-form-note">Se guarda un borrador. Un informe emitido conserva su versión; al modificarlo se crea un borrador nuevo.</p><?php endif; ?>
+        <?php if ($rutaClinica === 'consultas'): ?><p class="clinic-form-note">Esta atención forma parte de la historia clínica. La próxima cita indicada es el seguimiento recomendado; para reservarla, registra la cita en la agenda.</p><?php endif; ?>
+        <?php if ($rutaClinica === 'informes'): ?>
+            <section class="clinic-finance-lines" id="clinic-report-measurements"><div class="clinic-finance-lines-title"><h3>Mediciones y referencias</h3><button type="button" class="clinic-dialog-secondary" data-measure-preset>Plantilla ginecológica</button><button type="button" class="clinic-dialog-secondary" data-measure-add>Añadir medición</button></div><p class="clinic-form-note">La plantilla agrega endometrio, cuello uterino, útero y tres medidas para cada ovario, todas en centímetros. Puedes quitar o completar las que no correspondan.</p><div data-measure-rows></div></section>
+            <script src="assets/js/informe-mediciones.js" defer></script>
+            <p class="clinic-form-note">Los campos vacíos quedan como sin registrar. Se guarda un borrador. Un informe emitido conserva su versión; al modificarlo se crea un borrador nuevo.</p>
+        <?php endif; ?>
+        <?php if ($rutaClinica === 'estudios'): ?>
+            <details class="clinic-finance-lines" id="clinic-study-measurements" open>
+                <summary>Plantilla ginecológica</summary>
+                <p class="clinic-form-note">Completa solo lo observado. Puedes dejar ejes vacíos o escribir únicamente una referencia.</p>
+                <div data-study-groups></div>
+            </details>
+            <script src="assets/js/estudio-anatomia.js" defer></script>
+        <?php endif; ?>
         <?php if ($rutaClinica === 'movimientos_insumo_clinica'): ?><p class="clinic-form-note">Al modificar un movimiento solo se cambia su motivo. Para corregir la cantidad se crea una reversión trazable.</p><?php endif; ?>
         <?php if ($rutaClinica === 'pagos_clinica'): ?><p class="clinic-form-note" id="clinic-finance-edit-note" hidden>Este pago ya está aplicado. Solo puedes corregir la referencia y las observaciones; para cambiar el monto o método, anúlalo y registra uno nuevo.</p><?php endif; ?>
         <?php if ($rutaClinica === 'compras_insumos_clinica'): ?><p class="clinic-form-note">La compra se guarda en borrador. Al recibirla se registran las entradas de stock una sola vez.</p><?php endif; ?>

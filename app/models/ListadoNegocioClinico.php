@@ -82,22 +82,16 @@ class ListadoNegocioClinico extends ListadoClinico
                 'order' => 'd.id_documento DESC',
             ],
             'historia' => [
-                'select' => 'h.fecha, h.paciente, h.evento, h.profesional, h.referencia',
-                'from' => "FROM (
-                    SELECT c.fecha_atencion AS fecha, CONCAT(pa.nombres, ' ', pa.apellidos) AS paciente, 'Consulta' AS evento, CONCAT(pr.nombres, ' ', pr.apellidos) AS profesional, CONCAT('Consulta #', c.id_consulta) AS referencia
-                    FROM consultas c JOIN personas pa ON pa.id_persona = c.id_paciente JOIN personas pr ON pr.id_persona = c.id_profesional
-                    UNION ALL
-                    SELECT e.fecha_estudio, CONCAT(pa.nombres, ' ', pa.apellidos), CONCAT('Estudio: ', te.nombre), CONCAT(pr.nombres, ' ', pr.apellidos), CONCAT('Estudio #', e.id_estudio)
-                    FROM estudios e JOIN tipos_estudio te ON te.id_tipo_estudio = e.id_tipo_estudio JOIN consultas c ON c.id_consulta = e.id_consulta JOIN personas pa ON pa.id_persona = c.id_paciente JOIN personas pr ON pr.id_persona = c.id_profesional
-                    UNION ALL
-                    SELECT d.fecha_emision, CONCAT(pa.nombres, ' ', pa.apellidos), CONCAT('Documento: ', d.tipo), CONCAT(pr.nombres, ' ', pr.apellidos), CONCAT('Documento #', d.id_documento)
-                    FROM documentos_clinicos d JOIN consultas c ON c.id_consulta = d.id_consulta JOIN personas pa ON pa.id_persona = c.id_paciente JOIN personas pr ON pr.id_persona = c.id_profesional
-                    UNION ALL
-                    SELECT vi.fecha_emision, CONCAT(pa.nombres, ' ', pa.apellidos), CONCAT('Informe: ', i.tipo), CONCAT(pr.nombres, ' ', pr.apellidos), CONCAT('Informe #', i.id_informe, ' v', vi.numero_version)
-                    FROM versiones_informe vi JOIN informes i ON i.id_informe = vi.id_informe JOIN consultas c ON c.id_consulta = i.id_consulta JOIN personas pa ON pa.id_persona = c.id_paciente JOIN personas pr ON pr.id_persona = c.id_profesional
-                    WHERE vi.estado = 'emitido'
-                ) h",
-                'order' => 'h.fecha DESC, h.referencia DESC',
+                'select' => "p.numero_historia, CONCAT(pe.nombres, ' ', pe.apellidos), CONCAT_WS('-', pe.tipo_documento, pe.numero_documento), CASE WHEN pe.fecha_nacimiento IS NULL THEN NULL ELSE CONCAT(TIMESTAMPDIFF(YEAR, pe.fecha_nacimiento, CURDATE()), ' años / ', YEAR(pe.fecha_nacimiento)) END, (SELECT MAX(c.fecha_atencion) FROM consultas c WHERE c.id_paciente = p.id_persona AND c.activo = 1), IF(pe.activo = 1, 'Activo', 'Inactivo'), p.id_persona",
+                'from' => 'FROM pacientes p JOIN personas pe ON pe.id_persona = p.id_persona',
+                'active' => 'pe.activo',
+                'order' => 'p.id_persona DESC',
+            ],
+            'anotaciones_historia' => [
+                'select' => "h.fecha, CONCAT(pa.nombres, ' ', pa.apellidos), h.titulo, CONCAT(pr.nombres, ' ', pr.apellidos), h.contenido, IF(h.activo = 1, 'Activo', 'Inactivo'), h.id_entrada",
+                'from' => 'FROM entradas_historia h JOIN personas pa ON pa.id_persona = h.id_paciente JOIN personas pr ON pr.id_persona = h.id_profesional',
+                'active' => 'h.activo',
+                'order' => 'h.fecha DESC, h.id_entrada DESC',
             ],
             'reportes_clinicos' => [
                 'select' => 'r.periodo, r.consultas, r.estudios, r.informes',

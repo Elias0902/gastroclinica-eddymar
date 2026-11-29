@@ -372,4 +372,4 @@ INSERT INTO tipos_estudio (nombre, descripcion) VALUES
 ('Colposcopia', 'Evaluacion colposcopica');
 INSERT INTO estructuras_anatomicas (nombre) VALUES
 ('Vejiga'), ('Utero'), ('Ovario'), ('Fondo de saco'),
-('Cervix'), ('Vagina'), ('Vulva'), ('Zona perianal');
+('Cervix'), ('Vagina'), ('Vulva'), ('Zona perianal'), ('Endometrio');

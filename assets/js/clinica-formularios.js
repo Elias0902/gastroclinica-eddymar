@@ -4,6 +4,28 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!formDialog || !stateDialog) return;
 
   const form = document.getElementById('clinic-record-form');
+  const cytology = form.querySelector('[data-clinic-boolean="citologia"]');
+  const cytologyValue = form.elements.namedItem('citologia');
+  const colposcopy = form.elements.namedItem('colposcopia_estado');
+  const colposcopyReason = form.elements.namedItem('colposcopia_motivo');
+
+  function updateStudyFields() {
+    if (cytology) {
+      const value = cytologyValue.value;
+      cytology.checked = ['true', 'si'].includes(value);
+      cytology.indeterminate = !['true', 'si', 'false', 'no'].includes(value);
+      document.getElementById('clinic-citologia-estado').textContent =
+        ({true:'Sí', si:'Sí', false:'No', no:'No', pendiente:'Pendiente', no_aplica:'No aplica'})[value] || 'Sin registrar';
+    }
+    if (colposcopyReason) colposcopyReason.required = colposcopy.value === 'alterada';
+  }
+
+  cytology?.addEventListener('change', () => {
+    cytologyValue.value = String(cytology.checked);
+    updateStudyFields();
+  });
+  colposcopy?.addEventListener('change', updateStudyFields);
+  form.addEventListener('reset', () => queueMicrotask(updateStudyFields));
   const title = document.getElementById('clinic-form-title');
   const error = document.getElementById('clinic-form-error');
   const moduleName = formDialog.dataset.module;
@@ -142,7 +164,9 @@ document.addEventListener('DOMContentLoaded', () => {
     patientBirthDatePicker.addEventListener('change', () => setPatientBirthDate(patientBirthDatePicker.value));
   }
 
+  let formOpening = 0;
   function openRegister() {
+    ++formOpening;
     form.reset();
     clearFinanceLines();
     if (moduleName === 'compras_insumos_clinica') addFinanceLine();
@@ -160,12 +184,13 @@ document.addEventListener('DOMContentLoaded', () => {
     title.textContent = `Registrar ${label}`;
     setPatientBirthDate('');
     for (const field of form.querySelectorAll('input[type="password"], input[type="file"]')) {
-      field.required = true;
+      field.required = field.name !== 'comprobante_pago';
     }
     formDialog.showModal();
   }
 
   async function openEdit(id) {
+    const opening = ++formOpening;
     form.reset();
     clearFinanceLines();
     form.querySelectorAll('[disabled]').forEach(field => { field.disabled = false; });
@@ -178,9 +203,12 @@ document.addEventListener('DOMContentLoaded', () => {
       field.required = false;
     }
     formDialog.showModal();
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
     try {
       const response = await fetch(`${base}&action=obtener&id=${encodeURIComponent(id)}`, { credentials: 'same-origin', cache: 'no-store' });
       const result = await response.json();
+      if (opening !== formOpening) return;
       if (!response.ok || !result.status) throw new Error(result.msj || 'No se pudo cargar el registro.');
       for (const [key, value] of Object.entries(result.data || {})) {
         const field = form.elements.namedItem(key);
@@ -190,7 +218,9 @@ document.addEventListener('DOMContentLoaded', () => {
           continue;
         }
         field.value = field.type === 'datetime-local' && value ? String(value).replace(' ', 'T').slice(0, 16) : (value ?? '');
+        if (key === 'mediciones_json' || key === 'mediciones_estudio_json') field.dispatchEvent(new Event('change'));
       }
+      updateStudyFields();
       if (moduleName === 'pagos_clinica') {
         (result.data?.aplicaciones || []).forEach(item => addFinanceLine(item));
         if (result.data?.solo_metadata) {
@@ -211,13 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
       updatePatientAge();
+      submit.disabled = false;
     } catch (exception) {
+      if (opening !== formOpening) return;
       error.textContent = exception.message || 'No se pudo cargar el registro.';
       error.hidden = false;
       form.querySelector('button[type="submit"]').disabled = true;
     }
   }
 
+  const editId = new URLSearchParams(location.search).get('editar');
+  if (editId && /^\d+$/.test(editId)) openEdit(editId);
+  if (!editId && new URLSearchParams(location.search).get('crear') === '1') {
+    openRegister();
+    const patientId = new URLSearchParams(location.search).get('paciente');
+    const patientSelect = form.elements.namedItem('id_paciente');
+    if (patientSelect && patientId && /^\d+$/.test(patientId)) patientSelect.value = patientId;
+  }
   document.querySelector('[data-clinic-open="registrar"]')?.addEventListener('click', () => {
     form.querySelector('button[type="submit"]').disabled = false;
     openRegister();

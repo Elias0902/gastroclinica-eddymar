@@ -47,6 +47,8 @@ venv/
 *.old
 *.tmp
 bd/tmp_restore/
+/tmp/
+/output/pdf/
 
 # Respaldos generados por el sistema
 bd/*/backups/*.sql

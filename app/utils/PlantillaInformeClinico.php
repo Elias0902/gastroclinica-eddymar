@@ -2,8 +2,9 @@
 namespace App\Natys\utils;
 
 class PlantillaInformeClinico extends \FPDF {
-    private string $estado = '';
-    private static function txt($valor): string { return iconv('UTF-8', 'Windows-1252//TRANSLIT', (string) ($valor ?? '')) ?: ''; }
+    protected string $estado = '';
+    protected string $identidadInforme = '';
+    protected static function txt($valor): string { return iconv('UTF-8', 'Windows-1252//TRANSLIT', (string) ($valor ?? '')) ?: ''; }
     public function Header(): void {
         $this->SetFillColor(163,24,91); $this->Rect(0,0,216,7,'F');
         $logo = dirname(__DIR__, 2) . '/assets/img/gastroclinica/logo.png';
@@ -12,6 +13,12 @@ class PlantillaInformeClinico extends \FPDF {
         $this->SetX(44); $this->SetFont('Arial','',9); $this->SetTextColor(75,57,68); $this->Cell(0,5,self::txt('Ginecología y Obstetricia · Doppler'),0,1);
         $this->SetX(44); $this->Cell(0,5,self::txt('C.I. 12.535.621 · MPPS 62921 · CML 5913'),0,1);
         $this->SetDrawColor(212,175,55); $this->Line(16,42,200,42); $this->SetY(49);
+        if ($this->identidadInforme !== '') {
+            $this->SetY(44);
+            $this->SetFont('Arial','',8);
+            $this->MultiCell(0,4,self::txt($this->identidadInforme));
+            $this->SetY(max(57, $this->GetY() + 3));
+        }
     }
     public function Footer(): void {
         $this->SetY(-22); $this->SetDrawColor(212,175,55); $this->Line(16,$this->GetY(),200,$this->GetY());
@@ -19,12 +26,12 @@ class PlantillaInformeClinico extends \FPDF {
         $this->Cell(0,4,self::txt('Carrera 24 entre Calle 6 y Avenida Morán · Barquisimeto'),0,1,'C');
         $this->Cell(0,4,self::txt('0412-127-49-90 / 0416-127-86-76 · Página ' . $this->PageNo()),0,0,'C');
     }
-    private function heading(string $titulo): void {
-        if ($this->GetY() > 250) $this->AddPage();
+    protected function heading(string $titulo): void {
+        if ($this->GetY() > $this->PageBreakTrigger - 42) $this->AddPage();
         $this->Ln(5); $this->SetFont('Arial','B',10); $this->SetTextColor(163,24,91); $this->Cell(0,7,self::txt($titulo),0,1);
         $this->SetDrawColor(231,166,187); $this->Line(16,$this->GetY(),200,$this->GetY()); $this->Ln(3);
     }
-    private function paragraph(string $texto): void {
+    protected function paragraph(string $texto): void {
         $this->SetFont('Arial','',10); $this->SetTextColor(49,43,47); $this->MultiCell(0,5.5,self::txt($texto));
     }
     private function lineasCelda($valor, float $ancho): array {
@@ -127,49 +134,267 @@ class PlantillaInformeClinico extends \FPDF {
         $this->Ln(3);
     }
     public function generar(array $datos): void {
-        $i = $datos['informe']; $this->estado = (string) $i['estado'];
-        $this->SetTitle(self::txt('Informe clínico - ' . $i['nombres'] . ' ' . $i['apellidos']));
-        $this->SetMargins(16,48,16); $this->SetAutoPageBreak(true,27); $this->AddPage();
-        $this->SetFont('Arial','B',15); $this->SetTextColor(57,42,52); $this->Cell(0,9,self::txt(mb_strtoupper((string) $i['tipo'], 'UTF-8')),0,1,'C');
-        $this->SetFont('Arial','',9); $this->Cell(0,6,self::txt('Informe #' . $i['id_informe'] . ' · Versión ' . $i['numero_version'] . ' · ' . ($i['fecha_emision'] ?: 'Borrador sin emitir')),0,1,'C');
-        if ($this->estado !== 'emitido') { $this->SetTextColor(163,24,91); $this->SetFont('Arial','B',10); $this->Cell(0,7,self::txt('BORRADOR - NO VÁLIDO COMO INFORME EMITIDO'),0,1,'C'); }
-        $this->heading('DATOS DE LA PACIENTE');
-        $this->paragraph($i['nombres'] . ' ' . $i['apellidos'] . '   |   Historia: ' . ($i['numero_historia'] ?: 'Sin número'));
-        $this->paragraph('Documento: ' . trim(($i['tipo_documento'] ?: '') . ' ' . ($i['numero_documento'] ?: 'Sin registrar')) . '   |   Nacimiento: ' . ($i['fecha_nacimiento'] ?: 'Sin registrar'));
-        $this->paragraph('G / C / A: ' . ($i['gestas'] ?? '—') . ' / ' . ($i['cesareas'] ?? '—') . ' / ' . ($i['abortos'] ?? '—'));
-        if ($i['motivo']) { $this->heading('MOTIVO DE CONSULTA'); $this->paragraph((string) $i['motivo']); }
-        foreach ($datos['secciones'] as $seccion) { $this->heading((string) $seccion['titulo']); $this->paragraph((string) $seccion['contenido']); }
-        if ($datos['diagnosticos']) { $this->heading('DIAGNÓSTICOS'); foreach ($datos['diagnosticos'] as $index => $d) $this->paragraph(($index + 1) . '. ' . $d['descripcion']); }
-        if ($i['conclusion']) { $this->heading('CONCLUSIÓN'); $this->paragraph((string) $i['conclusion']); }
-        if ($i['recomendaciones']) { $this->heading('RECOMENDACIONES'); $this->paragraph((string) $i['recomendaciones']); }
-        $validas = array_values(array_filter($datos['imagenes'], static fn($v) => !empty($v['archivo'])));
-        if ($validas) {
-            $this->AddPage(); $this->heading('IMÁGENES DEL ESTUDIO');
-            foreach ($validas as $index => $imagen) {
-                if ($this->GetY() > 224) $this->AddPage();
-                $col = $index % 2; $x = $col ? 112 : 16; $y = $this->GetY();
-                $archivoPdf = $imagen['archivo']; $temporal = null;
-                if (strtolower(pathinfo($archivoPdf, PATHINFO_EXTENSION)) === 'webp') {
-                    if (!function_exists('imagecreatefromwebp')) continue;
-                    $recurso = imagecreatefromwebp($archivoPdf);
-                    if ($recurso === false) continue;
-                    $temporalBase = tempnam(sys_get_temp_dir(), 'gastro_pdf_');
-                    if ($temporalBase === false) continue;
-                    unlink($temporalBase);
-                    $temporal = $temporalBase . '.png';
-                    imagepng($recurso, $temporal); imagedestroy($recurso);
-                    $archivoPdf = $temporal;
+        require_once __DIR__ . '/ContenidoInforme.php';
+        require_once __DIR__ . '/AnatomiaInforme.php';
+        $i = $datos['informe'];
+        $this->estado = (string) $i['estado'];
+        $this->SetTitle(self::txt('Informe de estudio - ' . $i['nombres'] . ' ' . $i['apellidos']));
+        $this->SetMargins(16,57,16); $this->SetAutoPageBreak(true,27); $this->AddPage();
+        $this->SetFont('Arial','B',14); $this->SetTextColor(57,42,52);
+        $this->MultiCell(0,7,self::txt(mb_strtoupper((string) $i['tipo'], 'UTF-8')),0,'C');
+        $emision = empty($i['fecha_emision']) ? '' : ' | Emisión: ' . self::fecha($i['fecha_emision']);
+        $this->paragraph('Identificación: Informe #' . $i['id_informe'] . ' · Versión ' . $i['numero_version'] . $emision);
+        $fechas = array_unique(array_filter(array_column($datos['estudios'] ?? [], 'fecha_estudio')));
+        if ($fechas) $this->paragraph('Fecha de realización: ' . implode(' / ', array_map([self::class, 'fecha'], $fechas)));
+        $this->heading('IDENTIFICACIÓN DE LA PACIENTE');
+        $this->identificacion($i, $i['fecha_atencion'] ?? null, false);
+        $this->heading('ANTECEDENTES GINECOLÓGICOS Y OBSTÉTRICOS');
+        $this->antecedentesGinecologicos($i);
+        foreach ($datos['antecedentes'] ?? [] as $a) {
+            if (preg_match('/ginec|obst|gestac|menstr|reprod/iu', $a['categoria'])) $this->paragraph($a['categoria'] . ': ' . $a['descripcion']);
+        }
+        $this->heading('DESCRIPCIÓN DEL ESTUDIO');
+        if (empty($datos['estudios'])) $this->paragraph('Sin estudio vinculado registrado.');
+        $secciones = $datos['secciones'] ?? [];
+        $conclusiones = [];
+        foreach ($datos['estudios'] ?? [] as $e) {
+            $this->paragraph($e['nombre'] . ' · Estudio #' . $e['id_estudio'] . ' · ' . self::fecha($e['fecha_estudio']) . ' · ' . $e['estado']);
+            if (mb_stripos($e['nombre'], 'transvaginal') !== false) {
+                $porOrgano = [];
+                if (count($datos['estudios']) === 1) {
+                    foreach ($secciones as $index => $seccion) {
+                        $clave = array_search($seccion['titulo'], ContenidoInforme::SECCIONES, true);
+                        if ($clave !== false && isset(AnatomiaInforme::SECCIONES[$clave])) {
+                            $titulo = AnatomiaInforme::SECCIONES[$clave];
+                            $porOrgano[$titulo][] = $seccion['contenido'];
+                            unset($secciones[$index]);
+                        }
+                    }
                 }
-                $this->Rect($x,$y,88,72);
-                [$anchoOriginal, $altoOriginal] = getimagesize($archivoPdf);
-                $escala = min(82 / $anchoOriginal, 58 / $altoOriginal);
-                $ancho = $anchoOriginal * $escala; $alto = $altoOriginal * $escala;
-                $this->Image($archivoPdf,$x + (88 - $ancho) / 2,$y + 3 + (58 - $alto) / 2,$ancho,$alto);
-                if ($temporal !== null) unlink($temporal);
-                $this->SetXY($x+3,$y+62); $this->SetFont('Arial','',8); $this->SetTextColor(67,51,61); $this->MultiCell(82,4,self::txt((string) ($imagen['descripcion'] ?: $imagen['estudio'])));
-                if ($col) $this->SetY($y+77); else $this->SetY($y);
+                foreach (AnatomiaInforme::bloques($e, $porOrgano) as $bloque) $this->organoInforme($bloque);
+                continue;
+            }
+            if (!empty($e['observaciones'])) $this->paragraph($e['observaciones']);
+            foreach ($e['hallazgos'] ?? [] as $h) {
+                $this->hallazgoEstudio($h);
             }
         }
+        foreach ($secciones as $seccion) {
+            if ($seccion['titulo'] === ContenidoInforme::SECCIONES['transvaginal_conclusion']) {
+                $conclusiones[] = trim($seccion['contenido']);
+                continue;
+            }
+            // El resumen de la atención pertenece a la historia, no al informe del estudio.
+            if ($seccion['titulo'] === ContenidoInforme::SECCIONES['resumen_clinico']) continue;
+            // Citología y colposcopia son datos de la historia clínica; no forman parte
+            // del informe individual del estudio entregado a la paciente.
+            if (in_array($seccion['titulo'], [
+                ContenidoInforme::SECCIONES['citologia'],
+                ContenidoInforme::SECCIONES['colposcopia_estado'],
+                ContenidoInforme::SECCIONES['colposcopia_motivo'],
+            ], true)) continue;
+            $this->seccionInforme($seccion);
+        }
+        $conclusiones[] = trim((string) ($i['conclusion'] ?? ''));
+        $conclusiones = array_values(array_unique(array_filter($conclusiones, 'strlen')));
+        $diagnosticos = array_values(array_filter(array_map('trim', array_column($datos['diagnosticos'] ?? [], 'descripcion')), 'strlen'));
+        if ($conclusiones || $diagnosticos) {
+            $this->heading('CONCLUSIÓN');
+            foreach ($conclusiones as $conclusion) $this->paragraph($conclusion);
+            foreach ($diagnosticos as $index => $diagnostico) $this->paragraph(($index + 1) . '. ' . $diagnostico);
+        }
+        if (!empty($datos['imagenes'])) $this->imagenes($datos['imagenes']);
+        $this->firma();
+    }
+
+    private function organoInforme(array $bloque): void {
+        if ($this->GetY() + ($bloque['medidas'] ? 17 : 11) > $this->PageBreakTrigger) $this->AddPage();
+        $this->Ln(2);
+        $this->SetFont('Arial', 'B', 10);
+        $this->SetTextColor(64, 46, 56);
+        $this->Write(5.2, self::txt(mb_strtoupper($bloque['titulo']) . ($bloque['descripcion'] !== '' ? ': ' : '')));
+        $this->SetFont('Arial', '', 10);
+        $this->Write(5.2, self::txt($bloque['descripcion']));
+        $this->Ln(5.2);
+        foreach ($bloque['medidas'] as $linea) {
+            $this->SetFont('Arial', 'I', 10);
+            $this->MultiCell(0, 5, self::txt($linea), 0, 'C');
+        }
+    }
+
+    protected function identificacion(array $p, ?string $fecha = null, bool $incluirDatosPersonales = true): void {
+        $nombre = trim(($p['nombres'] ?? '') . ' ' . ($p['apellidos'] ?? ''));
+        $historia = $p['numero_historia'] ?? null;
+        if ($nombre || $historia) $this->paragraph(trim($nombre . ($historia ? ' | Historia: ' . $historia : '')));
+        $documento = trim(($p['tipo_documento'] ?? '') . ' ' . ($p['numero_documento'] ?? ''));
+        if ($documento) $this->paragraph('Documento: ' . $documento);
+        $edad = null;
+        if (!empty($p['fecha_nacimiento'])) {
+            $nacimiento = new \DateTimeImmutable($p['fecha_nacimiento']);
+            $referencia = $fecha ? new \DateTimeImmutable($fecha) : new \DateTimeImmutable('today', new \DateTimeZone('America/Caracas'));
+            if ($nacimiento <= $referencia) $edad = $nacimiento->diff($referencia)->y . ' años';
+        }
+        if ($edad !== null) $this->paragraph('Edad: ' . $edad);
+    }
+
+    protected function antecedentesGinecologicos(array $p): void {
+        $partes = [];
+        foreach (['gestas'=>'Gestas','partos'=>'Partos','cesareas'=>'Cesáreas','abortos'=>'Abortos'] as $clave=>$titulo) if (($p[$clave] ?? '') !== '') $partes[] = $titulo . ': ' . $p[$clave];
+        if ($partes) $this->paragraph(implode(' | ', $partes));
+        $partes = [];
+        foreach (['edad_menarquia'=>'Menarquia (edad)','edad_menopausia'=>'Menopausia (edad)'] as $clave=>$titulo) if (($p[$clave] ?? '') !== '') $partes[] = $titulo . ': ' . $p[$clave];
+        if (!empty($p['fecha_ultima_menstruacion'])) $partes[] = 'Última menstruación: ' . self::fecha($p['fecha_ultima_menstruacion']);
+        if ($partes) $this->paragraph(implode(' | ', $partes));
+        $this->campos($p, ['antecedentes_ginecologicos'=>'Antecedentes ginecológicos', 'antecedentes_obstetricos'=>'Antecedentes obstétricos']);
+    }
+
+    protected function seccionInforme(array $seccion): void {
+        if ($seccion['titulo'] === ContenidoInforme::SECCIONES['citologia']) {
+            $this->heading('CITOLOGÍA');
+            $valor = $seccion['contenido'];
+            $tomada = in_array($valor, ['true', 'si'], true);
+            $noTomada = in_array($valor, ['false', 'no'], true);
+            $this->SetFont('Arial', '', 10);
+            $this->SetTextColor(49,43,47);
+            $this->SetDrawColor(49,43,47);
+            $this->Cell(33, 5.5, self::txt('Se tomó citología:'));
+            foreach (['Sí'=>$tomada, 'No'=>$noTomada] as $etiqueta => $marcada) {
+                $x = $this->GetX();
+                $y = $this->GetY() + 1;
+                $this->Rect($x, $y, 3.5, 3.5);
+                if ($marcada) {
+                    $this->Line($x + .7, $y + 1.8, $x + 1.5, $y + 2.7);
+                    $this->Line($x + 1.5, $y + 2.7, $x + 3, $y + .7);
+                }
+                $this->Cell(5, 5.5);
+                $this->Cell(10, 5.5, self::txt($etiqueta));
+            }
+            if ($tomada || $noTomada) {
+                $this->Ln(5.5);
+                return;
+            }
+            $this->Cell(0, 5.5, self::txt(match ($valor) {
+                'pendiente' => 'Pendiente',
+                'no_aplica' => 'No aplica',
+                default => 'Sin registrar',
+            }), 0, 1);
+        } elseif ($seccion['titulo'] === ContenidoInforme::SECCIONES['colposcopia_estado']) {
+            $this->heading('COLPOSCOPIA');
+            $this->paragraph(self::valor(ucfirst(str_replace('_', ' ', $seccion['contenido']))));
+        } elseif ($seccion['titulo'] === ContenidoInforme::SECCIONES['mamario']) {
+            $this->heading('ECOSONOGRAMA MAMARIO');
+            $this->paragraph('Conclusión: ' . $seccion['contenido']);
+        } elseif ($seccion['titulo'] === ContenidoInforme::MEDICIONES) {
+            $this->heading('MEDICIONES Y REFERENCIAS');
+            foreach (ContenidoInforme::mediciones($seccion['contenido']) as $m) $this->medicion($m);
+        } else { $this->heading($seccion['titulo']); $this->paragraph($seccion['contenido']); }
+    }
+
+    protected function imagenes(array $imagenes): void {
+        if ($imagenes && $this->GetY() + 98 > $this->PageBreakTrigger) $this->AddPage();
+        $this->heading('IMÁGENES DEL ESTUDIO');
+        if (!$imagenes) { $this->paragraph('Sin imágenes vinculadas registradas.'); return; }
+        $validas = array_values(array_filter($imagenes, static fn($v) => !empty($v['archivo'])));
+        foreach (array_chunk($validas, 2) as $par) {
+            if ($this->GetY() + 83 > $this->PageBreakTrigger) $this->AddPage();
+            $y = $this->GetY(); $fin = $y;
+            foreach ($par as $col => $imagen) {
+                $archivo = $imagen['archivo']; $temporal = null;
+                if (strtolower(pathinfo($archivo, PATHINFO_EXTENSION)) === 'webp') {
+                    $recurso = function_exists('imagecreatefromwebp') ? imagecreatefromwebp($archivo) : false;
+                    if ($recurso === false) { $this->SetXY(16 + $col * 96, $y); $this->paragraph('Imagen no compatible.'); continue; }
+                    $temporal = tempnam(sys_get_temp_dir(), 'clinica_pdf_');
+                    if ($temporal === false) { imagedestroy($recurso); continue; }
+                    imagepng($recurso, $temporal); imagedestroy($recurso); $archivo = $temporal;
+                }
+                $x = 16 + $col * 96;
+                try {
+                    [$w, $h] = getimagesize($archivo); $escala = min(82 / $w, 60 / $h);
+                    $this->SetDrawColor(231,166,187); $this->Rect($x,$y,88,66);
+                    $this->Image($archivo, $x + (88 - $w * $escala) / 2, $y + (66 - $h * $escala) / 2, $w * $escala, $h * $escala, $temporal !== null ? 'PNG' : '');
+                } finally { if ($temporal !== null) unlink($temporal); }
+                $this->SetXY($x, $y + 68); $this->SetFont('Arial','',8); $this->SetTextColor(49,43,47);
+                $this->MultiCell(88,4,self::txt(self::valor($imagen['estudio'] ?? null) . ' · ' . self::fecha($imagen['fecha_estudio'] ?? null)));
+                if (trim((string) ($imagen['descripcion'] ?? '')) !== '') {
+                    $this->SetX($x); $this->MultiCell(88,4,self::txt($imagen['descripcion']));
+                }
+                $fin = max($fin, $this->GetY());
+            }
+            $this->SetXY(16, $fin + 5);
+        }
+        $faltantes = count($imagenes) - count($validas);
+        if ($faltantes > 0) $this->paragraph($faltantes . ' imagen(es) registrada(s) sin archivo disponible.');
+    }
+
+    protected function firma(): void {
+        if ($this->GetY() + 32 > $this->PageBreakTrigger) $this->AddPage();
+        $y = $this->GetY() + 3;
+        $this->SetDrawColor(155,135,146); $this->Line(23,$y+14,112,$y+14); $this->Rect(133,$y,60,22);
+        $this->SetFont('Arial','B',9); $this->SetTextColor(75,57,68);
+        $this->Text(38,$y+19,self::txt('Dra. Eddymar Pérez Martos'));
+        $this->SetFont('Arial','',8); $this->Text(40,$y+23,self::txt('Firma · MPPS 62921 · CML 5913'));
+        $this->Text(149,$y+27,self::txt('Espacio para sello')); $this->SetXY(16,$y+29);
+    }
+    protected static function valor($v): string { return $v === null || $v === '' ? 'Sin registrar' : (string) $v; }
+    protected static function fecha($v): string {
+        if (!$v) return 'Sin registrar';
+        try { return (new \DateTimeImmutable($v))->format(strlen($v) > 10 ? 'd/m/Y H:i' : 'd/m/Y'); }
+        catch (\Exception $e) { return (string) $v; }
+    }
+    protected function campos(array $fila, array $campos): void {
+        foreach ($campos as $clave => $titulo) {
+            $valor = $fila[$clave] ?? null;
+            if ($valor === null || $valor === '') continue;
+            if (in_array($clave, ['inicio','fin','fecha_inicio','fecha_fin','fecha_ultima_menstruacion','fecha_prescripcion'], true)) $valor = self::fecha($valor);
+            $this->paragraph($titulo . ': ' . $valor);
+        }
+    }
+    protected function hallazgoEstudio(array $h): void {
+        $medidas = [];
+        foreach ($h['mediciones'] ?? [] as $m) {
+            $valor = (string) $m['valor'];
+            if (str_contains($valor, '.')) $valor = rtrim(rtrim($valor, '0'), '.');
+            $medidas[$m['nombre']][] = str_replace('.', ',', $valor) . ' ' . $m['unidad'];
+        }
+        $descripcion = trim($h['descripcion']);
+        if (!$medidas && $descripcion === '') return;
+        $nombre = match ($h['nombre']) {
+            'Utero' => 'Útero', 'Cervix' => 'Cuello uterino', default => $h['nombre'],
+        };
+        if ($h['nombre'] === 'Ovario' && in_array($h['lateralidad'], ['derecha','izquierda'], true)) {
+            $nombre .= $h['lateralidad'] === 'derecha' ? ' derecho' : ' izquierdo';
+        } elseif ($h['lateralidad'] !== 'no_aplica') {
+            $nombre .= ' · ' . str_replace('_', ' ', $h['lateralidad']);
+        }
+        $this->heading($nombre);
+        if ($descripcion !== '') $this->paragraph($descripcion);
+        // Medidas transcritas sin eje anatómico: mantener el orden que consignó la doctora.
+        $enOrden = [];
+        for ($n = 1; isset($medidas['Medida ' . $n]) && count($medidas['Medida ' . $n]) === 1; $n++) {
+            $enOrden[] = $medidas['Medida ' . $n][0];
+            unset($medidas['Medida ' . $n]);
+        }
+        if ($enOrden) $this->paragraph('Medidas: ' . implode(' × ', $enOrden));
+        $ejes = ['Longitudinal', 'Transverso', 'Anteroposterior'];
+        if (count(array_intersect_key($medidas, array_flip($ejes))) === 3) {
+            $valores = array_map(static fn($eje) => $medidas[$eje][0], $ejes);
+            $this->paragraph('Longitudinal × transverso × anteroposterior: ' . implode(' × ', $valores));
+            foreach ($ejes as $eje) array_shift($medidas[$eje]);
+        }
+        $linea = [];
+        foreach ($medidas as $etiqueta => $valores) {
+            foreach ($valores as $valor) $linea[] = $etiqueta . ': ' . $valor;
+        }
+        if ($linea) $this->paragraph(implode(' | ', $linea));
+    }
+
+    protected function medicion(array $m): void {
+        if ($this->GetY() > $this->PageBreakTrigger - 26) $this->AddPage();
+        $estado = ContenidoInforme::estado($m);
+        $this->SetFont('Arial','B',10);
+        $this->SetTextColor(...($estado === 'En rango' ? [33,99,75] : (in_array($estado, ['Bajo','Alto'], true) ? [163,24,91] : [95,77,86])));
+        $this->MultiCell(0,6,self::txt($m['nombre'] . ': ' . $m['valor'] . ' ' . $m['unidad'] . ' | ' . $estado));
+        $this->paragraph('Límites: ' . self::valor($m['minimo'] ?? null) . ' a ' . self::valor($m['maximo'] ?? null) . ' ' . $m['unidad'] . ' | Referencia: ' . self::valor($m['referencia'] ?? null));
     }
     public function generarResumen(bool $general, array $datos): void {
         $this->SetTitle(self::txt($general ? 'Reporte general de la clínica' : 'Reporte estadístico de la clínica'));

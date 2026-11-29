@@ -8,7 +8,15 @@ START TRANSACTION;
 INSERT INTO servicios_clinica (nombre, descripcion, precio_referencia, moneda_referencia)
 VALUES ('[DEMO] Consulta ginecológica', 'Evaluación ginecológica ambulatoria', 40.00, 'USD'),
        ('[DEMO] Ecosonograma transvaginal', 'Estudio ecográfico', 30.00, 'USD'),
-       ('[DEMO] Procedimiento ambulatorio', 'Tratamiento realizado en consultorio', 25.00, 'USD')
+       ('[DEMO] Procedimiento ambulatorio', 'Tratamiento realizado en consultorio', 25.00, 'USD'),
+       ('[DEMO] Citología', 'Toma de muestra citológica', 20.00, 'USD'),
+       ('[DEMO] Colposcopia', 'Evaluación colposcópica', 30.00, 'USD'),
+       ('[DEMO] Ecosonograma mamario', 'Estudio ecográfico mamario', 35.00, 'USD'),
+       ('[DEMO] Crema', 'Tratamiento tópico adicional', 12.00, 'USD'),
+       ('[DEMO] Consulta obstétrica', 'Atención obstétrica', 40.00, 'USD'),
+       ('[DEMO] Consulta urológica', 'Atención urológica', 40.00, 'USD'),
+       ('[DEMO] Radiofrecuencia', 'Procedimiento adicional', 45.00, 'USD'),
+       ('[DEMO] Otro servicio', 'Servicio adicional personalizable', NULL, 'USD')
 ON DUPLICATE KEY UPDATE nombre = VALUES(nombre);
 
 INSERT INTO proveedores_clinica (nombre, documento, telefono, correo)
