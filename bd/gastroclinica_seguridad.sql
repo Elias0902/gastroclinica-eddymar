@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-11-2026 a las 22:37:28
--- Versión del servidor: 10.11.16-MariaDB-log
--- Versión de PHP: 8.5.12
+-- Tiempo de generación: 30-11-2026 a las 01:51:19
+-- Versión del servidor: 10.4.32-MariaDB-log
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -33,7 +33,7 @@ CREATE TABLE `accesos` (
   `id_modulo` int(11) NOT NULL,
   `id_permiso` int(11) NOT NULL,
   `status` tinyint(4) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `accesos`
@@ -210,7 +210,17 @@ INSERT INTO `bitacoras` (`id_bitacora`, `id_usuario`, `modulo`, `accion`, `descr
 (37, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 14:30:03.000000'),
 (38, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 14:53:42.000000'),
 (39, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 15:41:29.000000'),
-(40, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 16:00:21.000000');
+(40, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 16:00:21.000000'),
+(41, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 17:43:45.000000'),
+(42, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 18:23:13.000000'),
+(43, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 19:12:38.000000'),
+(44, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 19:46:55.000000'),
+(45, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 20:19:59.000000'),
+(46, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 20:20:02.000000'),
+(47, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 20:28:07.000000'),
+(48, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 20:28:07.000000'),
+(49, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 20:35:01.000000'),
+(50, 1, 'Autenticator', 'LOGIN', 'El usuario @superusuario inició sesión en el sistema.', '2026-11-28 21:01:53.000000');
 
 -- --------------------------------------------------------
 
@@ -226,7 +236,7 @@ CREATE TABLE `modulos` (
   `tipo_modulo` enum('Seguridad','Negocio') NOT NULL,
   `ruta` varchar(100) NOT NULL DEFAULT '',
   `icono` varchar(50) NOT NULL DEFAULT 'fa-circle'
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `modulos`
@@ -261,7 +271,7 @@ CREATE TABLE `notificaciones` (
   `leido` tinyint(4) NOT NULL DEFAULT 0,
   `tipo` varchar(50) NOT NULL DEFAULT 'informativa',
   `status` tinyint(4) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -303,7 +313,7 @@ CREATE TABLE `permisos_usuario` (
   `id_modulo` int(11) NOT NULL,
   `id_permiso` int(11) NOT NULL,
   `status` tinyint(4) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -316,7 +326,7 @@ CREATE TABLE `roles` (
   `nombre_rol` varchar(100) NOT NULL,
   `descripcion` varchar(255) NOT NULL DEFAULT '',
   `status` tinyint(4) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `roles`
@@ -343,7 +353,7 @@ CREATE TABLE `tokens` (
   `expira` datetime NOT NULL,
   `usado` tinyint(4) NOT NULL DEFAULT 0,
   `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -364,7 +374,7 @@ CREATE TABLE `usuarios` (
   `status` tinyint(4) NOT NULL DEFAULT 1,
   `intentos_login` int(10) UNSIGNED NOT NULL DEFAULT 0,
   `bloqueado_hasta` datetime DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `usuarios`
@@ -456,19 +466,19 @@ ALTER TABLE `usuarios`
 -- AUTO_INCREMENT de la tabla `accesos`
 --
 ALTER TABLE `accesos`
-  MODIFY `id_accesos` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_accesos` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=111;
 
 --
 -- AUTO_INCREMENT de la tabla `bitacoras`
 --
 ALTER TABLE `bitacoras`
-  MODIFY `id_bitacora` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=41;
+  MODIFY `id_bitacora` bigint(20) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT de la tabla `modulos`
 --
 ALTER TABLE `modulos`
-  MODIFY `id_modulo` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_modulo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `notificaciones`
@@ -492,7 +502,7 @@ ALTER TABLE `permisos_usuario`
 -- AUTO_INCREMENT de la tabla `roles`
 --
 ALTER TABLE `roles`
-  MODIFY `id_rol` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_rol` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `tokens`
@@ -504,7 +514,7 @@ ALTER TABLE `tokens`
 -- AUTO_INCREMENT de la tabla `usuarios`
 --
 ALTER TABLE `usuarios`
-  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id_usuario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- Restricciones para tablas volcadas

@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.3
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 28-11-2026 a las 15:22:08
--- Versión del servidor: 10.11.16-MariaDB-log
--- Versión de PHP: 8.5.12
+-- Tiempo de generación: 30-11-2026 a las 01:49:59
+-- Versión del servidor: 10.4.32-MariaDB-log
+-- Versión de PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -34,7 +34,7 @@ CREATE TABLE `accesos_documento` (
   `fecha_expiracion` datetime NOT NULL,
   `fecha_revocacion` datetime DEFAULT NULL,
   `fecha_creacion` datetime NOT NULL DEFAULT current_timestamp()
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `accesos_documento`
@@ -86,7 +86,7 @@ CREATE TABLE `antecedentes` (
   `fecha_inicio` date DEFAULT NULL,
   `fecha_fin` date DEFAULT NULL,
   `observaciones` text DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `antecedentes`
@@ -110,7 +110,32 @@ CREATE TABLE `aplicaciones_pago` (
   `id_pago` bigint(20) UNSIGNED NOT NULL,
   `id_cargo` bigint(20) UNSIGNED NOT NULL,
   `monto_aplicado` decimal(14,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `aplicaciones_pago`
+--
+
+INSERT INTO `aplicaciones_pago` (`id_pago`, `id_cargo`, `monto_aplicado`) VALUES
+(1, 1, 40.00),
+(2, 2, 15.00),
+(3, 3, 40.00);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `bitacora_finanzas`
+--
+
+CREATE TABLE `bitacora_finanzas` (
+  `id_evento` bigint(20) UNSIGNED NOT NULL,
+  `id_usuario_seguridad` int(11) NOT NULL,
+  `modulo` varchar(80) NOT NULL,
+  `accion` varchar(50) NOT NULL,
+  `id_registro` bigint(20) UNSIGNED NOT NULL,
+  `motivo` varchar(500) DEFAULT NULL,
+  `fecha_evento` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -131,7 +156,17 @@ CREATE TABLE `cargos_paciente` (
   `fecha_cargo` datetime NOT NULL DEFAULT current_timestamp(),
   `estado` enum('vigente','anulado') NOT NULL DEFAULT 'vigente',
   `observaciones` varchar(500) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `cargos_paciente`
+--
+
+INSERT INTO `cargos_paciente` (`id_cargo`, `id_paciente`, `id_consulta`, `id_estudio`, `id_servicio`, `concepto`, `cantidad`, `precio_unitario`, `moneda`, `fecha_cargo`, `estado`, `observaciones`) VALUES
+(1, 3, 1, NULL, 1, '[DEMO] Consulta HC-0001', 1.000, 40.00, 'USD', '2026-11-28 21:42:13', 'vigente', NULL),
+(2, 3, NULL, 1, 2, '[DEMO] Ecosonograma HC-0001', 1.000, 30.00, 'USD', '2026-11-28 21:42:13', 'vigente', NULL),
+(3, 4, 2, NULL, 1, '[DEMO] Consulta HC-0002', 1.000, 40.00, 'USD', '2026-11-28 21:42:13', 'vigente', NULL),
+(4, 5, 3, NULL, 3, '[DEMO] Procedimiento HC-0003', 1.000, 25.00, 'USD', '2026-11-28 21:42:13', 'vigente', NULL);
 
 -- --------------------------------------------------------
 
@@ -149,7 +184,7 @@ CREATE TABLE `citas` (
   `motivo` varchar(255) DEFAULT NULL,
   `observaciones` text DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `citas`
@@ -161,7 +196,8 @@ INSERT INTO `citas` (`id_cita`, `id_paciente`, `id_profesional`, `inicio`, `fin`
 (3, 5, 1, '2026-11-26 11:00:00', '2026-11-26 11:30:00', 'atendida', 'Dolor pélvico', 'Se solicita ecografía.', 1),
 (4, 6, 1, '2026-11-27 14:00:00', '2026-11-27 14:30:00', 'atendida', 'Primera consulta ginecológica', 'Paciente menor, acompañada de su madre.', 1),
 (5, 7, 2, '2026-11-28 08:30:00', '2026-11-28 09:00:00', 'programada', 'Control hormonal', 'Paciente menopáusica.', 1),
-(6, 8, 1, '2026-11-28 10:00:00', '2026-11-28 10:30:00', 'confirmada', 'Control de quiste ovárico', 'Trae ecografía previa.', 1);
+(6, 8, 1, '2026-11-28 10:00:00', '2026-11-28 10:30:00', 'confirmada', 'Control de quiste ovárico', 'Trae ecografía previa.', 1),
+(7, 10, 1, '2026-11-19 18:34:00', '2026-11-28 18:34:00', 'confirmada', NULL, NULL, 1);
 
 -- --------------------------------------------------------
 
@@ -179,6 +215,26 @@ CREATE TABLE `compras_insumos` (
   `observaciones` varchar(500) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `compras_insumos`
+--
+
+INSERT INTO `compras_insumos` (`id_compra`, `id_proveedor`, `fecha_compra`, `numero_factura`, `moneda`, `estado`, `observaciones`) VALUES
+(1, 1, '2026-11-28 21:42:13', 'DEMO-FAC-001', 'USD', 'recibida', 'Compra inicial de prueba');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `comprobantes_pago_clinica`
+--
+
+CREATE TABLE `comprobantes_pago_clinica` (
+  `id_pago` bigint(20) UNSIGNED NOT NULL,
+  `ruta` varchar(255) NOT NULL,
+  `tipo_mime` varchar(30) NOT NULL,
+  `fecha_registro` datetime NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
 -- --------------------------------------------------------
 
 --
@@ -194,20 +250,26 @@ CREATE TABLE `consultas` (
   `estado` enum('en_curso','finalizada','anulada') NOT NULL DEFAULT 'en_curso',
   `motivo` text DEFAULT NULL,
   `notas` text DEFAULT NULL,
-  `activo` tinyint(1) NOT NULL DEFAULT 1
+  `activo` tinyint(1) NOT NULL DEFAULT 1,
+  `referido_por` varchar(255) DEFAULT NULL,
+  `diagnostico_clinico` text DEFAULT NULL,
+  `recomendaciones` text DEFAULT NULL,
+  `proxima_cita` datetime DEFAULT NULL,
+  `procedimiento_proxima_visita` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `consultas`
 --
 
-INSERT INTO `consultas` (`id_consulta`, `id_paciente`, `id_profesional`, `id_cita`, `fecha_atencion`, `estado`, `motivo`, `notas`, `activo`) VALUES
-(1, 3, 1, 1, '2026-11-23 09:00:00', 'finalizada', 'Prurito vulvar', 'Se realiza ecografía transvaginal y colposcopia.', 1),
-(2, 4, 1, 2, '2026-11-25 10:00:00', 'finalizada', 'Control anual', 'Sin hallazgos patológicos.', 1),
-(3, 5, 1, 3, '2026-11-26 11:00:00', 'finalizada', 'Dolor pélvico', 'Se solicita ecografía pélvica.', 1),
-(4, 6, 1, 4, '2026-11-27 14:00:00', 'finalizada', 'Primera consulta ginecológica', 'Paciente adolescente, se indica control.', 1),
-(5, 7, 2, 5, '2026-11-28 08:30:00', 'en_curso', 'Control hormonal', 'Consulta en curso al momento del corte.', 1),
-(6, 8, 1, 6, '2026-11-28 10:00:00', 'en_curso', 'Control de quiste ovárico', 'Pendiente revisión de ecografía.', 1);
+INSERT INTO `consultas` (`id_consulta`, `id_paciente`, `id_profesional`, `id_cita`, `fecha_atencion`, `estado`, `motivo`, `notas`, `activo`, `referido_por`, `diagnostico_clinico`, `recomendaciones`, `proxima_cita`, `procedimiento_proxima_visita`) VALUES
+(1, 3, 1, 1, '2026-11-23 09:00:00', 'finalizada', 'Prurito vulvar', 'Se realiza ecografía transvaginal y colposcopia.', 1, NULL, NULL, NULL, NULL, NULL),
+(2, 4, 1, 2, '2026-11-25 10:00:00', 'finalizada', 'Control anual', 'Sin hallazgos patológicos.', 1, NULL, NULL, NULL, NULL, NULL),
+(3, 5, 1, 3, '2026-11-26 11:00:00', 'finalizada', 'Dolor pélvico', 'Se solicita ecografía pélvica.', 1, NULL, NULL, NULL, NULL, NULL),
+(4, 6, 1, 4, '2026-11-27 14:00:00', 'finalizada', 'Primera consulta ginecológica', 'Paciente adolescente, se indica control.', 1, NULL, NULL, NULL, NULL, NULL),
+(5, 7, 2, 5, '2026-11-28 08:30:00', 'en_curso', 'Control hormonal', 'Consulta en curso al momento del corte.', 1, NULL, NULL, NULL, NULL, NULL),
+(6, 8, 1, 6, '2026-11-28 10:00:00', 'en_curso', 'Control de quiste ovárico', 'Pendiente revisión de ecografía.', 1, NULL, NULL, NULL, NULL, NULL),
+(7, 10, 1, 7, '2026-11-19 18:35:00', 'finalizada', 'Control', 'Mamografia del 28-10-26 birrado 2', 1, 'Wilfredo Pérez', NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -221,7 +283,16 @@ CREATE TABLE `detalle_compra_insumos` (
   `id_insumo` int(10) UNSIGNED NOT NULL,
   `cantidad` decimal(12,3) NOT NULL,
   `costo_unitario` decimal(14,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `detalle_compra_insumos`
+--
+
+INSERT INTO `detalle_compra_insumos` (`id_detalle`, `id_compra`, `id_insumo`, `cantidad`, `costo_unitario`) VALUES
+(1, 1, 1, 100.000, 0.35),
+(2, 1, 2, 20.000, 1.80),
+(3, 1, 3, 10.000, 4.50);
 
 -- --------------------------------------------------------
 
@@ -293,7 +364,7 @@ CREATE TABLE `documentos_clinicos` (
   `fecha_hasta` date DEFAULT NULL,
   `estado` enum('borrador','emitido','anulado') NOT NULL DEFAULT 'borrador',
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `documentos_clinicos`
@@ -304,6 +375,22 @@ INSERT INTO `documentos_clinicos` (`id_documento`, `id_consulta`, `tipo`, `conte
 (2, 1, 'constancia', 'Se certifica que la paciente asistió a consulta ginecológica el 23/11/2026.', '2026-11-23 10:35:00', NULL, NULL, 'emitido', 1),
 (3, 1, 'indicacion', 'Se indica tratamiento con Fluconazol y Cumifen según prescripción.', '2026-11-23 10:40:00', NULL, NULL, 'emitido', 1),
 (4, 3, 'reposo', 'Se indica reposo por 2 días por dolor pélvico.', '2026-11-26 12:00:00', '2026-11-27', '2026-11-28', 'emitido', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `entradas_historia`
+--
+
+CREATE TABLE `entradas_historia` (
+  `id_entrada` int(10) UNSIGNED NOT NULL,
+  `id_paciente` int(10) UNSIGNED NOT NULL,
+  `id_profesional` int(10) UNSIGNED NOT NULL,
+  `fecha` datetime NOT NULL,
+  `titulo` varchar(255) NOT NULL,
+  `contenido` text NOT NULL,
+  `activo` tinyint(1) NOT NULL DEFAULT 1
+) ;
 
 -- --------------------------------------------------------
 
@@ -322,6 +409,7 @@ CREATE TABLE `estructuras_anatomicas` (
 
 INSERT INTO `estructuras_anatomicas` (`id_estructura`, `nombre`) VALUES
 (5, 'Cervix'),
+(9, 'Endometrio'),
 (4, 'Fondo de saco'),
 (3, 'Ovario'),
 (2, 'Utero'),
@@ -355,7 +443,8 @@ INSERT INTO `estudios` (`id_estudio`, `id_consulta`, `id_tipo_estudio`, `fecha_e
 (2, 1, 2, '2026-11-23 09:20:00', 'realizado', 'Colposcopia realizada en consulta.', 1),
 (3, 3, 1, '2026-11-26 11:15:00', 'realizado', 'Ecografía pélvica por dolor.', 1),
 (4, 4, 1, '2026-11-27 14:15:00', 'realizado', 'Primera ecografía de control.', 1),
-(5, 6, 1, '2026-11-28 10:15:00', 'pendiente', 'Ecografía de control pendiente de realización.', 1);
+(5, 6, 1, '2026-11-28 10:15:00', 'pendiente', 'Ecografía de control pendiente de realización.', 1),
+(6, 7, 1, '2026-11-19 18:37:00', 'realizado', 'Utero en rvf, miometrio heterogeneo, endometrio lineal. Cuello Aspecto Sano.\r\n Ovario derecho atrofico, ovario izquierdo no visto. Varicocele pelvico', 1);
 
 -- --------------------------------------------------------
 
@@ -373,20 +462,25 @@ CREATE TABLE `evaluaciones_consulta` (
   `gestas` smallint(5) UNSIGNED DEFAULT NULL,
   `cesareas` smallint(5) UNSIGNED DEFAULT NULL,
   `abortos` smallint(5) UNSIGNED DEFAULT NULL,
-  `observaciones` text DEFAULT NULL
-) ;
+  `observaciones` text DEFAULT NULL,
+  `antecedentes_ginecologicos` text DEFAULT NULL,
+  `antecedentes_obstetricos` text DEFAULT NULL,
+  `examen_fisico` text DEFAULT NULL,
+  `partos` smallint(5) UNSIGNED DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `evaluaciones_consulta`
 --
 
-INSERT INTO `evaluaciones_consulta` (`id_consulta`, `altura_cm`, `peso_kg`, `tension_sistolica`, `tension_diastolica`, `fecha_ultima_menstruacion`, `gestas`, `cesareas`, `abortos`, `observaciones`) VALUES
-(1, 162.00, 68.50, 110, 70, '2026-11-01', 3, 2, 1, 'M.C: prurito vulvar. Ant: niega.'),
-(2, 158.00, 62.00, 105, 65, '2026-11-10', 2, 1, 0, 'Control anual sin hallazgos.'),
-(3, 165.00, 70.00, 115, 75, '2026-11-15', 1, 0, 0, 'Dolor pélvico de 2 semanas de evolución.'),
-(4, 160.00, 55.00, 100, 60, '2026-11-20', 0, 0, 0, 'Menarquia a los 12 años.'),
-(5, 155.00, 65.00, 120, 80, NULL, 4, 3, 1, 'Menopausia desde los 50 años.'),
-(6, 168.00, 72.00, 110, 70, '2026-11-18', 0, 0, 0, 'Paciente con quiste ovárico en control.');
+INSERT INTO `evaluaciones_consulta` (`id_consulta`, `altura_cm`, `peso_kg`, `tension_sistolica`, `tension_diastolica`, `fecha_ultima_menstruacion`, `gestas`, `cesareas`, `abortos`, `observaciones`, `antecedentes_ginecologicos`, `antecedentes_obstetricos`, `examen_fisico`, `partos`) VALUES
+(1, 162.00, 68.50, 110, 70, '2026-11-01', 3, 2, 1, 'M.C: prurito vulvar. Ant: niega.', NULL, NULL, NULL, NULL),
+(2, 158.00, 62.00, 105, 65, '2026-11-10', 2, 1, 0, 'Control anual sin hallazgos.', NULL, NULL, NULL, NULL),
+(3, 165.00, 70.00, 115, 75, '2026-11-15', 1, 0, 0, 'Dolor pélvico de 2 semanas de evolución.', NULL, NULL, NULL, NULL),
+(4, 160.00, 55.00, 100, 60, '2026-11-20', 0, 0, 0, 'Menarquia a los 12 años.', NULL, NULL, NULL, NULL),
+(5, 155.00, 65.00, 120, 80, NULL, 4, 3, 1, 'Menopausia desde los 50 años.', NULL, NULL, NULL, NULL),
+(6, 168.00, 72.00, 110, 70, '2026-11-18', 0, 0, 0, 'Paciente con quiste ovárico en control.', NULL, NULL, NULL, NULL),
+(7, 1.65, 70.00, NULL, NULL, NULL, 3, 2, 1, NULL, NULL, NULL, NULL, 0);
 
 -- --------------------------------------------------------
 
@@ -420,7 +514,11 @@ INSERT INTO `hallazgos_estudio` (`id_hallazgo`, `id_estudio`, `id_estructura`, `
 (11, 3, 4, 'izquierda', 'Ovario izquierdo sin alteraciones.'),
 (12, 4, 2, 'no_aplica', 'Útero de características normales.'),
 (13, 4, 3, 'derecha', 'Ovario derecho con folículo dominante de 1,8 cm.'),
-(14, 4, 4, 'izquierda', 'Ovario izquierdo sin alteraciones.');
+(14, 4, 4, 'izquierda', 'Ovario izquierdo sin alteraciones.'),
+(15, 6, 2, 'no_aplica', ''),
+(16, 6, 9, 'no_aplica', 'Lineal.'),
+(17, 6, 3, 'derecha', ''),
+(18, 6, 3, 'izquierda', 'No visto.');
 
 -- --------------------------------------------------------
 
@@ -471,7 +569,11 @@ INSERT INTO `imagenes_estudio` (`id_imagen`, `id_estudio`, `ruta_almacenamiento`
 (6, 1, '/storage/ecos/2026/11/23/valmary_eco_06.jpg', 'image/jpeg', 'Ecografía transvaginal - vejiga', '2026-11-28 02:06:29', 1),
 (7, 2, '/storage/colpos/2026/11/23/valmary_colpo_01.jpg', 'image/jpeg', 'Colposcopia - cérvix', '2026-11-28 02:06:29', 1),
 (8, 3, '/storage/ecos/2026/11/26/ana_eco_01.jpg', 'image/jpeg', 'Ecografía pélvica - útero', '2026-11-28 02:06:29', 1),
-(9, 4, '/storage/ecos/2026/11/27/daniela_eco_01.jpg', 'image/jpeg', 'Ecografía transvaginal - ovario derecho', '2026-11-28 02:06:29', 1);
+(9, 4, 'storage/clinica/imagenes/6e903e5ccfe50517c9fc29a733cf5542.jpg', 'image/jpeg', 'Ecografía transvaginal - ovario derecho', '2026-11-28 02:06:29', 0),
+(10, 6, 'storage/clinica/imagenes/404caf20034f3997ce79961a8a454e05.jpg', 'image/jpeg', NULL, '2026-11-28 20:04:02', 1),
+(11, 6, 'storage/clinica/imagenes/f9bee82efa28585b45d4ce888c4d9ba5.jpg', 'image/jpeg', NULL, '2026-11-28 20:04:27', 1),
+(12, 6, 'storage/clinica/imagenes/bee508c536799afb2ddc48371af6c886.jpg', 'image/jpeg', NULL, '2026-11-28 20:04:38', 1),
+(13, 1, 'storage/clinica/imagenes/94b0bef3f64a7e8aa4bd25193155c31e.jpg', 'image/jpeg', NULL, '2026-11-28 21:22:40', 1);
 
 -- --------------------------------------------------------
 
@@ -495,7 +597,8 @@ INSERT INTO `informes` (`id_informe`, `id_consulta`, `tipo`, `activo`) VALUES
 (2, 1, 'Informe colposcópico', 1),
 (3, 1, 'Informe médico', 1),
 (4, 3, 'Ecosonograma transvaginal', 1),
-(5, 4, 'Ecosonograma transvaginal', 1);
+(5, 4, 'Ecosonograma transvaginal', 1),
+(6, 7, 'Ecosonograma Transvaginal', 1);
 
 -- --------------------------------------------------------
 
@@ -531,7 +634,16 @@ CREATE TABLE `insumos_clinica` (
   `unidad` varchar(40) NOT NULL,
   `stock_minimo` decimal(12,3) NOT NULL DEFAULT 0.000,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `insumos_clinica`
+--
+
+INSERT INTO `insumos_clinica` (`id_insumo`, `nombre`, `unidad`, `stock_minimo`, `activo`) VALUES
+(1, '[DEMO] Guantes de examen', 'par', 20.000, 1),
+(2, '[DEMO] Espéculo desechable', 'unidad', 10.000, 1),
+(3, '[DEMO] Gel para ecosonografía', 'frasco', 5.000, 1);
 
 -- --------------------------------------------------------
 
@@ -544,7 +656,7 @@ CREATE TABLE `medicamentos` (
   `nombre` varchar(200) NOT NULL,
   `presentacion` varchar(200) DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `medicamentos`
@@ -586,7 +698,12 @@ INSERT INTO `mediciones_hallazgo` (`id_medicion`, `id_hallazgo`, `nombre`, `valo
 (7, 3, 'Diámetro mayor', 1.360, 'cm'),
 (8, 3, 'Diámetro menor', 1.050, 'cm'),
 (9, 4, 'Diámetro mayor', 2.250, 'cm'),
-(10, 4, 'Diámetro menor', 2.010, 'cm');
+(10, 4, 'Diámetro menor', 2.010, 'cm'),
+(11, 15, 'Medida 1', 5.270, 'cm'),
+(12, 15, 'Medida 2', 4.320, 'cm'),
+(13, 15, 'Medida 3', 3.020, 'cm'),
+(14, 17, 'Medida 1', 1.280, 'cm'),
+(15, 17, 'Medida 2', 0.720, 'cm');
 
 -- --------------------------------------------------------
 
@@ -598,7 +715,7 @@ CREATE TABLE `metodos_pago_clinica` (
   `id_metodo` int(10) UNSIGNED NOT NULL,
   `nombre` varchar(80) NOT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `metodos_pago_clinica`
@@ -634,6 +751,28 @@ INSERT INTO `monedas_clinica` (`codigo`, `nombre`) VALUES
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `movimientos_billetera_clinica`
+--
+
+CREATE TABLE `movimientos_billetera_clinica` (
+  `id_movimiento` bigint(20) UNSIGNED NOT NULL,
+  `tipo` enum('ingreso','egreso') NOT NULL,
+  `categoria` varchar(40) NOT NULL,
+  `concepto` varchar(500) NOT NULL,
+  `monto_usd` decimal(14,2) NOT NULL,
+  `fecha` datetime NOT NULL,
+  `referencia` varchar(120) DEFAULT NULL,
+  `destinatario` varchar(150) DEFAULT NULL,
+  `id_compra` bigint(20) UNSIGNED DEFAULT NULL,
+  `estado` enum('vigente','anulado') NOT NULL DEFAULT 'vigente',
+  `motivo_anulacion` varchar(500) DEFAULT NULL,
+  `id_usuario` int(11) NOT NULL,
+  `fecha_registro` datetime NOT NULL DEFAULT current_timestamp()
+) ;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `movimientos_insumo`
 --
 
@@ -647,7 +786,19 @@ CREATE TABLE `movimientos_insumo` (
   `tipo` enum('compra','consumo','ajuste','devolucion') NOT NULL,
   `cantidad_firmada` decimal(12,3) NOT NULL,
   `motivo` varchar(255) DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `movimientos_insumo`
+--
+
+INSERT INTO `movimientos_insumo` (`id_movimiento`, `id_insumo`, `id_detalle_compra`, `id_consulta`, `id_estudio`, `fecha_movimiento`, `tipo`, `cantidad_firmada`, `motivo`) VALUES
+(1, 1, 1, NULL, NULL, '2026-11-28 21:42:13', 'compra', 100.000, '[DEMO] Entrada factura 001'),
+(2, 2, 2, NULL, NULL, '2026-11-28 21:42:13', 'compra', 20.000, '[DEMO] Entrada factura 001'),
+(3, 3, 3, NULL, NULL, '2026-11-28 21:42:13', 'compra', 10.000, '[DEMO] Entrada factura 001'),
+(4, 1, NULL, 1, NULL, '2026-11-28 21:42:13', 'consumo', -5.000, '[DEMO] Uso consulta HC-0001: guantes'),
+(5, 2, NULL, 1, NULL, '2026-11-28 21:42:13', 'consumo', -1.000, '[DEMO] Uso consulta HC-0001: espéculo'),
+(6, 3, NULL, 1, NULL, '2026-11-28 21:42:13', 'consumo', -2.000, '[DEMO] Uso consulta HC-0001: gel');
 
 -- --------------------------------------------------------
 
@@ -660,20 +811,24 @@ CREATE TABLE `pacientes` (
   `numero_historia` varchar(40) DEFAULT NULL,
   `edad_menarquia` smallint(5) UNSIGNED DEFAULT NULL,
   `edad_menopausia` smallint(5) UNSIGNED DEFAULT NULL,
-  `observaciones_administrativas` text DEFAULT NULL
+  `observaciones_administrativas` text DEFAULT NULL,
+  `ocupacion` varchar(255) DEFAULT NULL,
+  `sexo` varchar(30) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `pacientes`
 --
 
-INSERT INTO `pacientes` (`id_persona`, `numero_historia`, `edad_menarquia`, `edad_menopausia`, `observaciones_administrativas`) VALUES
-(3, 'HC-0001', 12, NULL, 'Paciente con antecedente de mioma incipiente.'),
-(4, 'HC-0002', 13, NULL, 'Sin observaciones.'),
-(5, 'HC-0003', 11, NULL, 'Paciente joven, control anual.'),
-(6, 'HC-0004', 12, NULL, 'Paciente menor de edad, representada por su madre.'),
-(7, 'HC-0005', 14, 50, 'Paciente menopáusica, control hormonal.'),
-(8, 'HC-0006', 13, NULL, 'Sin observaciones.');
+INSERT INTO `pacientes` (`id_persona`, `numero_historia`, `edad_menarquia`, `edad_menopausia`, `observaciones_administrativas`, `ocupacion`, `sexo`) VALUES
+(3, 'HC-0001', 12, NULL, 'Paciente con antecedente de mioma incipiente.', NULL, NULL),
+(4, 'HC-0002', 13, NULL, 'Sin observaciones.', NULL, NULL),
+(5, 'HC-0003', 11, NULL, 'Paciente joven, control anual.', NULL, NULL),
+(6, 'HC-0004', 12, NULL, 'Paciente menor de edad, representada por su madre.', NULL, NULL),
+(7, 'HC-0005', 14, 50, 'Paciente menopáusica, control hormonal.', NULL, NULL),
+(8, 'HC-0006', 13, NULL, 'Sin observaciones.', NULL, NULL),
+(10, 'HC-0007', NULL, 50, NULL, NULL, NULL),
+(11, NULL, NULL, NULL, NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -691,7 +846,16 @@ CREATE TABLE `pagos_paciente` (
   `referencia` varchar(120) DEFAULT NULL,
   `observaciones` varchar(500) DEFAULT NULL,
   `estado` enum('confirmado','anulado') NOT NULL DEFAULT 'confirmado'
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `pagos_paciente`
+--
+
+INSERT INTO `pagos_paciente` (`id_pago`, `id_paciente`, `id_metodo`, `monto`, `moneda`, `fecha_pago`, `referencia`, `observaciones`, `estado`) VALUES
+(1, 3, 1, 40.00, 'USD', '2026-11-28 21:42:13', 'DEMO-REC-001', 'Pago completo de consulta', 'confirmado'),
+(2, 3, 2, 15.00, 'USD', '2026-11-28 21:42:13', 'DEMO-REC-002', 'Abono parcial del ecosonograma', 'confirmado'),
+(3, 4, 1, 40.00, 'USD', '2026-11-28 21:42:13', 'DEMO-REC-003', 'Pago completo de consulta', 'confirmado');
 
 -- --------------------------------------------------------
 
@@ -734,7 +898,7 @@ CREATE TABLE `personas` (
   `direccion` varchar(255) DEFAULT NULL,
   `fecha_registro` datetime NOT NULL DEFAULT current_timestamp(),
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `personas`
@@ -749,7 +913,9 @@ INSERT INTO `personas` (`id_persona`, `tipo_documento`, `numero_documento`, `nom
 (6, 'CI', '30123456', 'Daniela Sofía', 'Fernández Ríos', '2000-01-18', '0416-777-88-99', 'daniela.fernandez@email.com', 'Urb. Nueva Segovia, Calle 3, Quinta 12, Barquisimeto', '2026-11-28 02:06:29', 1),
 (7, 'CI', '17234567', 'Carmen Rosa', 'López de Sánchez', '1970-09-30', '0424-888-99-00', 'carmen.lopez@email.com', 'Av. Morán, Edif. Centro Médico, Piso 2, Barquisimeto', '2026-11-28 02:06:29', 1),
 (8, 'CI', '28901234', 'Luis Fernando', 'Hernández Moraa', '1993-06-11', '0414-222-33-44', 'luis.hernandez@email.com', 'Calle 20, Casa 7-89, Barquisimeto', '2026-11-28 02:06:29', 1),
-(9, 'CI', '15678901', 'Rosa Elena', 'Sánchez de Fernández', '1978-12-05', '0412-555-66-77', 'rosa.sanchez@email.com', 'Urb. Nueva Segovia, Calle 3, Quinta 12, Barquisimeto', '2026-11-28 02:06:29', 1);
+(9, 'CI', '15678901', 'Rosa Elena', 'Sánchez de Fernández', '1978-12-05', '0412-555-66-77', 'rosa.sanchez@email.com', 'Urb. Nueva Segovia, Calle 3, Quinta 12, Barquisimeto', '2026-11-28 02:06:29', 1),
+(10, 'CI', '9541482', 'Lirio Josefina', 'Teran Matute', '1965-08-21', NULL, NULL, NULL, '2026-11-28 18:33:26', 1),
+(11, 'CI', '27290558', 'Yurbelis Lucia', 'Rodriguez', '1999-11-20', '04262269340', NULL, 'Santa Ines', '2026-11-28 19:01:17', 1);
 
 -- --------------------------------------------------------
 
@@ -808,7 +974,14 @@ CREATE TABLE `proveedores_clinica` (
   `telefono` varchar(40) DEFAULT NULL,
   `correo` varchar(190) DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `proveedores_clinica`
+--
+
+INSERT INTO `proveedores_clinica` (`id_proveedor`, `nombre`, `documento`, `telefono`, `correo`, `activo`) VALUES
+(1, '[DEMO] Suministros Médicos Lara', 'J-40000001-1', '0251-555-0101', 'ventas.demo@proveedor.test', 1);
 
 -- --------------------------------------------------------
 
@@ -824,7 +997,7 @@ CREATE TABLE `representantes_paciente` (
   `fecha_inicio` date DEFAULT NULL,
   `fecha_fin` date DEFAULT NULL,
   `observaciones` text DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `representantes_paciente`
@@ -883,7 +1056,24 @@ CREATE TABLE `servicios_clinica` (
   `precio_referencia` decimal(14,2) DEFAULT NULL,
   `moneda_referencia` char(3) DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `servicios_clinica`
+--
+
+INSERT INTO `servicios_clinica` (`id_servicio`, `nombre`, `descripcion`, `precio_referencia`, `moneda_referencia`, `activo`) VALUES
+(1, '[DEMO] Consulta ginecológica', 'Evaluación ginecológica ambulatoria', 40.00, 'USD', 1),
+(2, '[DEMO] Ecosonograma transvaginal', 'Estudio ecográfico', 30.00, 'USD', 1),
+(3, '[DEMO] Procedimiento ambulatorio', 'Tratamiento realizado en consultorio', 25.00, 'USD', 1),
+(4, '[DEMO] Citología', 'Toma de muestra citológica', 20.00, 'USD', 1),
+(5, '[DEMO] Colposcopia', 'Evaluación colposcópica', 30.00, 'USD', 1),
+(6, '[DEMO] Ecosonograma mamario', 'Estudio ecográfico mamario', 35.00, 'USD', 1),
+(7, '[DEMO] Crema', 'Tratamiento tópico adicional', 12.00, 'USD', 1),
+(8, '[DEMO] Consulta obstétrica', 'Atención obstétrica', 40.00, 'USD', 1),
+(9, '[DEMO] Consulta urológica', 'Atención urológica', 40.00, 'USD', 1),
+(10, '[DEMO] Radiofrecuencia', 'Procedimiento adicional', 45.00, 'USD', 1),
+(11, '[DEMO] Otro servicio', 'Servicio adicional personalizable', NULL, 'USD', 1);
 
 -- --------------------------------------------------------
 
@@ -896,7 +1086,7 @@ CREATE TABLE `tipos_estudio` (
   `nombre` varchar(150) NOT NULL,
   `descripcion` text DEFAULT NULL,
   `activo` tinyint(1) NOT NULL DEFAULT 1
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `tipos_estudio`
@@ -921,7 +1111,7 @@ CREATE TABLE `versiones_informe` (
   `fecha_emision` datetime DEFAULT NULL,
   `conclusion` text DEFAULT NULL,
   `recomendaciones` text DEFAULT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Volcado de datos para la tabla `versiones_informe`
@@ -932,7 +1122,8 @@ INSERT INTO `versiones_informe` (`id_version`, `id_informe`, `numero_version`, `
 (2, 2, 1, 'emitido', '2026-11-23 09:40:00', '2026-11-23 10:05:00', 'Candidiasis genital.', 'Se indica tratamiento con Fluconazol. Toma de citología realizada, pendiente resultado.'),
 (3, 3, 1, 'emitido', '2026-11-23 10:10:00', '2026-11-23 10:30:00', '1. Mioma incipiente. 2. Candidiasis genital.', 'Se solicitaron paraclínicos de laboratorio y mamografía. Tratamiento con Fluconazol y Cumifen. Pendiente resultados.'),
 (4, 4, 1, 'emitido', '2026-11-26 11:30:00', '2026-11-26 12:00:00', 'Útero y ovarios sin alteraciones significativas.', 'Control anual.'),
-(5, 5, 1, 'borrador', '2026-11-28 10:20:00', NULL, 'Ovario derecho con folículo dominante. Resto sin alteraciones.', NULL);
+(5, 5, 1, 'borrador', '2026-11-28 10:20:00', NULL, 'Ovario derecho con folículo dominante. Resto sin alteraciones.', NULL),
+(6, 6, 1, 'borrador', '2026-11-28 18:40:32', NULL, NULL, NULL);
 
 -- --------------------------------------------------------
 
@@ -996,6 +1187,42 @@ CREATE TABLE `vista_stock_insumos` (
 ,`stock_actual` decimal(34,3)
 );
 
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vista_estado_cobro`
+--
+DROP TABLE IF EXISTS `vista_estado_cobro`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_estado_cobro`  AS SELECT `s`.`id_cargo` AS `id_cargo`, `s`.`id_paciente` AS `id_paciente`, `s`.`concepto` AS `concepto`, `s`.`moneda` AS `moneda`, `s`.`total_cargo` AS `total_cargo`, `s`.`pagado` AS `pagado`, `s`.`pendiente` AS `pendiente`, CASE WHEN `s`.`pagado` = 0 THEN 'sin_pago' WHEN `s`.`pendiente` <= 0 THEN 'pagado' ELSE 'parcial' END AS `estado_pago` FROM `vista_saldos_cargos` AS `s` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vista_reposicion_insumos`
+--
+DROP TABLE IF EXISTS `vista_reposicion_insumos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_reposicion_insumos`  AS SELECT `s`.`id_insumo` AS `id_insumo`, `s`.`nombre` AS `nombre`, `s`.`unidad` AS `unidad`, `s`.`stock_minimo` AS `stock_minimo`, `s`.`stock_actual` AS `stock_actual`, CASE WHEN `s`.`stock_actual` <= `s`.`stock_minimo` THEN 1 ELSE 0 END AS `requiere_reposicion` FROM `vista_stock_insumos` AS `s` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vista_saldos_cargos`
+--
+DROP TABLE IF EXISTS `vista_saldos_cargos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_saldos_cargos`  AS SELECT `c`.`id_cargo` AS `id_cargo`, `c`.`id_paciente` AS `id_paciente`, `c`.`concepto` AS `concepto`, `c`.`moneda` AS `moneda`, `c`.`cantidad`* `c`.`precio_unitario` AS `total_cargo`, coalesce(sum(case when `p`.`estado` = 'confirmado' then `a`.`monto_aplicado` else 0 end),0) AS `pagado`, `c`.`cantidad`* `c`.`precio_unitario` - coalesce(sum(case when `p`.`estado` = 'confirmado' then `a`.`monto_aplicado` else 0 end),0) AS `pendiente` FROM ((`cargos_paciente` `c` left join `aplicaciones_pago` `a` on(`a`.`id_cargo` = `c`.`id_cargo`)) left join `pagos_paciente` `p` on(`p`.`id_pago` = `a`.`id_pago`)) WHERE `c`.`estado` = 'vigente' GROUP BY `c`.`id_cargo`, `c`.`id_paciente`, `c`.`concepto`, `c`.`moneda`, `c`.`cantidad`, `c`.`precio_unitario` ;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura para la vista `vista_stock_insumos`
+--
+DROP TABLE IF EXISTS `vista_stock_insumos`;
+
+CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_stock_insumos`  AS SELECT `i`.`id_insumo` AS `id_insumo`, `i`.`nombre` AS `nombre`, `i`.`unidad` AS `unidad`, `i`.`stock_minimo` AS `stock_minimo`, coalesce(sum(`m`.`cantidad_firmada`),0) AS `stock_actual` FROM (`insumos_clinica` `i` left join `movimientos_insumo` `m` on(`m`.`id_insumo` = `i`.`id_insumo`)) GROUP BY `i`.`id_insumo`, `i`.`nombre`, `i`.`unidad`, `i`.`stock_minimo` ;
+
 --
 -- Índices para tablas volcadas
 --
@@ -1030,6 +1257,14 @@ ALTER TABLE `aplicaciones_pago`
   ADD KEY `fk_aplicacion_cargo` (`id_cargo`);
 
 --
+-- Indices de la tabla `bitacora_finanzas`
+--
+ALTER TABLE `bitacora_finanzas`
+  ADD PRIMARY KEY (`id_evento`),
+  ADD KEY `ix_finanzas_modulo_registro` (`modulo`,`id_registro`),
+  ADD KEY `ix_finanzas_usuario_fecha` (`id_usuario_seguridad`,`fecha_evento`);
+
+--
 -- Indices de la tabla `cargos_paciente`
 --
 ALTER TABLE `cargos_paciente`
@@ -1056,6 +1291,12 @@ ALTER TABLE `compras_insumos`
   ADD PRIMARY KEY (`id_compra`),
   ADD KEY `fk_compra_proveedor` (`id_proveedor`),
   ADD KEY `fk_compra_moneda` (`moneda`);
+
+--
+-- Indices de la tabla `comprobantes_pago_clinica`
+--
+ALTER TABLE `comprobantes_pago_clinica`
+  ADD PRIMARY KEY (`id_pago`);
 
 --
 -- Indices de la tabla `consultas`
@@ -1096,6 +1337,14 @@ ALTER TABLE `diagnosticos_informe`
 ALTER TABLE `documentos_clinicos`
   ADD PRIMARY KEY (`id_documento`),
   ADD KEY `ix_documento_consulta` (`id_consulta`);
+
+--
+-- Indices de la tabla `entradas_historia`
+--
+ALTER TABLE `entradas_historia`
+  ADD PRIMARY KEY (`id_entrada`),
+  ADD KEY `ix_historia_paciente_fecha` (`id_paciente`,`fecha`),
+  ADD KEY `fk_entrada_profesional` (`id_profesional`);
 
 --
 -- Indices de la tabla `estructuras_anatomicas`
@@ -1189,6 +1438,14 @@ ALTER TABLE `metodos_pago_clinica`
 --
 ALTER TABLE `monedas_clinica`
   ADD PRIMARY KEY (`codigo`);
+
+--
+-- Indices de la tabla `movimientos_billetera_clinica`
+--
+ALTER TABLE `movimientos_billetera_clinica`
+  ADD PRIMARY KEY (`id_movimiento`),
+  ADD KEY `ix_billetera_fecha` (`fecha`),
+  ADD KEY `fk_billetera_compra` (`id_compra`);
 
 --
 -- Indices de la tabla `movimientos_insumo`
@@ -1295,7 +1552,7 @@ ALTER TABLE `versiones_informe`
 -- AUTO_INCREMENT de la tabla `accesos_documento`
 --
 ALTER TABLE `accesos_documento`
-  MODIFY `id_acceso` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_acceso` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `alergias`
@@ -1307,37 +1564,43 @@ ALTER TABLE `alergias`
 -- AUTO_INCREMENT de la tabla `antecedentes`
 --
 ALTER TABLE `antecedentes`
-  MODIFY `id_antecedente` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_antecedente` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de la tabla `bitacora_finanzas`
+--
+ALTER TABLE `bitacora_finanzas`
+  MODIFY `id_evento` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `cargos_paciente`
 --
 ALTER TABLE `cargos_paciente`
-  MODIFY `id_cargo` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_cargo` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `citas`
 --
 ALTER TABLE `citas`
-  MODIFY `id_cita` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_cita` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `compras_insumos`
 --
 ALTER TABLE `compras_insumos`
-  MODIFY `id_compra` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_compra` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `consultas`
 --
 ALTER TABLE `consultas`
-  MODIFY `id_consulta` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id_consulta` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_compra_insumos`
 --
 ALTER TABLE `detalle_compra_insumos`
-  MODIFY `id_detalle` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_detalle` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `detalle_prescripcion`
@@ -1355,73 +1618,85 @@ ALTER TABLE `diagnosticos_informe`
 -- AUTO_INCREMENT de la tabla `documentos_clinicos`
 --
 ALTER TABLE `documentos_clinicos`
-  MODIFY `id_documento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_documento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT de la tabla `entradas_historia`
+--
+ALTER TABLE `entradas_historia`
+  MODIFY `id_entrada` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `estructuras_anatomicas`
 --
 ALTER TABLE `estructuras_anatomicas`
-  MODIFY `id_estructura` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id_estructura` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT de la tabla `estudios`
 --
 ALTER TABLE `estudios`
-  MODIFY `id_estudio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_estudio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `hallazgos_estudio`
 --
 ALTER TABLE `hallazgos_estudio`
-  MODIFY `id_hallazgo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `id_hallazgo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT de la tabla `imagenes_estudio`
 --
 ALTER TABLE `imagenes_estudio`
-  MODIFY `id_imagen` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `id_imagen` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
 
 --
 -- AUTO_INCREMENT de la tabla `informes`
 --
 ALTER TABLE `informes`
-  MODIFY `id_informe` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id_informe` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `insumos_clinica`
 --
 ALTER TABLE `insumos_clinica`
-  MODIFY `id_insumo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_insumo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `medicamentos`
 --
 ALTER TABLE `medicamentos`
-  MODIFY `id_medicamento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_medicamento` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `mediciones_hallazgo`
 --
 ALTER TABLE `mediciones_hallazgo`
-  MODIFY `id_medicion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `id_medicion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT de la tabla `metodos_pago_clinica`
 --
 ALTER TABLE `metodos_pago_clinica`
-  MODIFY `id_metodo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_metodo` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de la tabla `movimientos_billetera_clinica`
+--
+ALTER TABLE `movimientos_billetera_clinica`
+  MODIFY `id_movimiento` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT de la tabla `movimientos_insumo`
 --
 ALTER TABLE `movimientos_insumo`
-  MODIFY `id_movimiento` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_movimiento` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT de la tabla `pagos_paciente`
 --
 ALTER TABLE `pagos_paciente`
-  MODIFY `id_pago` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_pago` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `paraclinicos_solicitados`
@@ -1433,7 +1708,7 @@ ALTER TABLE `paraclinicos_solicitados`
 -- AUTO_INCREMENT de la tabla `personas`
 --
 ALTER TABLE `personas`
-  MODIFY `id_persona` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_persona` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `prescripciones`
@@ -1445,13 +1720,13 @@ ALTER TABLE `prescripciones`
 -- AUTO_INCREMENT de la tabla `proveedores_clinica`
 --
 ALTER TABLE `proveedores_clinica`
-  MODIFY `id_proveedor` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_proveedor` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `representantes_paciente`
 --
 ALTER TABLE `representantes_paciente`
-  MODIFY `id_representacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_representacion` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT de la tabla `secciones_informe`
@@ -1463,55 +1738,19 @@ ALTER TABLE `secciones_informe`
 -- AUTO_INCREMENT de la tabla `servicios_clinica`
 --
 ALTER TABLE `servicios_clinica`
-  MODIFY `id_servicio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_servicio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
 
 --
 -- AUTO_INCREMENT de la tabla `tipos_estudio`
 --
 ALTER TABLE `tipos_estudio`
-  MODIFY `id_tipo_estudio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `id_tipo_estudio` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT de la tabla `versiones_informe`
 --
 ALTER TABLE `versiones_informe`
-  MODIFY `id_version` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vista_estado_cobro`
---
-DROP TABLE IF EXISTS `vista_estado_cobro`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_estado_cobro`  AS SELECT `s`.`id_cargo` AS `id_cargo`, `s`.`id_paciente` AS `id_paciente`, `s`.`concepto` AS `concepto`, `s`.`moneda` AS `moneda`, `s`.`total_cargo` AS `total_cargo`, `s`.`pagado` AS `pagado`, `s`.`pendiente` AS `pendiente`, CASE WHEN `s`.`pagado` = 0 THEN 'sin_pago' WHEN `s`.`pendiente` <= 0 THEN 'pagado' ELSE 'parcial' END AS `estado_pago` FROM `vista_saldos_cargos` AS `s` ;
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vista_reposicion_insumos`
---
-DROP TABLE IF EXISTS `vista_reposicion_insumos`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_reposicion_insumos`  AS SELECT `s`.`id_insumo` AS `id_insumo`, `s`.`nombre` AS `nombre`, `s`.`unidad` AS `unidad`, `s`.`stock_minimo` AS `stock_minimo`, `s`.`stock_actual` AS `stock_actual`, CASE WHEN `s`.`stock_actual` <= `s`.`stock_minimo` THEN 1 ELSE 0 END AS `requiere_reposicion` FROM `vista_stock_insumos` AS `s` ;
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vista_saldos_cargos`
---
-DROP TABLE IF EXISTS `vista_saldos_cargos`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_saldos_cargos`  AS SELECT `c`.`id_cargo` AS `id_cargo`, `c`.`id_paciente` AS `id_paciente`, `c`.`concepto` AS `concepto`, `c`.`moneda` AS `moneda`, `c`.`cantidad`* `c`.`precio_unitario` AS `total_cargo`, coalesce(sum(case when `p`.`estado` = 'confirmado' then `a`.`monto_aplicado` else 0 end),0) AS `pagado`, `c`.`cantidad`* `c`.`precio_unitario` - coalesce(sum(case when `p`.`estado` = 'confirmado' then `a`.`monto_aplicado` else 0 end),0) AS `pendiente` FROM ((`cargos_paciente` `c` left join `aplicaciones_pago` `a` on(`a`.`id_cargo` = `c`.`id_cargo`)) left join `pagos_paciente` `p` on(`p`.`id_pago` = `a`.`id_pago`)) WHERE `c`.`estado` = 'vigente' GROUP BY `c`.`id_cargo`, `c`.`id_paciente`, `c`.`concepto`, `c`.`moneda`, `c`.`cantidad`, `c`.`precio_unitario` ;
-
--- --------------------------------------------------------
-
---
--- Estructura para la vista `vista_stock_insumos`
---
-DROP TABLE IF EXISTS `vista_stock_insumos`;
-
-CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `vista_stock_insumos`  AS SELECT `i`.`id_insumo` AS `id_insumo`, `i`.`nombre` AS `nombre`, `i`.`unidad` AS `unidad`, `i`.`stock_minimo` AS `stock_minimo`, coalesce(sum(`m`.`cantidad_firmada`),0) AS `stock_actual` FROM (`insumos_clinica` `i` left join `movimientos_insumo` `m` on(`m`.`id_insumo` = `i`.`id_insumo`)) GROUP BY `i`.`id_insumo`, `i`.`nombre`, `i`.`unidad`, `i`.`stock_minimo` ;
+  MODIFY `id_version` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- Restricciones para tablas volcadas
@@ -1567,6 +1806,12 @@ ALTER TABLE `compras_insumos`
   ADD CONSTRAINT `fk_compra_proveedor` FOREIGN KEY (`id_proveedor`) REFERENCES `proveedores_clinica` (`id_proveedor`);
 
 --
+-- Filtros para la tabla `comprobantes_pago_clinica`
+--
+ALTER TABLE `comprobantes_pago_clinica`
+  ADD CONSTRAINT `fk_comprobante_pago_clinica` FOREIGN KEY (`id_pago`) REFERENCES `pagos_paciente` (`id_pago`);
+
+--
 -- Filtros para la tabla `consultas`
 --
 ALTER TABLE `consultas`
@@ -1599,6 +1844,13 @@ ALTER TABLE `diagnosticos_informe`
 --
 ALTER TABLE `documentos_clinicos`
   ADD CONSTRAINT `fk_documento_consulta` FOREIGN KEY (`id_consulta`) REFERENCES `consultas` (`id_consulta`);
+
+--
+-- Filtros para la tabla `entradas_historia`
+--
+ALTER TABLE `entradas_historia`
+  ADD CONSTRAINT `fk_entrada_paciente` FOREIGN KEY (`id_paciente`) REFERENCES `pacientes` (`id_persona`),
+  ADD CONSTRAINT `fk_entrada_profesional` FOREIGN KEY (`id_profesional`) REFERENCES `profesionales` (`id_persona`);
 
 --
 -- Filtros para la tabla `estudios`
@@ -1650,6 +1902,12 @@ ALTER TABLE `informes_estudios`
 --
 ALTER TABLE `mediciones_hallazgo`
   ADD CONSTRAINT `fk_medicion_hallazgo` FOREIGN KEY (`id_hallazgo`) REFERENCES `hallazgos_estudio` (`id_hallazgo`);
+
+--
+-- Filtros para la tabla `movimientos_billetera_clinica`
+--
+ALTER TABLE `movimientos_billetera_clinica`
+  ADD CONSTRAINT `fk_billetera_compra` FOREIGN KEY (`id_compra`) REFERENCES `compras_insumos` (`id_compra`);
 
 --
 -- Filtros para la tabla `movimientos_insumo`
