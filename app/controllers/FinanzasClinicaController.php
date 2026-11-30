@@ -62,7 +62,7 @@ class FinanzasClinicaController
             if ($metodo !== 'GET' || $accion !== '') { http_response_code(405); return; }
             $mensajeClinico = $_SESSION['clinica_flash'] ?? null;
             unset($_SESSION['clinica_flash']);
-            try { $billetera = $modeloBilletera->resumen($mesBilletera, (int) ($_GET['pagina'] ?? 1)); }
+            try { $billetera = $modeloBilletera->resumen($mesBilletera, (int) ($_GET['pagina'] ?? 1), array_intersect_key($_GET,array_flip(['tipo','categoria','estado']))); }
             catch (\Throwable $e) { error_log('Billetera: ' . $e->getMessage()); http_response_code(503); $errorBilletera = 'No se pudo cargar la billetera.'; }
             $esModuloFinanzas = true;
             require 'app/views/clinicaModulo.php';

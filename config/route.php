@@ -65,6 +65,7 @@
         'cargos_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',
         'pagos_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',
         'billetera_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',
+        'embarazos_clinica' => 'App\\Natys\\Controllers\\EmbarazoClinicaController',
         'servicios_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',
         'metodos_pago_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',
         'insumos_clinica' => 'App\\Natys\\Controllers\\FinanzasClinicaController',

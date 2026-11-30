@@ -34,6 +34,9 @@ $gruposClinicos = [
         'historia' => ['Historia clínica', 'Identificación, antecedentes, atenciones, estudios y seguimiento de cada paciente', 'Clínica'],
         'anotaciones_historia' => ['Anotaciones de historia', 'Registro y corrección de anotaciones adicionales de la historia clínica', 'Clínica'],
     ],
+    'Obstetricia' => [
+        'embarazos_clinica' => ['Embarazos', 'Seguimiento prenatal, estudios obstétricos y constancias', 'Obstetricia'],
+    ],
     'Administración y finanzas' => [
         'billetera_clinica' => ['Billetera', 'Entradas, salidas y gastos de la clínica', 'Finanzas'],
         'cobros_clinica' => ['Cobros y saldos', 'Estado de pago de los cargos de cada paciente', 'Finanzas'],
@@ -258,6 +261,8 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-shell.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-typography.css">
     <link rel="stylesheet" href="assets/css/stylesModules/clinica-tablas.css">
+    <?php if ($rutaClinica==='billetera_clinica'): ?><link rel="stylesheet" href="assets/css/driver/driver.css"><link rel="stylesheet" href="assets/css/stylesModules/billetera.css"><script src="assets/js/driver/driver.js" defer></script><script src="assets/js/billetera-clinica.js" defer></script><?php endif; ?>
+    <?php if ($rutaClinica==='embarazos_clinica'): ?><link rel="stylesheet" href="assets/css/stylesModules/obstetricia.css"><?php endif; ?>
     <link rel="stylesheet" href="assets/css/tablas-moviles.css">
     <script src="assets/js/tablas-moviles.js" defer></script>
     <?php if (in_array($rutaClinica, ['pacientes', 'historia', 'imagenes'], true)): ?><link rel="stylesheet" href="assets/css/stylesModules/detalle-clinico.css"><?php endif; ?>
@@ -309,6 +314,8 @@ if (!preg_match('#\Aassets/img/perfiles/[a-zA-Z0-9._-]+\z#', $avatarUsuario)
                 <?php require __DIR__ . '/partials/reportesClinicos.php'; ?>
             <?php elseif ($rutaClinica === 'notificaciones_clinica'): ?>
                 <?php require __DIR__ . '/partials/notificacionesClinicas.php'; ?>
+            <?php elseif ($rutaClinica === 'embarazos_clinica'): ?>
+                <?php require __DIR__ . '/partials/obstetriciaClinica.php'; ?>
             <?php elseif (!empty($esModuloFinanzas)): ?>
                 <?php require __DIR__ . '/partials/finanzasModulo.php'; ?>
             <?php else: ?>

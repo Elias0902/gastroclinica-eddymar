@@ -80,7 +80,7 @@ final class BilleteraClinica
         } catch (\Throwable $e) { $this->db->rollBack(); throw $e; }
     }
 
-    public function resumen(string $mes, int $pagina): array
+    public function resumen(string $mes, int $pagina, array $filtros = []): array
     {
         if (!preg_match('/^\d{4}-(0[1-9]|1[0-2])$/D', $mes)) throw new InvalidArgumentException('Selecciona un mes válido.');
         $inicio = $mes . '-01 00:00:00';
@@ -89,15 +89,25 @@ final class BilleteraClinica
         $tabla = "(SELECT CONCAT('P-',p.id_pago) codigo, p.id_pago id, 'pago' origen, p.fecha_pago fecha, 'ingreso' tipo, 'pagos_pacientes' categoria, CONCAT('Pago de ',pe.nombres,' ',pe.apellidos) concepto, p.$colPago monto, p.estado, p.referencia, mp.nombre destinatario FROM pagos_paciente p JOIN personas pe ON pe.id_persona=p.id_paciente JOIN metodos_pago_clinica mp ON mp.id_metodo=p.id_metodo
             UNION ALL SELECT CONCAT('B-',id_movimiento),id_movimiento,'manual',fecha,tipo,categoria,concepto,monto_usd,estado,referencia,destinatario FROM movimientos_billetera_clinica) m";
         $vigente = "estado IN ('confirmado','vigente')";
+        $tipo = (string)($filtros['tipo'] ?? '');
+        $categoria = (string)($filtros['categoria'] ?? '');
+        $estado = (string)($filtros['estado'] ?? '');
+        if (!in_array($tipo,['','ingreso','egreso'],true) || $categoria !== '' && !isset(self::CATEGORIAS[$categoria]) && $categoria !== 'pagos_pacientes' || !in_array($estado,['','vigente','anulado'],true)) throw new InvalidArgumentException('Filtros de billetera inválidos.');
+        $condicion='fecha>=? AND fecha<?';
+        $parametros=[$inicio,$fin];
+        if ($tipo !== '') {$condicion.=' AND tipo=?';$parametros[]=$tipo;}
+        if ($categoria !== '') {$condicion.=' AND categoria=?';$parametros[]=$categoria;}
+        if ($estado !== '') $condicion.=$estado==='vigente'?" AND $vigente":" AND estado='anulado'";
         $totales = $this->consulta("SELECT COALESCE(SUM(CASE WHEN tipo='ingreso' THEN monto ELSE 0 END),0) ingresos, COALESCE(SUM(CASE WHEN tipo='egreso' THEN monto ELSE 0 END),0) egresos FROM $tabla WHERE fecha>=? AND fecha<? AND $vigente", [$inicio,$fin])->fetch(PDO::FETCH_ASSOC);
         $saldoPrevio = $this->consulta("SELECT COALESCE(SUM(CASE WHEN tipo='ingreso' THEN monto ELSE -monto END),0) FROM $tabla WHERE fecha<? AND $vigente", [$inicio])->fetchColumn();
-        $total = (int)$this->consulta("SELECT COUNT(*) FROM $tabla WHERE fecha>=? AND fecha<?", [$inicio,$fin])->fetchColumn();
+        $categorias = $this->consulta("SELECT tipo,categoria,SUM(monto) total FROM $tabla WHERE fecha>=? AND fecha<? AND $vigente GROUP BY tipo,categoria",[$inicio,$fin])->fetchAll(PDO::FETCH_ASSOC);
+        $total = (int)$this->consulta("SELECT COUNT(*) FROM $tabla WHERE $condicion", $parametros)->fetchColumn();
         $paginas = max(1, (int)ceil($total / 25));
         $pagina = max(1, min($pagina, $paginas));
         $offset = ($pagina - 1) * 25;
-        $filas = $this->consulta("SELECT * FROM $tabla WHERE fecha>=? AND fecha<? ORDER BY fecha DESC,codigo DESC LIMIT 25 OFFSET $offset", [$inicio,$fin])->fetchAll(PDO::FETCH_ASSOC);
+        $filas = $this->consulta("SELECT * FROM $tabla WHERE $condicion ORDER BY fecha DESC,codigo DESC LIMIT 25 OFFSET $offset", $parametros)->fetchAll(PDO::FETCH_ASSOC);
         $compras = $this->consulta("SELECT c.id_compra, c.numero_factura, pr.nombre FROM compras_insumos c JOIN proveedores_clinica pr ON pr.id_proveedor=c.id_proveedor WHERE c.estado <> 'anulada' ORDER BY c.id_compra DESC")->fetchAll(PDO::FETCH_ASSOC);
-        return compact('filas','totales','saldoPrevio','total','pagina','paginas','compras');
+        return compact('filas','totales','saldoPrevio','total','pagina','paginas','compras','categorias','tipo','categoria','estado');
     }
 
     public function pacientes(): array

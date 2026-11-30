@@ -92,3 +92,8 @@
 .clinic-reports-view a.clinic-report-action:hover,.clinic-reports-view a.clinic-report-action:focus-visible{background:#fff0f6;border-color:#d34f86;outline:2px solid #d4af37;outline-offset:2px}
 .clinic-reports-view a.clinic-report-action-primary{background:#a3185b;color:#fff}
 .clinic-reports-view a.clinic-report-action-primary:hover,.clinic-reports-view a.clinic-report-action-primary:focus-visible{background:#861347;color:#fff}
+body.clinic-dark .clinic-reports-view .clinic-report-card h3{min-height:2.7em;color:#f9e7ee;font-size:1.02rem;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+body.clinic-dark .clinic-reports-view .clinic-report-card small{align-self:flex-start;padding:.25rem .55rem;border-radius:999px;background:#493541;color:#f0c4d2;font-size:.82rem;line-height:1.35}
+body.clinic-dark .clinic-reports-view .clinic-report-card>strong,body.clinic-dark .clinic-reports-view .dashboard-extra-number>strong{color:#f4a2bd}
+body.clinic-dark .clinic-reports-view .dashboard-extra-number h2{color:#f9e7ee}
+body.clinic-dark .clinic-reports-view .dashboard-extra-number small{color:#f0c4d2}

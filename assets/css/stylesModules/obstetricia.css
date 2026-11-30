@@ -1,0 +1,18 @@
+.clinic-obstetric-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+.clinic-obstetric-fields dt{font-weight:600}
+.clinic-obstetric-fields dd{margin:.3rem 0;white-space:normal;overflow-wrap:anywhere}
+.clinic-obstetric-followup-link{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:.45rem .75rem;border:1px solid #a3185b;border-radius:.55rem;background:#a3185b;color:#fff;font-size:var(--text-sm,.875rem);font-weight:600;line-height:1.2;text-decoration:none;white-space:nowrap}
+.clinic-obstetric-followup-link:hover{border-color:#84134a;background:#84134a;color:#fff}
+.clinic-obstetric-followup-link:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+body.clinic-dark .clinic-obstetric-followup-link{border-color:#f07ca8;background:#a3185b;color:#fff}
+body.clinic-dark .clinic-obstetric-followup-link:hover{border-color:#f4a2bd;background:#861347;color:#fff}
+.clinic-obstetric-document-link,.clinic-obstetric-issue-button{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:.5rem .85rem;border:1px solid #a3185b;border-radius:.55rem;font-family:inherit;font-size:var(--text-sm,.875rem);font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.clinic-obstetric-document-link{background:#fff;color:#8d124b}
+.clinic-obstetric-document-link:hover{background:#fff0f6;color:#861347}
+.clinic-obstetric-issue-button{background:#a3185b;color:#fff}
+.clinic-obstetric-issue-button:hover{border-color:#84134a;background:#84134a;color:#fff}
+.clinic-obstetric-document-link:focus-visible,.clinic-obstetric-issue-button:focus-visible{outline:3px solid #d4af37;outline-offset:2px}
+body.clinic-dark .clinic-obstetric-document-link{border-color:#f07ca8;background:#352631;color:#f9e7ee}
+body.clinic-dark .clinic-obstetric-document-link:hover{background:#4a2b3c;color:#fff}
+body.clinic-dark .clinic-obstetric-issue-button{border-color:#f07ca8;background:#a3185b;color:#fff}
+body.clinic-dark .clinic-obstetric-issue-button:hover{border-color:#f4a2bd;background:#861347;color:#fff}

@@ -12,7 +12,7 @@ catch (\Throwable $e) { error_log('Resumen de pagos: ' . $e->getMessage()); $res
     <div class="clinic-table-scroll"><table class="clinic-data-table"><thead><tr><th>Paciente</th><th>Cargos</th><th>Pagado aplicado</th><th>Pendiente</th><th>Crédito disponible</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
     <?php foreach ($resumenPacientes as $r): ?>
         <?php $pendiente = max(0, round($r['cargos'] - $r['aplicado'], 2)); $credito = max(0, round($r['recibido'] - $r['aplicado'], 2)); $estadoPago = $r['cargos'] == 0 ? 'Sin cargos' : ($pendiente < .01 ? 'Pagado' : ($r['aplicado'] > 0 ? 'Abono parcial' : 'Pendiente')); ?>
-        <tr><th scope="row"><?= $escPago($r['paciente']) ?></th><td><?= $usdPago($r['cargos']) ?></td><td><?= $usdPago($r['aplicado']) ?></td><td><?= $usdPago($pendiente) ?></td><td><?= $usdPago($credito) ?></td><td><?= $estadoPago ?></td><td><a href="index.php?url=pagos_clinica&amp;crear=1&amp;paciente=<?= (int)$r['id_persona'] ?>">Registrar pago</a></td></tr>
+        <tr><th scope="row"><?= $escPago($r['paciente']) ?></th><td><?= $usdPago($r['cargos']) ?></td><td><?= $usdPago($r['aplicado']) ?></td><td><?= $usdPago($pendiente) ?></td><td><?= $usdPago($credito) ?></td><td><?= $estadoPago ?></td><td><a class="clinic-text-action" href="index.php?url=pagos_clinica&amp;crear=1&amp;paciente=<?= (int)$r['id_persona'] ?>">Registrar pago</a></td></tr>
     <?php endforeach; ?>
     <?php if (!$resumenPacientes): ?><tr><td colspan="7">Sin cargos ni pagos registrados.</td></tr><?php endif; ?>
     </tbody></table></div>
